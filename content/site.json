@@ -1,9 +1,8 @@
 {
-  "showreelUrl": "",
   "contact": {
     "email": "ethaar.alzahrani@gmail.com",
     "whatsapp": "966556635884",
-    "linkedin": "https://www.linkedin.com",
+    "linkedin": "https://www.linkedin.com/in/ethar-alzahrani/",
     "instagram": "https://instagram.com/ethaarza",
     "x": "https://x.com/etharza",
     "behance": "https://www.behance.net/ethaar",
@@ -18,9 +17,7 @@
       "captionAr": "FAJR — مقارنة الـ Topology والـ Clay مقابل الرندر النهائي",
       "captionEn": "FAJR — topology and clay vs. the final render",
       "beforeLabel": "BEFORE • WIREFRAME & CLAY",
-      "afterLabel": "AFTER • FINAL RENDER",
-      "beforeImage": "",
-      "afterImage": ""
+      "afterLabel": "AFTER • FINAL RENDER"
     },
     {
       "tabAr": "بوثات منشآت",
@@ -28,9 +25,7 @@
       "captionAr": "بوثات منشآت — السكتش المعماري اليدوي مقابل الإخراج بالذكاء الاصطناعي",
       "captionEn": "Monsha’at booths — hand sketch vs. AI visualization",
       "beforeLabel": "BEFORE • HAND SKETCH",
-      "afterLabel": "AFTER • AI VISUALIZATION",
-      "beforeImage": "",
-      "afterImage": ""
+      "afterLabel": "AFTER • AI VISUALIZATION"
     },
     {
       "tabAr": "Malicious Tree",
@@ -38,9 +33,7 @@
       "captionAr": "Malicious Tree — الرسم اليدوي مقابل الإخراج 3D بالذكاء الاصطناعي",
       "captionEn": "Malicious Tree — hand drawing vs. 3D AI render",
       "beforeLabel": "BEFORE • PENCIL LINEART",
-      "afterLabel": "AFTER • 3D AI RENDER",
-      "beforeImage": "",
-      "afterImage": ""
+      "afterLabel": "AFTER • 3D AI RENDER"
     }
   ]
 }
