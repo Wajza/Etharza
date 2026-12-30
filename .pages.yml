@@ -88,12 +88,7 @@ content:
           - { name: heroFirst, label: Hero - First name, type: string }
           - { name: heroLast, label: Hero - Last name, type: string }
           - { name: heroBio, label: Hero - Bio, type: text }
-          - { name: ctaExplore, label: Hero - Explore button, type: string }
           - { name: ctaReel, label: Hero - Showreel button, type: string }
-          - { name: statDomains, label: Stats - Disciplines label, type: string }
-          - { name: statTools, label: Stats - Tools label, type: string }
-          - { name: statAdobe, label: Stats - Adobe label, type: string }
-          - { name: statExperience, label: Stats - Experience label, type: string }
           - { name: certifiedLabel, label: Accreditations - Title, type: string }
           - { name: hrsdOrg, label: Accreditations - Freelance document, type: string }
           - { name: hrsdRole, label: Accreditations - Role, type: string }
@@ -130,12 +125,7 @@ content:
           - { name: heroFirst, label: Hero - First name, type: string }
           - { name: heroLast, label: Hero - Last name, type: string }
           - { name: heroBio, label: Hero - Bio, type: text }
-          - { name: ctaExplore, label: Hero - Explore button, type: string }
           - { name: ctaReel, label: Hero - Showreel button, type: string }
-          - { name: statDomains, label: Stats - Disciplines label, type: string }
-          - { name: statTools, label: Stats - Tools label, type: string }
-          - { name: statAdobe, label: Stats - Adobe label, type: string }
-          - { name: statExperience, label: Stats - Experience label, type: string }
           - { name: certifiedLabel, label: Accreditations - Title, type: string }
           - { name: hrsdOrg, label: Accreditations - Freelance document, type: string }
           - { name: hrsdRole, label: Accreditations - Role, type: string }
@@ -158,7 +148,7 @@ content:
           - { name: contactHeading, label: Contact - Heading, type: string }
 
   - name: site
-    label: Contact, Showreel & Before/After
+    label: Stats, Contact, Showreel & Before/After
     type: file
     path: content/site.json
     format: json
@@ -167,6 +157,16 @@ content:
         label: Showreel video link
         description: YouTube, Vimeo or an .mp4 link. Leave empty to show "coming soon".
         type: string
+      - name: stats
+        label: Hero numbers
+        description: The numbers under the hero text.
+        type: object
+        list: true
+        fields:
+          - { name: number, label: Number, type: number }
+          - { name: suffix, label: Sign after the number (like + or x), type: string }
+          - { name: labelAr, label: Label (Arabic), type: string }
+          - { name: labelEn, label: Label (English), type: string }
       - name: contact
         label: Contact links
         description: Leave a link empty to hide its icon.

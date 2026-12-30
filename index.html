@@ -139,7 +139,7 @@
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
           </span>
-          <span data-i18n="heroBadge">متاحة لمشاريع التصميم 2D &amp; 3D وتصميم المنتجات والبوثات والهويات — الدمام</span>
+          <span data-i18n="heroBadge">متاحة لمشاريع التصميم 2D &amp; 3D وتصميم المنتجات والبوثات والهويات</span>
         </div>
 
         <div class="space-y-2">
@@ -195,37 +195,16 @@
         <p class="text-base sm:text-lg text-zinc-300/90 leading-relaxed max-w-xl" data-i18n="heroBio">متخصصة في تصميم الأعمال ثنائية وثلاثية الأبعاد ومتمكنة في مجال الذكاء الاصطناعي، أعمل على تحويل الأفكار إلى تجربة بصرية مدروسة</p>
 
         <div class="flex flex-wrap items-center gap-3.5 pt-2">
-          <a href="#work" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-crimson hover:bg-crimsonGlow text-white font-bold text-sm sm:text-base transition-all crimson-shadow hover:-translate-y-0.5">
-            <span data-i18n="ctaExplore">استكشف أعمالي</span>
-            <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
-          </a>
           <button id="heroShowreelBtn" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl btn-red-outline text-white font-semibold text-sm sm:text-base transition-all hover:-translate-y-0.5 cursor-pointer">
             <span class="w-7 h-7 rounded-full bg-crimson/20 flex items-center justify-center">
               <svg class="w-3.5 h-3.5 icon-red" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
             </span>
-            <span data-i18n="ctaReel">&nbsp;Showreel</span>
+            <span data-i18n="ctaReel">Showreel</span>
           </button>
         </div>
 
-        <!-- Quick Stats Strip -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/10">
-          <div>
-            <div class="font-display text-2xl sm:text-3xl font-black text-white"><span>3</span><span class="text-crimson">x</span></div>
-            <div class="text-xs text-zinc-400 mt-0.5" data-i18n="statAdobe">شهادات Adobe Certified</div>
-          </div>
-          <div>
-            <div class="font-display text-2xl sm:text-3xl font-black text-white"><span>4</span><span class="text-crimson">+</span></div>
-            <div class="text-xs text-zinc-400 mt-0.5" data-i18n="statDomains">تخصصات بصرية</div>
-          </div>
-          <div>
-            <div class="font-display text-2xl sm:text-3xl font-black text-white"><span>5</span><span class="text-crimson">+</span></div>
-            <div class="text-xs text-zinc-400 mt-0.5" data-i18n="statExperience">سنوات من الخبرة</div>
-          </div>
-          <div>
-            <div class="font-display text-2xl sm:text-3xl font-black text-white"><span>10</span><span class="text-crimson">+</span></div>
-            <div class="text-xs text-zinc-400 mt-0.5" data-i18n="statTools">برامج وأدوات</div>
-          </div>
-        </div>
+        <!-- Quick Stats Strip (filled from content/site.json → stats) -->
+        <div id="heroStats" class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/10"></div>
       </div>
 
       <!-- ==================== INTERACTIVE 3D STAGE (REAL EZ LOGO + SKY-BLUE STROKE CUBE + RINGS + LIGHTING) ==================== -->

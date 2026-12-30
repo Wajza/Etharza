@@ -35,5 +35,31 @@
       "beforeLabel": "BEFORE • PENCIL LINEART",
       "afterLabel": "AFTER • 3D AI RENDER"
     }
+  ],
+  "stats": [
+    {
+      "number": 3,
+      "suffix": "x",
+      "labelAr": "شهادات Adobe Certified",
+      "labelEn": "Adobe Certified"
+    },
+    {
+      "number": 4,
+      "suffix": "+",
+      "labelAr": "تخصصات بصرية",
+      "labelEn": "Visual Disciplines"
+    },
+    {
+      "number": 5,
+      "suffix": "+",
+      "labelAr": "سنوات من الخبرة",
+      "labelEn": "Years of Experience"
+    },
+    {
+      "number": 10,
+      "suffix": "+",
+      "labelAr": "برامج وأدوات",
+      "labelEn": "Programs & Tools"
+    }
   ]
 }

@@ -316,7 +316,7 @@ f 154 139 141 156
     // Projects, texts, contact links, showreel and before/after slides live in the
     // content/*.json files. Pages CMS edits those files on GitHub, and GitHub Pages
     // republishes the site, so every change reaches every visitor.
-    let siteContent = { projects: [], site: { contact: {}, beforeAfter: [], showreelUrl: '' } };
+    let siteContent = { projects: [], site: { contact: {}, beforeAfter: [], showreelUrl: '', stats: [] } };
 
     function safeJsonParse(raw, fallback) {
       if (!raw || typeof raw !== 'string') return fallback;
@@ -344,7 +344,7 @@ f 154 139 141 156
       ['ar', 'en'].forEach((lang) => Object.assign(i18nDict[lang], texts[lang] || {}));
       siteContent = {
         projects: Array.isArray(projectsFile.projects) ? projectsFile.projects : [],
-        site: { contact: {}, beforeAfter: [], showreelUrl: '', ...site }
+        site: { contact: {}, beforeAfter: [], showreelUrl: '', stats: [], ...site }
       };
     }
 
@@ -389,7 +389,7 @@ f 154 139 141 156
 
     // ==================== 4. LANGUAGE & UI LABELS ====================
     // Labels for the site's controls. The editable site texts (headings, bio,
-    // stats, filters...) are added from content/texts.json by loadSiteContent().
+    // filters...) are added from content/texts.json by loadSiteContent().
     let currentLang = 'ar';
 
     const i18nDict = {
@@ -1728,6 +1728,28 @@ f 154 139 141 156
       });
     }
 
+    // ==================== HERO NUMBERS ====================
+    // Built from content/site.json → stats.
+    function renderHeroStats() {
+      const wrap = document.getElementById('heroStats');
+      if (!wrap) return;
+      const stats = Array.isArray(siteContent.site.stats) ? siteContent.site.stats : [];
+      wrap.classList.toggle('hidden', stats.length === 0);
+      wrap.innerHTML = stats.map((s) => {
+        return `<div>
+            <div class="font-display text-2xl sm:text-3xl font-black text-white"><span>${escapeHtml(String(s.number ?? ''))}</span><span class="text-crimson">${escapeHtml(s.suffix || '')}</span></div>
+            <div class="text-xs text-zinc-400 mt-0.5" data-stat-label-ar="${escapeHtml(s.labelAr || '')}" data-stat-label-en="${escapeHtml(s.labelEn || s.labelAr || '')}"></div>
+          </div>`;
+      }).join('');
+      updateHeroStatLabels();
+    }
+
+    function updateHeroStatLabels() {
+      document.querySelectorAll('#heroStats [data-stat-label-ar]').forEach((el) => {
+        el.textContent = currentLang === 'en' ? el.dataset.statLabelEn : el.dataset.statLabelAr;
+      });
+    }
+
     function applyLanguage(lang) {
       currentLang = lang;
       document.documentElement.lang = lang;
@@ -1749,6 +1771,7 @@ f 154 139 141 156
       renderProjects();
       renderBreakdownTabs();
       renderBreakdown();
+      updateHeroStatLabels();
     }
 
     function applyTheme(mode) {
@@ -1835,6 +1858,7 @@ f 154 139 141 156
           console.error('Content load error:', err);
           showToast(t('contentError'));
         }
+        renderHeroStats();
         applyLanguage('ar');
         applyContactLinks();
         fetchSketchfabThumbs();
