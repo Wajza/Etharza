@@ -311,23 +311,19 @@
 
       <div class="reel-frame" id="reelFrame">
         <div class="reel-media" id="reelMedia"></div>
-        <div class="reel-empty hidden" id="reelEmpty">
-          <p class="text-white font-bold text-lg" data-i18n="reelSoon">الـ Showreel قريباً</p>
-          <p class="text-xs text-zinc-400" data-i18n="reelMeanwhile"></p>
-          <a href="https://www.artstation.com/artwork/WBe1ON" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-crimson text-white text-xs font-bold" data-i18n="reelWatchInBetween">مشاهدة فيلم بين البين ↗</a>
+        <div class="reel-paused-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"></path></svg>
         </div>
       </div>
 
       <div class="reel-controls" id="reelControls">
-        <button type="button" id="reelPauseBtn" class="reel-pill reel-pill--icon" data-i18n-title="reelPauseTitle" title="Pause / play">
-          <svg class="reel-ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1"></rect><rect x="13.9" y="5" width="3.6" height="14" rx="1"></rect></svg>
-          <svg class="reel-ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"></path></svg>
-        </button>
-        <button type="button" id="reelSoundBtn" class="reel-pill" aria-pressed="false">
-          <svg class="reel-ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"></path><path d="M16 9.5l5 5M21 9.5l-5 5"></path></svg>
-          <svg class="reel-ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"></path><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"></path></svg>
-          <span id="reelSoundLabel">Sound off</span>
-        </button>
+        <div class="reel-pill reel-sound">
+          <button type="button" id="reelSoundBtn" class="reel-sound-btn" aria-pressed="false" title="Sound off" aria-label="Sound off">
+            <svg class="reel-ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"></path><path d="M16 9.5l5 5M21 9.5l-5 5"></path></svg>
+            <svg class="reel-ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"></path><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"></path></svg>
+          </button>
+          <input type="range" id="reelVolume" min="0" max="100" step="1" value="0" dir="ltr" data-i18n-title="reelVolumeTitle" title="Volume" aria-label="Volume">
+        </div>
       </div>
     </div>
   </section>

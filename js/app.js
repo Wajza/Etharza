@@ -442,12 +442,10 @@ f 154 139 141 156
         viewFull: 'عرض كامل ←',
         rotate3d: 'حرّك 3D ←',
         noMedia: 'اضغط على "مشاهدة العمل الأصلي" بالأسفل لرؤية العمل كاملاً.',
-        reelSoon: 'الـ Showreel قريباً',
-        reelMeanwhile: 'وحتى ذلك الحين، شاهد فيلم "بين البين" المرشح لجائزة وعي عبر ArtStation',
-        reelWatchInBetween: 'مشاهدة فيلم بين البين ↗',
+        reelVolumeTitle: 'مستوى الصوت',
         reelSoundOff: 'الصوت مغلق',
         reelSoundOn: 'الصوت يعمل',
-        reelPauseTitle: 'إيقاف مؤقت / تشغيل',
+
         contentError: 'تعذر تحميل محتوى الموقع'
       },
       en: {
@@ -477,12 +475,10 @@ f 154 139 141 156
         viewFull: 'View →',
         rotate3d: 'Rotate in 3D →',
         noMedia: 'Click "View Original Work" below to see the full project.',
-        reelSoon: 'Showreel coming soon',
-        reelMeanwhile: 'Meanwhile, watch "In Between", nominated for the Wa\'ai Award, on ArtStation',
-        reelWatchInBetween: 'Watch In Between ↗',
+        reelVolumeTitle: 'Volume',
         reelSoundOff: 'Sound off',
         reelSoundOn: 'Sound on',
-        reelPauseTitle: 'Pause / play',
+
         contentError: 'Could not load the site content'
       }
     };
@@ -1759,7 +1755,7 @@ f 154 139 141 156
     // through it: the video grows from a card to full size as you scroll down,
     // holds, then shrinks again as you scroll away (and the reverse going up).
     // Phones and "reduce motion" get a plain 16:9 video instead.
-    const reel = { kind: '', el: null, muted: true, userPaused: false, inView: false };
+    const reel = { kind: '', el: null, muted: true, volume: 80, userPaused: false, inView: false };
 
     function reelSource(url) {
       if (!url) return null;
@@ -1779,27 +1775,36 @@ f 154 139 141 156
         if (action === 'play') el.play().catch(() => {});
         if (action === 'pause') el.pause();
         if (action === 'mute') el.muted = true;
-        if (action === 'unmute') { el.muted = false; el.volume = 1; }
+        if (action === 'unmute' || action === 'volume') { el.muted = false; el.volume = reel.volume / 100; }
         return;
       }
       const win = el.contentWindow;
       if (!win) return;
       if (kind === 'youtube') {
-        const func = { play: 'playVideo', pause: 'pauseVideo', mute: 'mute', unmute: 'unMute' }[action];
+        const func = { play: 'playVideo', pause: 'pauseVideo', mute: 'mute', unmute: 'unMute', volume: 'unMute' }[action];
         win.postMessage(JSON.stringify({ event: 'command', func, args: [] }), '*');
-        if (action === 'unmute') win.postMessage(JSON.stringify({ event: 'command', func: 'setVolume', args: [100] }), '*');
+        if (action === 'unmute' || action === 'volume') win.postMessage(JSON.stringify({ event: 'command', func: 'setVolume', args: [reel.volume] }), '*');
       } else if (kind === 'vimeo') {
         if (action === 'play' || action === 'pause') win.postMessage({ method: action }, '*');
         if (action === 'mute') win.postMessage({ method: 'setVolume', value: 0 }, '*');
-        if (action === 'unmute') win.postMessage({ method: 'setVolume', value: 1 }, '*');
+        if (action === 'unmute' || action === 'volume') win.postMessage({ method: 'setVolume', value: reel.volume / 100 }, '*');
       }
     }
 
     function updateReelLabels() {
-      const label = document.getElementById('reelSoundLabel');
-      if (label) label.textContent = t(reel.muted ? 'reelSoundOff' : 'reelSoundOn');
-      document.getElementById('reelSoundBtn')?.setAttribute('aria-pressed', String(!reel.muted));
-      document.getElementById('reelPauseBtn')?.setAttribute('data-state', reel.userPaused ? 'paused' : 'playing');
+      const soundBtn = document.getElementById('reelSoundBtn');
+      if (soundBtn) {
+        const label = t(reel.muted ? 'reelSoundOff' : 'reelSoundOn');
+        soundBtn.title = label;
+        soundBtn.setAttribute('aria-label', label);
+        soundBtn.setAttribute('aria-pressed', String(!reel.muted));
+      }
+      const slider = document.getElementById('reelVolume');
+      if (slider) {
+        slider.value = reel.muted ? 0 : reel.volume;
+        slider.style.setProperty('--fill', `${slider.value}%`);
+      }
+      document.getElementById('reelFrame')?.classList.toggle('is-paused', reel.userPaused && !!reel.el);
     }
 
     function initShowreel() {
@@ -1812,8 +1817,6 @@ f 154 139 141 156
 
       // ---- video ----
       const src = reelSource(siteContent.site.showreelUrl);
-      document.getElementById('reelEmpty')?.classList.toggle('hidden', !!src);
-      controls?.classList.toggle('hidden', !src);
       if (src) {
         reel.kind = src.kind;
         if (src.kind === 'file') {
@@ -1831,20 +1834,6 @@ f 154 139 141 156
           if (reel.inView && !reel.userPaused) reelCommand('play');
         }, 400));
 
-        const toggleSound = () => {
-          reel.muted = !reel.muted;
-          reelCommand(reel.muted ? 'mute' : 'unmute');
-          if (!reel.muted && reel.userPaused) { reel.userPaused = false; reelCommand('play'); }
-          updateReelLabels();
-        };
-        document.getElementById('reelSoundBtn')?.addEventListener('click', toggleSound);
-        frame.addEventListener('click', toggleSound); // clicking the video toggles sound too
-        document.getElementById('reelPauseBtn')?.addEventListener('click', () => {
-          reel.userPaused = !reel.userPaused;
-          reelCommand(reel.userPaused ? 'pause' : 'play');
-          updateReelLabels();
-        });
-
         // Play only while the section is on screen.
         new IntersectionObserver(([entry]) => {
           reel.inView = entry.isIntersecting;
@@ -1852,6 +1841,36 @@ f 154 139 141 156
           else reelCommand('pause');
         }, { threshold: 0.15 }).observe(frame);
       }
+
+      // ---- sound & pause controls (under the video) ----
+      const toggleSound = () => {
+        reel.muted = !reel.muted;
+        reelCommand(reel.muted ? 'mute' : 'unmute');
+        if (!reel.muted && reel.userPaused) { reel.userPaused = false; reelCommand('play'); }
+        updateReelLabels();
+      };
+      document.getElementById('reelSoundBtn')?.addEventListener('click', toggleSound);
+      // Clicking the video pauses it; clicking again plays it.
+      frame.addEventListener('click', () => {
+        if (!reel.el) return;
+        reel.userPaused = !reel.userPaused;
+        reelCommand(reel.userPaused ? 'pause' : 'play');
+        updateReelLabels();
+      });
+      // Volume slider: 0 mutes; any other value unmutes at that volume.
+      document.getElementById('reelVolume')?.addEventListener('input', (e) => {
+        const v = Number(e.target.value);
+        if (v === 0) {
+          reel.muted = true;
+          reelCommand('mute');
+        } else {
+          reel.volume = v;
+          reel.muted = false;
+          reelCommand('volume');
+          if (reel.userPaused) { reel.userPaused = false; reelCommand('play'); }
+        }
+        updateReelLabels();
+      });
       updateReelLabels();
 
       // ---- scroll-grow animation ----
