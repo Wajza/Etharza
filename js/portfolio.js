@@ -1,5 +1,5 @@
-// Portfolio: the filter buttons, the project cards, the full-screen project
-// window, and the 3D Lab model switcher. Projects and filters come from
+// Portfolio: the filter buttons, the project cards and the full-screen project
+// window. Projects and filters come from
 // content/sections/portfolio.json and portfolio-filters.json.
 
 let activeFilter = 'all';
@@ -150,24 +150,6 @@ async function fetchSketchfabThumbs() {
   }
 }
 
-// ==================== 3D LAB ====================
-// The model buttons swap the embedded model and its title.
-function initLabSwitcher() {
-  const buttons = document.querySelectorAll('.sf-model-btn');
-  buttons.forEach((btn) => btn.addEventListener('click', () => {
-    document.getElementById('sketchfabLabIframe').src = `https://sketchfab.com/models/${btn.dataset.sfId}/embed?autospin=0.2&ui_theme=dark&dnt=1`;
-    document.getElementById('sfLabTitle').textContent = btn.dataset.sfTitle;
-    buttons.forEach((b) => {
-      const active = b === btn;
-      b.classList.toggle('bg-crimson', active);
-      b.classList.toggle('text-white', active);
-      b.classList.toggle('bg-white/5', !active);
-      b.classList.toggle('text-zinc-200', !active);
-      b.querySelector('.sf-btn-icon')?.classList.toggle('icon-red', !active);
-    });
-  }));
-}
-
 // The filter buttons and cards are re-rendered, so listen on their containers.
 function initPortfolioEvents() {
   document.getElementById('filterBar')?.addEventListener('click', (e) => {
@@ -189,6 +171,4 @@ function initPortfolioEvents() {
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeProjectModal();
   });
-
-  initLabSwitcher();
 }

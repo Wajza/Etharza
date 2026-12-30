@@ -56,6 +56,7 @@ function applyLanguage(lang) {
   renderToolsRibbon();
   renderFilters();
   renderProjects();
+  renderLab();
   renderBreakdownTabs();
   renderBreakdown();
   updateReelLabels();
@@ -89,6 +90,7 @@ async function initSite() {
     initCompareSlider();
     initHeader();
     initPortfolioEvents();
+    initLab();
     initEmailCopy();
     initScrollReveal();
     initHeroName();

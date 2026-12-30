@@ -9,7 +9,7 @@
 // those files on GitHub, and GitHub Pages republishes the site, so every
 // change reaches every visitor.
 const CONTENT_SECTIONS = ['menu', 'hero', 'showreel', 'portfolio-filters', 'portfolio', 'before-after', 'lab', 'skills', 'contact'];
-let siteContent = { projects: [], filters: [], tools: [], site: { available: true, contact: {}, beforeAfter: [], showreelUrl: '', stats: [] } };
+let siteContent = { projects: [], filters: [], tools: [], labModels: [], site: { available: true, contact: {}, beforeAfter: [], showreelUrl: '', stats: [] } };
 
 function safeJsonParse(raw, fallback) {
   if (!raw || typeof raw !== 'string') return fallback;
@@ -52,6 +52,7 @@ async function loadSiteContent() {
     projects: list(sec.portfolio.projects).map((p, i) => ({ ...p, key: `p${i}` })),
     filters: list(sec['portfolio-filters']).filter((f) => f && f.id),
     tools: list(sec.skills.tools).filter((x) => x && x.name),
+    labModels: list(sec.lab.models).filter((x) => x && x.model),
     site: {
       available: sec.hero.available !== false,
       showreelUrl: sec.showreel.videoFile || sec.showreel.videoUrl || '', // an uploaded file wins over the link
@@ -139,6 +140,7 @@ const i18nDict = {
     reelSoundOn: 'الصوت يعمل',
     emailCopied: 'تم نسخ البريد: {email}',
     emailShown: 'البريد: {email}',
+    labOpenLink: 'فتح على Fab ↗',
     contentError: 'تعذر تحميل محتوى الموقع'
   },
   en: {
@@ -177,6 +179,7 @@ const i18nDict = {
     reelSoundOn: 'Sound on',
     emailCopied: 'Email copied: {email}',
     emailShown: 'Email: {email}',
+    labOpenLink: 'Open on Fab ↗',
     contentError: 'Could not load the site content'
   }
 };

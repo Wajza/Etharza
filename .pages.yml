@@ -254,6 +254,35 @@ content:
         fields:
           - { name: labHeading, label: Heading, type: string }
           - { name: labSub, label: Subtitle, type: text }
+      - name: models
+        label: 3D models
+        description: The buttons above the 3D viewer. Drag to reorder; the first one opens first.
+        type: object
+        list: true
+        fields:
+          - { name: nameAr, label: Button text (Arabic), type: string, required: true }
+          - { name: nameEn, label: Button text (English), type: string, required: true }
+          - { name: titleAr, label: Title under the viewer (Arabic), type: string }
+          - { name: titleEn, label: Title under the viewer (English), type: string }
+          - name: model
+            label: 3D model link or ID
+            description: Paste the model's page link, or the code at the end of it.
+            type: string
+            required: true
+          - name: icon
+            label: Button icon
+            type: select
+            default: cube
+            options:
+              values:
+                - { value: cube, label: Cube }
+                - { value: mushroom, label: Mushroom }
+                - { value: compass, label: Compass }
+                - { value: character, label: Character }
+          - name: link
+            label: '"Open on Fab" link (optional)'
+            description: Leave empty to open the Fab shop page.
+            type: string
 
   - name: skills
     label: 8. Skills

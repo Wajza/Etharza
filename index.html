@@ -43,7 +43,7 @@
   </script>
 
   <!-- ?v= makes browsers fetch the new file after a change: bump it (on the stylesheet and every script) whenever styles.css or any js/ file changes -->
-  <link rel="stylesheet" href="styles.css?v=20261230k">
+  <link rel="stylesheet" href="styles.css?v=20261230l">
 </head>
 <body class="bg-arch-grid antialiased selection:bg-crimson selection:text-white">
 
@@ -564,36 +564,20 @@
           <h2 class="text-3xl sm:text-4xl font-black text-white" data-i18n="labHeading">مختبر 3D التفاعلي — أعمالي الحقيقية</h2>
           <p class="section-sub text-zinc-400 text-sm sm:text-base" data-i18n="labSub">حرّك شخصية المشروم (MushroomTech) أو السندباد بزاوية 360° وتفحص التفاصيل والـ Wireframe مباشرة.</p>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <button data-sf-id="7e84293498a246ed901fd2ee76937a10" data-sf-title="MushroomTech — شخصية المشروم" class="sf-model-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-crimson text-white text-xs sm:text-sm font-bold cursor-pointer transition-all shadow-lg">
-            <svg class="w-4 h-4 sf-btn-icon" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-              <path d="M12 3C7 3 3 6.8 3 11h18c0-4.2-4-8-9-8z"></path>
-              <path d="M9 11v7a3 3 0 0 0 6 0v-7"></path>
-            </svg>
-            <span>MushroomTech (المشروم)</span>
-          </button>
-          <button data-sf-id="c6af19dc9d6a492cb5339c8e16e32ac0" data-sf-title="Sindbad &amp; Imp — السندباد والجني" class="sf-model-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 hover:border-crimson/50 text-zinc-200 text-xs sm:text-sm font-bold cursor-pointer transition-all">
-            <svg class="w-4 h-4 sf-btn-icon icon-red" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="9"></circle>
-              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
-            </svg>
-            <span>Sindbad (السندباد)</span>
-          </button>
-        </div>
+        <!-- Model buttons: built from content/sections/lab.json → models -->
+        <div id="labModelButtons" class="flex flex-wrap gap-2"></div>
       </div>
 
       <div class="glass-panel rounded-3xl p-3 sm:p-4 border border-white/10 shadow-2xl space-y-3">
         <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[580px] rounded-2xl overflow-hidden bg-black">
-          <iframe id="sketchfabLabIframe" title="MushroomTech 3D Model" class="w-full h-full border-0" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen="" src="https://sketchfab.com/models/7e84293498a246ed901fd2ee76937a10/embed?autospin=0.2&amp;ui_theme=dark&amp;dnt=1"></iframe>
+          <iframe id="sketchfabLabIframe" title="3D model" class="w-full h-full border-0" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen=""></iframe>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-3 px-2 text-xs sm:text-sm">
           <div class="flex items-center gap-2 text-zinc-200 font-bold">
             <span class="w-2 h-2 rounded-full bg-crimson"></span>
-            <span id="sfLabTitle">MushroomTech — شخصية المشروم</span>
+            <span id="sfLabTitle"></span>
           </div>
-          <a id="sfLabExternalLink" href="https://www.fab.com/sellers/Etharza" target="_blank" rel="noopener noreferrer" class="text-crimson hover:underline font-semibold">
-            فتح على Fab ↗
-          </a>
+          <a id="sfLabExternalLink" href="https://www.fab.com/sellers/Etharza" target="_blank" rel="noopener noreferrer" class="text-crimson hover:underline font-semibold" data-i18n="labOpenLink">فتح على Fab ↗</a>
         </div>
       </div>
     </div>
@@ -704,15 +688,16 @@
   </div>
 
   <!-- Application behavior -->
-  <script src="js/ez-logo-data.js?v=20261230k"></script>
-  <script src="js/core.js?v=20261230k"></script>
-  <script src="js/hero-3d.js?v=20261230k"></script>
-  <script src="js/hero.js?v=20261230k"></script>
-  <script src="js/effects.js?v=20261230k"></script>
-  <script src="js/portfolio.js?v=20261230k"></script>
-  <script src="js/skills.js?v=20261230k"></script>
-  <script src="js/before-after.js?v=20261230k"></script>
-  <script src="js/showreel.js?v=20261230k"></script>
-  <script src="js/app.js?v=20261230k"></script>
+  <script src="js/ez-logo-data.js?v=20261230l"></script>
+  <script src="js/core.js?v=20261230l"></script>
+  <script src="js/hero-3d.js?v=20261230l"></script>
+  <script src="js/hero.js?v=20261230l"></script>
+  <script src="js/effects.js?v=20261230l"></script>
+  <script src="js/portfolio.js?v=20261230l"></script>
+  <script src="js/skills.js?v=20261230l"></script>
+  <script src="js/lab.js?v=20261230l"></script>
+  <script src="js/before-after.js?v=20261230l"></script>
+  <script src="js/showreel.js?v=20261230l"></script>
+  <script src="js/app.js?v=20261230l"></script>
 
 </body></html>
