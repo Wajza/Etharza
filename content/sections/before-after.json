@@ -14,7 +14,9 @@
       "captionAr": "FAJR — مقارنة الـ Topology والـ Clay مقابل الرندر النهائي",
       "captionEn": "FAJR — topology and clay vs. the final render",
       "beforeLabel": "BEFORE • WIREFRAME & CLAY",
-      "afterLabel": "AFTER • FINAL RENDER"
+      "afterLabel": "AFTER • FINAL RENDER",
+      "beforeImage": "/images/Screenshot 2026-12-30 135440.png",
+      "afterImage": "/images/Screenshot 2026-12-30 162811.png"
     },
     {
       "tabAr": "بوثات منشآت",
