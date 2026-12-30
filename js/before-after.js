@@ -215,9 +215,9 @@ function renderBreakdown() {
   const afterLayer = document.getElementById('bdAfterLayer');
   if (!beforeLayer || !afterLayer) return;
   beforeLayer.innerHTML = bdLayerHtml(assetUrl(item.beforeImage), beforeLabel, 'Before',
-    'bg-[#15151C] text-zinc-400', SVG_ICONS.gridPlaceholder);
+    'bg-[#2A2A2A] text-zinc-400', SVG_ICONS.gridPlaceholder);
   afterLayer.innerHTML = bdLayerHtml(assetUrl(item.afterImage), afterLabel, 'After',
-    'bg-gradient-to-br from-[#231015] to-[#0D0D12] text-zinc-300', SVG_ICONS.sparkPlaceholder);
+    'bg-gradient-to-br from-[#3A1616] to-[#1A1A1A] text-zinc-300', SVG_ICONS.sparkPlaceholder);
 }
 
 function initCompareSlider() {

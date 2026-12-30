@@ -1,9 +1,11 @@
 {
   "ar": {
+    "skillsTag": "CREATIVE TOOLKIT",
     "skillsHeading": "البرامج والأدوات الإبداعية",
     "skillsCertifiedHint": "نقطة حمراء = شهادة Adobe معتمدة"
   },
   "en": {
+    "skillsTag": "CREATIVE TOOLKIT",
     "skillsHeading": "Creative Software & Toolkit",
     "skillsCertifiedHint": "Red Dot = Adobe Certified"
   },

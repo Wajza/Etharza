@@ -1,9 +1,11 @@
 {
   "ar": {
+    "bdTag": "PROCESS BREAKDOWN",
     "bdHeading": "مراحل البناء: قبل وبعد",
     "bdSub": "اسحب المؤشر للمقارنة بين مراحل الـ Wireframe والسكتش وبين النتيجة النهائية."
   },
   "en": {
+    "bdTag": "PROCESS BREAKDOWN",
     "bdHeading": "Process Breakdown: Before & After",
     "bdSub": "Drag the slider to compare Wireframe / Sketch stages against the final polished render."
   },

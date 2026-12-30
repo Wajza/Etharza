@@ -48,7 +48,7 @@ function projectCardHtml(p) {
 
   return `
     <article data-project-id="${key}" class="project-card group relative glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-skybrand/60 transition-all duration-300 flex flex-col">
-      <div class="relative aspect-[16/11] bg-[#141418] overflow-hidden cursor-pointer" data-open-project="${key}">
+      <div class="relative aspect-[16/11] bg-[#1C1C1C] overflow-hidden cursor-pointer" data-open-project="${key}">
         ${cover}
         <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 border border-white/15 text-[10px] font-display font-bold text-white">${escapeHtml(projectBadge(p))}</span>
       </div>

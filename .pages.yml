@@ -63,10 +63,11 @@ content:
         fields:
           - { name: heroBadge, label: Availability badge - text when available, type: text }
           - { name: heroBadgeBusy, label: Availability badge - text when not available, type: text }
-          - { name: heroSubtitle, label: Small title, type: string }
+          - { name: heroSubtitle, label: Small title (above the name), type: string }
           - { name: heroFirst, label: First name, type: string }
           - { name: heroLast, label: Last name, type: string }
           - { name: heroBio, label: Bio, type: text }
+          - { name: credTag, label: Small title (above the heading), type: string }
           - { name: certifiedLabel, label: Title, type: string }
           - { name: hrsdOrg, label: Freelance document, type: string }
           - { name: hrsdRole, label: Role, type: string }
@@ -77,10 +78,11 @@ content:
         fields:
           - { name: heroBadge, label: Availability badge - text when available, type: text }
           - { name: heroBadgeBusy, label: Availability badge - text when not available, type: text }
-          - { name: heroSubtitle, label: Small title, type: string }
+          - { name: heroSubtitle, label: Small title (above the name), type: string }
           - { name: heroFirst, label: First name, type: string }
           - { name: heroLast, label: Last name, type: string }
           - { name: heroBio, label: Bio, type: text }
+          - { name: credTag, label: Small title (above the heading), type: string }
           - { name: certifiedLabel, label: Title, type: string }
           - { name: hrsdOrg, label: Freelance document, type: string }
           - { name: hrsdRole, label: Role, type: string }
@@ -152,6 +154,7 @@ content:
         label: Arabic texts
         type: object
         fields:
+          - { name: workTag, label: Small title (above the heading), type: string }
           - { name: workHeading, label: Heading, type: string }
           - { name: workSub, label: Subtitle, type: text }
           - { name: fAll, label: All (first filter button), type: string }
@@ -159,6 +162,7 @@ content:
         label: English texts
         type: object
         fields:
+          - { name: workTag, label: Small title (above the heading), type: string }
           - { name: workHeading, label: Heading, type: string }
           - { name: workSub, label: Subtitle, type: text }
           - { name: fAll, label: All (first filter button), type: string }
@@ -214,12 +218,14 @@ content:
         label: Arabic texts
         type: object
         fields:
+          - { name: bdTag, label: Small title (above the heading), type: string }
           - { name: bdHeading, label: Heading, type: string }
           - { name: bdSub, label: Subtitle, type: text }
       - name: en
         label: English texts
         type: object
         fields:
+          - { name: bdTag, label: Small title (above the heading), type: string }
           - { name: bdHeading, label: Heading, type: string }
           - { name: bdSub, label: Subtitle, type: text }
       - name: slides
@@ -246,12 +252,14 @@ content:
         label: Arabic texts
         type: object
         fields:
+          - { name: labTag, label: Small title (above the heading), type: string }
           - { name: labHeading, label: Heading, type: string }
           - { name: labSub, label: Subtitle, type: text }
       - name: en
         label: English texts
         type: object
         fields:
+          - { name: labTag, label: Small title (above the heading), type: string }
           - { name: labHeading, label: Heading, type: string }
           - { name: labSub, label: Subtitle, type: text }
       - name: models
@@ -278,12 +286,14 @@ content:
         label: Arabic texts
         type: object
         fields:
+          - { name: skillsTag, label: Small title (above the heading), type: string }
           - { name: skillsHeading, label: Heading, type: string }
           - { name: skillsCertifiedHint, label: Red dot hint, type: string }
       - name: en
         label: English texts
         type: object
         fields:
+          - { name: skillsTag, label: Small title (above the heading), type: string }
           - { name: skillsHeading, label: Heading, type: string }
           - { name: skillsCertifiedHint, label: Red dot hint, type: string }
       - name: tools
@@ -305,11 +315,13 @@ content:
         label: Arabic texts
         type: object
         fields:
+          - { name: contactTag, label: Small title (above the heading), type: string }
           - { name: contactHeading, label: Heading, type: string }
       - name: en
         label: English texts
         type: object
         fields:
+          - { name: contactTag, label: Small title (above the heading), type: string }
           - { name: contactHeading, label: Heading, type: string }
       - name: links
         label: Contact links

@@ -1,10 +1,12 @@
 {
   "ar": {
+    "workTag": "SELECTED WORKS",
     "workHeading": "معرض الأعمال المختارة",
     "workSub": "مجموعة منتقاة تبدأ بأعمالي ثلاثية الأبعاد ثم التصميم والهويات — اضغطي على أي عمل لعرضه بملء الشاشة وبكامل تفاصيله.",
     "fAll": "الكل"
   },
   "en": {
+    "workTag": "SELECTED WORKS",
     "workHeading": "Selected Portfolio",
     "workSub": "Curated showcase starting with 3D works followed by branding & 2D art — click any project to view full-screen details.",
     "fAll": "All"

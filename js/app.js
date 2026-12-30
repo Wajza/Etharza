@@ -13,7 +13,10 @@ function applyLanguage(lang) {
   const labels = i18nDict[lang] || {};
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const text = labels[el.dataset.i18n];
-    if (text !== undefined) el.textContent = text;
+    if (text === undefined) return;
+    el.textContent = text;
+    // Letter spacing pulls Arabic letters apart, so Arabic text drops it (see .has-arabic).
+    el.classList.toggle('has-arabic', /[؀-ۿ]/.test(text));
   });
   document.querySelectorAll('[data-i18n-title]').forEach((el) => {
     const text = labels[el.dataset.i18nTitle];

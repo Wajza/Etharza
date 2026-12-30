@@ -112,7 +112,7 @@ function renderHeroStats() {
 }
 
 // ==================== AVAILABILITY BADGE ====================
-// Switch in Pages CMS (2. Hero → Available for work): green dot and the
+// Switch in Pages CMS (2. Hero → Available for work): sky-blue dot and the
 // "available" text when on, red dot and the "not available" text when off.
 // There is one badge in the desktop header and one in the phone header.
 function applyAvailability() {
@@ -122,14 +122,14 @@ function applyAvailability() {
     if (text) text.textContent = t(available ? 'heroBadge' : 'heroBadgeBusy');
     const ping = badge.querySelector('[data-avail-ping]');
     if (ping) {
-      ping.classList.toggle('bg-emerald-400', available);
+      ping.classList.toggle('bg-skybrand', available);
       ping.classList.toggle('bg-red-500', !available);
       ping.classList.toggle('animate-ping', available); // only pulse while available
       ping.classList.toggle('hidden', !available);
     }
     const core = badge.querySelector('[data-avail-core]');
     if (core) {
-      core.classList.toggle('bg-emerald-500', available);
+      core.classList.toggle('bg-skybrand', available);
       core.classList.toggle('bg-red-600', !available);
     }
   });
