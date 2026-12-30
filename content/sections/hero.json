@@ -24,7 +24,6 @@
     "hrsdRole": "Certified Graphic Designer",
     "badgeBootcamp": "Digital Hemam Bootcamps"
   },
-  "showreelUrl": "",
   "stats": [
     {
       "number": 3,
@@ -49,6 +48,12 @@
       "suffix": "+",
       "labelAr": "برامج وأدوات",
       "labelEn": "Programs & Tools"
+    },
+    {
+      "number": 4,
+      "suffix": "ل",
+      "labelAr": "ث",
+      "labelEn": "d"
     }
   ]
 }
