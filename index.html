@@ -95,7 +95,7 @@
           <svg class="w-3.5 h-3.5 icon-red" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
           <span data-i18n="btnShowreel">Showreel</span>
         </button>
-        <button id="langToggleBtn" class="flex items-center justify-center px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-display font-semibold text-zinc-200 cursor-pointer">EN</button>
+        <button id="langToggleBtn" data-lang-toggle class="flex items-center justify-center px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-display font-semibold text-zinc-200 cursor-pointer">EN</button>
       </div>
     </div>
   </header>
@@ -112,9 +112,16 @@
         </g>
       </svg>
     </a>
-    <button id="mobileMenuBtn" class="p-2 bg-white/5 border border-white/10 cursor-pointer" aria-label="Menu">
-      <svg class="w-5 h-5 icon-red" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
-    </button>
+    <div class="flex items-center gap-2">
+      <button id="mobileShowreelBtn" class="flex items-center justify-center gap-1.5 h-9 px-3 btn-red-outline text-white text-xs font-bold cursor-pointer">
+        <svg class="w-3.5 h-3.5 icon-red" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        <span data-i18n="btnShowreel">Showreel</span>
+      </button>
+      <button id="mobileLangToggleBtn" data-lang-toggle class="flex items-center justify-center h-9 px-3 bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-display font-semibold text-zinc-200 cursor-pointer">EN</button>
+      <button id="mobileMenuBtn" class="flex items-center justify-center h-9 w-9 bg-white/5 border border-white/10 cursor-pointer" aria-label="Menu">
+        <svg class="w-5 h-5 icon-red" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
+    </div>
   </div>
 
   <!-- Mobile Dropdown -->
@@ -135,11 +142,12 @@
       <!-- Text Column -->
       <div class="lg:col-span-6 space-y-6 z-10">
         <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm text-zinc-300">
-          <span class="relative flex h-2.5 w-2.5">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+          <!-- Availability: green when available, red when not (switch in Pages CMS → 2. Hero) -->
+          <span id="heroAvailDot" class="relative flex h-2.5 w-2.5">
+            <span data-avail-ping class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span data-avail-core class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
           </span>
-          <span data-i18n="heroBadge">متاحة لمشاريع التصميم 2D &amp; 3D وتصميم المنتجات والبوثات والهويات</span>
+          <span id="heroAvailText">متاحة</span>
         </div>
 
         <div class="space-y-2">
@@ -193,15 +201,6 @@
         </div>
 
         <p class="text-base sm:text-lg text-zinc-300/90 leading-relaxed max-w-xl" data-i18n="heroBio">متخصصة في تصميم الأعمال ثنائية وثلاثية الأبعاد ومتمكنة في مجال الذكاء الاصطناعي، أعمل على تحويل الأفكار إلى تجربة بصرية مدروسة</p>
-
-        <div class="flex flex-wrap items-center gap-3.5 pt-2">
-          <button id="heroShowreelBtn" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl btn-red-outline text-white font-semibold text-sm sm:text-base transition-all hover:-translate-y-0.5 cursor-pointer">
-            <span class="w-7 h-7 rounded-full bg-crimson/20 flex items-center justify-center">
-              <svg class="w-3.5 h-3.5 icon-red" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-            </span>
-            <span data-i18n="ctaReel">Showreel</span>
-          </button>
-        </div>
 
         <!-- Quick Stats Strip (filled from content/sections/hero.json → stats) -->
         <div id="heroStats" class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/10"></div>

@@ -42,16 +42,20 @@ content:
     path: content/sections/hero.json
     format: json
     fields:
+      - name: available
+        label: Available for work
+        description: "On: green dot and the \"available\" text. Off: red dot and the \"not available\" text."
+        type: boolean
       - name: ar
         label: Arabic texts
         type: object
         fields:
-          - { name: heroBadge, label: Availability badge, type: text }
+          - { name: heroBadge, label: Availability badge - text when available, type: text }
+          - { name: heroBadgeBusy, label: Availability badge - text when not available, type: text }
           - { name: heroSubtitle, label: Small title, type: string }
           - { name: heroFirst, label: First name, type: string }
           - { name: heroLast, label: Last name, type: string }
           - { name: heroBio, label: Bio, type: text }
-          - { name: ctaReel, label: Showreel button, type: string }
           - { name: certifiedLabel, label: Title, type: string }
           - { name: hrsdOrg, label: Freelance document, type: string }
           - { name: hrsdRole, label: Role, type: string }
@@ -60,12 +64,12 @@ content:
         label: English texts
         type: object
         fields:
-          - { name: heroBadge, label: Availability badge, type: text }
+          - { name: heroBadge, label: Availability badge - text when available, type: text }
+          - { name: heroBadgeBusy, label: Availability badge - text when not available, type: text }
           - { name: heroSubtitle, label: Small title, type: string }
           - { name: heroFirst, label: First name, type: string }
           - { name: heroLast, label: Last name, type: string }
           - { name: heroBio, label: Bio, type: text }
-          - { name: ctaReel, label: Showreel button, type: string }
           - { name: certifiedLabel, label: Title, type: string }
           - { name: hrsdOrg, label: Freelance document, type: string }
           - { name: hrsdRole, label: Role, type: string }

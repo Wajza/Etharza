@@ -319,7 +319,7 @@ f 154 139 141 156
     // those files on GitHub, and GitHub Pages republishes the site, so every
     // change reaches every visitor.
     const CONTENT_SECTIONS = ['menu', 'hero', 'portfolio', 'before-after', 'lab', 'skills', 'contact'];
-    let siteContent = { projects: [], site: { contact: {}, beforeAfter: [], showreelUrl: '', stats: [] } };
+    let siteContent = { projects: [], site: { available: true, contact: {}, beforeAfter: [], showreelUrl: '', stats: [] } };
 
     function safeJsonParse(raw, fallback) {
       if (!raw || typeof raw !== 'string') return fallback;
@@ -360,6 +360,7 @@ f 154 139 141 156
       siteContent = {
         projects: list(sec.portfolio.projects),
         site: {
+          available: sec.hero.available !== false,
           showreelUrl: sec.hero.showreelUrl || '',
           stats: list(sec.hero.stats),
           beforeAfter: list(sec['before-after'].slides),
@@ -1765,6 +1766,27 @@ f 154 139 141 156
       updateHeroStatLabels();
     }
 
+    // ==================== AVAILABILITY BADGE ====================
+    // Switch in Pages CMS (2. Hero → Available for work): green dot and the
+    // "available" text when on, red dot and the "not available" text when off.
+    function applyAvailability() {
+      const available = siteContent.site.available !== false;
+      const text = document.getElementById('heroAvailText');
+      if (text) text.textContent = t(available ? 'heroBadge' : 'heroBadgeBusy');
+      const ping = document.querySelector('#heroAvailDot [data-avail-ping]');
+      const core = document.querySelector('#heroAvailDot [data-avail-core]');
+      if (ping) {
+        ping.classList.toggle('bg-emerald-400', available);
+        ping.classList.toggle('bg-red-500', !available);
+        ping.classList.toggle('animate-ping', available); // only pulse while available
+        ping.classList.toggle('hidden', !available);
+      }
+      if (core) {
+        core.classList.toggle('bg-emerald-500', available);
+        core.classList.toggle('bg-red-600', !available);
+      }
+    }
+
     function updateHeroStatLabels() {
       document.querySelectorAll('#heroStats [data-stat-label-ar]').forEach((el) => {
         el.textContent = currentLang === 'en' ? el.dataset.statLabelEn : el.dataset.statLabelAr;
@@ -1775,8 +1797,9 @@ f 154 139 141 156
       currentLang = lang;
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      const langBtn = document.getElementById('langToggleBtn');
-      if (langBtn) langBtn.textContent = lang === 'ar' ? 'EN' : 'عربي';
+      document.querySelectorAll('[data-lang-toggle]').forEach((btn) => {
+        btn.textContent = lang === 'ar' ? 'EN' : 'عربي';
+      });
 
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.dataset.i18n;
@@ -1793,6 +1816,7 @@ f 154 139 141 156
       renderBreakdownTabs();
       renderBreakdown();
       updateHeroStatLabels();
+      applyAvailability();
     }
 
     function applyTheme(mode) {
@@ -1947,9 +1971,9 @@ f 154 139 141 156
         });
 
         // Language & Mobile Menu
-        document.getElementById('langToggleBtn')?.addEventListener('click', () => {
+        document.querySelectorAll('[data-lang-toggle]').forEach((btn) => btn.addEventListener('click', () => {
           applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
-        });
+        }));
         document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
           document.getElementById('mobileMenu')?.classList.toggle('hidden');
         });
@@ -2020,7 +2044,7 @@ f 154 139 141 156
             applyLanguage(currentLang);
           }
         };
-        ['navShowreelBtn', 'heroShowreelBtn', 'mobileShowreelBtn'].forEach((id) => {
+        ['navShowreelBtn', 'mobileShowreelBtn'].forEach((id) => {
           document.getElementById(id)?.addEventListener('click', openShowreel);
         });
         document.getElementById('closeShowreelBtn')?.addEventListener('click', closeShowreel);

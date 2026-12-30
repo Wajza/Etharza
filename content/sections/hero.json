@@ -1,11 +1,12 @@
 {
+  "available": true,
   "ar": {
     "heroBadge": "متاحة",
+    "heroBadgeBusy": "غير متاحة",
     "heroSubtitle": "PORTFOLIO • 2D & 3D VISUAL ARTIST",
     "heroFirst": "إيثار",
     "heroLast": "الزهراني",
     "heroBio": "متخصصة في تصميم الأعمال ثنائية وثلاثية الأبعاد ومتمكنة في مجال الذكاء الاصطناعي، أعمل على تحويل الأفكار إلى تجربة بصرية مدروسة واحترافية تعكس مضمون المشروع بدقة؛ من الهويات البصرية وتصميم المنتجات والبوثات إلى الإخراج البصري والرسوم الرقمية.",
-    "ctaReel": "Showreel",
     "certifiedLabel": "شهادات واعتمادات رسمية:",
     "hrsdOrg": "وثيقة العمل الحر المعتمدة",
     "hrsdRole": "مصممة جرافيك معتمدة",
@@ -13,11 +14,11 @@
   },
   "en": {
     "heroBadge": "Available",
+    "heroBadgeBusy": "Not available",
     "heroSubtitle": "PORTFOLIO • 2D & 3D VISUAL ARTIST",
     "heroFirst": "ETHAR",
     "heroLast": "AL ZAHRANI",
     "heroBio": "Specialized in 2D & 3D design and proficient in Artificial Intelligence (AI), I create visuals that reflect the idea clearly—combining thoughtful design with artistic precision across brand identities, product modeling, and exhibition booths.",
-    "ctaReel": "Showreel",
     "certifiedLabel": "Official Accreditations:",
     "hrsdOrg": "Certified Freelance Practitioner",
     "hrsdRole": "Certified Graphic Designer",
