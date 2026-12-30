@@ -137,14 +137,14 @@ function applyAvailability() {
     const ping = badge.querySelector('[data-avail-ping]');
     if (ping) {
       ping.classList.toggle('bg-skybrand', available);
-      ping.classList.toggle('bg-red-500', !available);
+      ping.classList.toggle('bg-crimson', !available);
       ping.classList.toggle('animate-ping', available); // only pulse while available
       ping.classList.toggle('hidden', !available);
     }
     const core = badge.querySelector('[data-avail-core]');
     if (core) {
       core.classList.toggle('bg-skybrand', available);
-      core.classList.toggle('bg-red-600', !available);
+      core.classList.toggle('bg-crimson', !available);
     }
   });
 }

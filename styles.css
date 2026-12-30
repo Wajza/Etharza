@@ -1,4 +1,4 @@
-    /* Base Styling & Architectural Blueprint Grid (Brand Identity: #222222 / #E3E2DE / #C00000 / #80CCFF) */
+    /* Base Styling & Architectural Blueprint Grid (Brand Identity: #222222 / #E3E2DE / #D90429 / #80CCFF) */
     body {
       background-color: #222222;
       color: #E3E2DE;
@@ -22,7 +22,7 @@
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #222222; }
     ::-webkit-scrollbar-thumb { background: #444444; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #C00000; }
+    ::-webkit-scrollbar-thumb:hover { background: #D90429; }
 
     /* Glassmorphism & Glow */
     .glass-panel {
@@ -32,10 +32,10 @@
       border: 1px solid rgba(227, 226, 222, 0.09);
     }
 
-    /* Clean Brand Red Stroke SVG Icon Standard (#C00000) */
+    /* Clean Brand Red Stroke SVG Icon Standard (#D90429) */
     .icon-red {
-      color: #C00000;
-      stroke: #C00000;
+      color: #D90429;
+      stroke: #D90429;
       fill: none;
       stroke-width: 1.85;
       stroke-linecap: round;
@@ -71,7 +71,7 @@
       right: 0;
       width: 0%;
       height: 1px;
-      background-color: #C00000;
+      background-color: #D90429;
       transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .rp-link:hover::after {
@@ -231,7 +231,7 @@
       letter-spacing: 0.03em;
     }
     .hero-name-solid-fill {
-      fill: #C00000;
+      fill: #D90429;
       transition: fill 0.3s ease;
     }
     
@@ -250,7 +250,7 @@
     }
     .contact-tile:hover,
     .contact-tile:focus-visible {
-      color: #C00000;
+      color: #D90429;
       transform: translateY(-3px);
       outline: none;
     }
@@ -400,7 +400,7 @@
   right: 0;
   bottom: 0;
   height: var(--vol, 0%);
-  background: #C00000;
+  background: #D90429;
 }
 .reel-vslider-thumb {
   position: absolute;
@@ -410,7 +410,7 @@
   height: 14px;
   transform: translate(-50%, 50%);
   background: #E3E2DE;
-  border: 2px solid #C00000;
+  border: 2px solid #D90429;
   transition: transform 0.15s;
 }
 .reel-vslider:hover .reel-vslider-thumb,
@@ -445,7 +445,7 @@
   color: #E3E2DE;
 }
 .reel-sound-btn[aria-pressed="true"] {
-  color: #C00000;
+  color: #D90429;
 }
 .reel-sound-btn svg {
   width: 20px;
@@ -488,7 +488,7 @@
 .reel-progress-fill {
   height: 100%;
   width: calc(var(--p, 0) * 100%);
-  background: #C00000;
+  background: #D90429;
 }
 .reel-progress:hover .reel-progress-track,
 .reel-progress.is-dragging .reel-progress-track,
@@ -573,7 +573,7 @@
   left: 50%;
   width: var(--slot);
   transform: translateX(-50%);
-  background: #C00000;
+  background: #D90429;
   pointer-events: none;
 }
 .bd-wheel-row {
@@ -646,7 +646,7 @@
   display: flex;
 }
 .bd-arrow:hover:not(:disabled) {
-  background: #C00000;
+  background: #D90429;
   color: #E3E2DE;
 }
 .bd-arrow:disabled {
@@ -677,8 +677,8 @@ html[dir="rtl"] .bd-arrow svg {
   height: 0.5rem;
   border-radius: 9999px;
   flex-shrink: 0;
-  background: #C00000;
-  box-shadow: 0 0 8px #C00000;
+  background: #D90429;
+  box-shadow: 0 0 8px #D90429;
 }
 
 /* Phones: the 3D controls fit on one row above the model. The lighting and
@@ -752,8 +752,8 @@ section p:not(.keep-leading) {
 .lab-arrow--prev { inset-inline-start: 12px; }
 .lab-arrow--next { inset-inline-end: 12px; }
 .lab-arrow:hover {
-  background: #C00000;
-  border-color: #C00000;
+  background: #D90429;
+  border-color: #D90429;
 }
 .lab-arrow:focus-visible {
   outline: 2px solid #80CCFF;
@@ -768,13 +768,6 @@ html[dir="rtl"] .lab-arrow svg {
 }
 .lab-arrow[hidden] {
   display: none;
-}
-
-/* Hero glows: fade out toward the bottom of the hero, so the section's
-   overflow clipping never cuts the blurred glow in a straight line. */
-.hero-glow {
-  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
 }
 
 /* Arabic letters join up, so the wide letter spacing used on the small English
@@ -801,12 +794,36 @@ html[dir="rtl"] .eyebrow::before {
   transform: scaleX(-1);
 }
 
+/* "View" / "Rotate in 3D" on the project cards and "Get it on FAB" under the
+   3D Lab: the brand arrow after the text, pointing onward (mirrored in Arabic).
+   The arrow is sky blue on the cards; on the red FAB button (.card-link--box) it is white like the text. */
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.card-link::after {
+  content: '';
+  flex: none;
+  width: 0.9em;
+  height: 0.9em;
+  background: #80CCFF;
+  -webkit-mask: url('images/arrow.svg') no-repeat center / contain;
+  mask: url('images/arrow.svg') no-repeat center / contain;
+}
+html[dir="rtl"] .card-link::after {
+  transform: scaleX(-1);
+}
+.card-link--box::after {
+  background: currentColor;
+}
+
 /* The red + and x after the hero numbers (js/hero.js → statSuffixHtml): one size for both. */
 .stat-sign {
   flex: none;
   width: 0.56em;
   height: 0.56em;
   fill: none;
-  stroke: #C00000;
+  stroke: #D90429;
   stroke-width: 2.6;
 }

@@ -26,14 +26,14 @@
         theme: {
           extend: {
             colors: {
-              // Brand guidelines palette: #C00000, #80CCFF, #E3E2DE, #222222
+              // Brand guidelines palette: #D90429, #80CCFF, #E3E2DE, #222222
               // "white" and the grays are the guideline's light color #E3E2DE and its
               // shades over #222222, so no text uses a pure white or a cold gray.
               white: '#E3E2DE',
               zinc: { 50: '#E3E2DE', 100: '#E3E2DE', 200: '#D0CFCB', 300: '#BCBCB8', 400: '#969593', 500: '#797877', 600: '#5C5C5A', 700: '#494848', 800: '#353535', 900: '#2C2C2B', 950: '#262626' },
               surface: '#2A2A2A',
               paper: '#E3E2DE',
-              crimson: '#C00000',
+              crimson: '#D90429',
               skybrand: '#80CCFF'
             },
             fontFamily: {
@@ -47,7 +47,7 @@
   </script>
 
   <!-- ?v= makes browsers fetch the new file after a change: bump it (on the stylesheet and every script) whenever styles.css or any js/ file changes -->
-  <link rel="stylesheet" href="styles.css?v=20261231c">
+  <link rel="stylesheet" href="styles.css?v=20261231n">
 </head>
 <body class="bg-arch-grid antialiased selection:bg-crimson selection:text-white">
 
@@ -61,7 +61,7 @@
     <defs>
       <g id="logoMark">
         <path d="M81.66 2.12 L157.73 40.27 L118.54 61.65 L82.33 42.12 L42.43 63.25 L81.67 83.87 L81.67 121.87 L42.43 103.27 L42.43 143.28 L81.67 161.88 L81.67 201.89 L3.18 161.88 L3.18 41.84 Z" fill="#E3E2DE"></path>
-        <path d="M87.12 84.59 L160.82 45.12 L160.82 88.97 L132.38 139.99 L160.81 125.85 L160.60 163.79 L87.20 201.89 L86.98 162.51 L120.87 106.03 L87.12 122.52 Z" fill="#C00000"></path>
+        <path d="M87.12 84.59 L160.82 45.12 L160.82 88.97 L132.38 139.99 L160.81 125.85 L160.60 163.79 L87.20 201.89 L86.98 162.51 L120.87 106.03 L87.12 122.52 Z" fill="#D90429"></path>
       </g>
       <g id="logoWord" fill="#E3E2DE" font-family="'Alexandria', sans-serif">
         <text x="6" y="102" font-weight="800" font-size="108" letter-spacing="7">ETHAR</text>
@@ -138,14 +138,7 @@
 
   <!-- ==================== HERO SECTION ==================== -->
   <section id="home" class="relative min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-6 overflow-hidden">
-    <!-- Soft colour glows; .hero-glow fades them out before the section edge so they never end in a hard line -->
-    <div class="hero-glow pointer-events-none absolute inset-0" aria-hidden="true">
-      <div class="absolute -top-24 -left-24 w-96 h-96 bg-crimson/20 blur-[130px]"></div>
-      <div class="absolute bottom-10 right-0 w-80 h-80 bg-skybrand/15 blur-[120px]"></div>
-    </div>
-
     <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-
       <!-- On wide screens the column is as tall as the 3D stage: the name lines up with the
            top controls and the numbers end level with the bottom bar. -->
       <div class="lg:col-span-6 lg:self-stretch flex flex-col gap-5 lg:justify-between lg:pt-1.5 lg:pb-3.5 z-10">
@@ -284,7 +277,7 @@
                 <span class="text-zinc-300" data-i18n="rimColorLbl">لون الحواف (Rim):</span>
                 <div class="flex items-center gap-1.5">
                   <button data-rim-hex="#80CCFF" class="rim-swatch w-4 h-4 bg-[#80CCFF] border border-white/50 cursor-pointer" data-i18n-title="rimSky" title="سماوي"></button>
-                  <button data-rim-hex="#C00000" class="rim-swatch w-4 h-4 bg-[#C00000] border border-white/50 cursor-pointer" data-i18n-title="rimRed" title="أحمر"></button>
+                  <button data-rim-hex="#D90429" class="rim-swatch w-4 h-4 bg-[#D90429] border border-white/50 cursor-pointer" data-i18n-title="rimRed" title="أحمر"></button>
                   <button data-rim-hex="#E3E2DE" class="rim-swatch w-4 h-4 bg-[#E3E2DE] border border-white/50 cursor-pointer" data-i18n-title="rimOffWhite" title="أوف وايت"></button>
                   <input id="pickerRimColor" type="color" value="#80CCFF" class="w-5 h-5 bg-transparent border-0 cursor-pointer p-0">
                 </div>
@@ -540,7 +533,7 @@
             <span class="w-2 h-2 bg-crimson"></span>
             <span id="sfLabTitle"></span>
           </div>
-          <a href="https://www.fab.com/sellers/Etharza" target="_blank" rel="noopener noreferrer" class="text-crimson hover:underline font-semibold" data-i18n="labOpenLink">اقتنيها من FAB ↗</a>
+          <a href="https://www.fab.com/sellers/Etharza" target="_blank" rel="noopener noreferrer" class="card-link card-link--box px-4 py-2 bg-crimson hover:bg-crimson/85 text-white transition-colors font-semibold" data-i18n="labOpenLink">اقتنيها من FAB</a>
         </div>
       </div>
     </div>
@@ -619,17 +612,17 @@
   </div>
 
   <!-- Application behavior -->
-  <script src="js/ez-logo-data.js?v=20261231c"></script>
-  <script src="js/core.js?v=20261231c"></script>
-  <script src="js/hero-3d.js?v=20261231c"></script>
-  <script src="js/hero.js?v=20261231c"></script>
-  <script src="js/effects.js?v=20261231c"></script>
-  <script src="js/portfolio.js?v=20261231c"></script>
-  <script src="js/skills.js?v=20261231c"></script>
-  <script src="js/lab.js?v=20261231c"></script>
-  <script src="js/before-after.js?v=20261231c"></script>
-  <script src="js/showreel.js?v=20261231c"></script>
-  <script src="js/contact.js?v=20261231c"></script>
-  <script src="js/app.js?v=20261231c"></script>
+  <script src="js/ez-logo-data.js?v=20261231n"></script>
+  <script src="js/core.js?v=20261231n"></script>
+  <script src="js/hero-3d.js?v=20261231n"></script>
+  <script src="js/hero.js?v=20261231n"></script>
+  <script src="js/effects.js?v=20261231n"></script>
+  <script src="js/portfolio.js?v=20261231n"></script>
+  <script src="js/skills.js?v=20261231n"></script>
+  <script src="js/lab.js?v=20261231n"></script>
+  <script src="js/before-after.js?v=20261231n"></script>
+  <script src="js/showreel.js?v=20261231n"></script>
+  <script src="js/contact.js?v=20261231n"></script>
+  <script src="js/app.js?v=20261231n"></script>
 
 </body></html>

@@ -62,7 +62,7 @@ function projectCardHtml(p) {
           <div class="flex flex-wrap gap-1.5">
             ${tools.slice(0, 3).map((tool) => `<span class="px-2 py-0.5 bg-white/5 text-[10px] text-zinc-300">${escapeHtml(tool)}</span>`).join('')}
           </div>
-          <button data-open-project="${key}" class="text-xs font-bold text-crimson hover:text-skybrand transition-colors cursor-pointer shrink-0">
+          <button data-open-project="${key}" class="card-link text-xs font-bold text-skybrand hover:text-white transition-colors cursor-pointer shrink-0">
             ${escapeHtml(t(sketchfabModelId(p) ? 'rotate3d' : 'viewFull'))}
           </button>
         </div>
