@@ -47,7 +47,7 @@
   </script>
 
   <!-- ?v= makes browsers fetch the new file after a change: bump it (on the stylesheet and every script) whenever styles.css or any js/ file changes -->
-  <link rel="stylesheet" href="styles.css?v=20261231a">
+  <link rel="stylesheet" href="styles.css?v=20261231c">
 </head>
 <body class="bg-arch-grid antialiased selection:bg-crimson selection:text-white">
 
@@ -56,30 +56,29 @@
   <!-- Subtle Sky-Blue (#80CCFF) Mouse Sparks Canvas -->
   <canvas id="cursorSparksCanvas" aria-hidden="true"></canvas>
 
-  <!-- ==================== TOP FLOATING HEADER NAVIGATION (SHARP EDGES) ==================== -->
+  <!-- The header logo, drawn once and reused by the desktop and phone headers -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <defs>
+      <g id="logoMark">
+        <path d="M81.66 2.12 L157.73 40.27 L118.54 61.65 L82.33 42.12 L42.43 63.25 L81.67 83.87 L81.67 121.87 L42.43 103.27 L42.43 143.28 L81.67 161.88 L81.67 201.89 L3.18 161.88 L3.18 41.84 Z" fill="#E3E2DE"></path>
+        <path d="M87.12 84.59 L160.82 45.12 L160.82 88.97 L132.38 139.99 L160.81 125.85 L160.60 163.79 L87.20 201.89 L86.98 162.51 L120.87 106.03 L87.12 122.52 Z" fill="#C00000"></path>
+      </g>
+      <g id="logoWord" fill="#E3E2DE" font-family="'Alexandria', sans-serif">
+        <text x="6" y="102" font-weight="800" font-size="108" letter-spacing="7">ETHAR</text>
+        <text x="8" y="180" font-weight="600" font-size="56" letter-spacing="8.5">AL ZAHRANI</text>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- ==================== HEADER (wide screens) ==================== -->
   <header class="fixed top-4 inset-x-4 sm:inset-x-6 z-50 hidden lg:block">
     <div class="max-w-7xl mx-auto bg-[#1C1C1C]/90 backdrop-blur-xl border border-white/15 px-5 py-3 shadow-[0_12px_40px_rgba(0,0,0,0.55)] flex items-center justify-between gap-4">
-      <!-- Official Static Brand Logo (No Animation) -->
-      <a id="navBrandLogoLink" href="#home" dir="ltr" class="brand-official-logo block focus:outline-none py-0.5 shrink-0" aria-label="Ethar Al Zahrani Official Logo">
-        <svg class="brand-logo-rtl h-8 w-auto" viewBox="0 0 650 206" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <text x="6" y="102" fill="#E3E2DE" font-family="'Alexandria', sans-serif" font-weight="800" font-size="108" letter-spacing="7">ETHAR</text>
-          <text x="8" y="180" fill="#E3E2DE" font-family="'Alexandria', sans-serif" font-weight="600" font-size="56" letter-spacing="8.5">AL ZAHRANI</text>
-          <g transform="translate(480, 0)">
-            <path d="M81.66 2.12 L157.73 40.27 L118.54 61.65 L82.33 42.12 L42.43 63.25 L81.67 83.87 L81.67 121.87 L42.43 103.27 L42.43 143.28 L81.67 161.88 L81.67 201.89 L3.18 161.88 L3.18 41.84 Z" fill="#E3E2DE"></path>
-            <path d="M87.12 84.59 L160.82 45.12 L160.82 88.97 L132.38 139.99 L160.81 125.85 L160.60 163.79 L87.20 201.89 L86.98 162.51 L120.87 106.03 L87.12 122.52 Z" fill="#C00000"></path>
-          </g>
-        </svg>
-        <svg class="brand-logo-ltr h-8 w-auto" viewBox="0 0 650 206" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g transform="translate(0, 0)">
-            <path d="M81.66 2.12 L157.73 40.27 L118.54 61.65 L82.33 42.12 L42.43 63.25 L81.67 83.87 L81.67 121.87 L42.43 103.27 L42.43 143.28 L81.67 161.88 L81.67 201.89 L3.18 161.88 L3.18 41.84 Z" fill="#E3E2DE"></path>
-            <path d="M87.12 84.59 L160.82 45.12 L160.82 88.97 L132.38 139.99 L160.81 125.85 L160.60 163.79 L87.20 201.89 L86.98 162.51 L120.87 106.03 L87.12 122.52 Z" fill="#C00000"></path>
-          </g>
-          <text x="196" y="102" fill="#E3E2DE" font-family="'Alexandria', sans-serif" font-weight="800" font-size="108" letter-spacing="7">ETHAR</text>
-          <text x="198" y="180" fill="#E3E2DE" font-family="'Alexandria', sans-serif" font-weight="600" font-size="56" letter-spacing="8.5">AL ZAHRANI</text>
-        </svg>
+      <a href="#home" dir="ltr" class="block focus:outline-none py-0.5 shrink-0" aria-label="Ethar Al Zahrani">
+        <svg class="brand-logo-rtl h-8 w-auto" viewBox="0 0 650 206" aria-hidden="true"><use href="#logoWord"></use><use href="#logoMark" x="480"></use></svg>
+        <svg class="brand-logo-ltr h-8 w-auto" viewBox="0 0 650 206" aria-hidden="true"><use href="#logoMark"></use><use href="#logoWord" x="190"></use></svg>
       </a>
 
-      <!-- Horizontal Navigation Links (Sharp & Kinetic Hover) -->
+      <!-- Menu links -->
       <nav class="flex items-center gap-6 text-sm font-medium">
         <a href="#home" class="rp-link py-1" data-i18n="navHome">الرئيسية</a>
         <a href="#showreel" class="rp-link py-1" data-i18n="navReel">Showreel</a>
@@ -95,46 +94,39 @@
 
       <!-- Header Tools: availability (switch in Pages CMS → 2. Hero) + language -->
       <div class="flex items-stretch gap-2 shrink-0">
-        <div data-avail class="avail-badge inline-flex items-center gap-2 px-3 bg-white/5 border border-white/10 text-xs text-zinc-300 whitespace-nowrap">
+        <div data-avail class="inline-flex items-center gap-2 px-3 bg-white/5 border border-white/10 text-xs text-zinc-300 whitespace-nowrap">
           <span class="relative flex h-2 w-2">
-            <span data-avail-ping class="animate-ping absolute inline-flex h-full w-full rounded-full bg-skybrand opacity-75"></span>
-            <span data-avail-core class="relative inline-flex rounded-full h-2 w-2 bg-skybrand"></span>
+            <span data-avail-ping class="animate-ping absolute inline-flex h-full w-full bg-skybrand opacity-75"></span>
+            <span data-avail-core class="relative inline-flex h-2 w-2 bg-skybrand"></span>
           </span>
           <span data-avail-text>متاحة</span>
         </div>
-        <button id="langToggleBtn" data-lang-toggle class="flex items-center justify-center px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-display font-semibold text-zinc-200 cursor-pointer">EN</button>
+        <button data-lang-toggle class="flex items-center justify-center px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-display font-semibold text-zinc-200 cursor-pointer">EN</button>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Top Header (Shown only on screens < 1024px) -->
+  <!-- ==================== HEADER (phones and tablets, under 1024px) ==================== -->
   <div class="lg:hidden fixed top-0 inset-x-0 z-50 bg-[#1C1C1C]/95 backdrop-blur-md border-b border-white/10 px-4 py-3 flex items-center justify-between">
-    <a href="#home" dir="ltr" class="brand-official-logo inline-flex items-center">
-      <svg class="h-8 w-auto" viewBox="0 0 650 206" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <text x="6" y="102" fill="#E3E2DE" font-family="'Alexandria', sans-serif" font-weight="800" font-size="108" letter-spacing="7">ETHAR</text>
-        <text x="8" y="180" fill="#E3E2DE" font-family="'Alexandria', sans-serif" font-weight="600" font-size="56" letter-spacing="8.5">AL ZAHRANI</text>
-        <g transform="translate(480, 0)">
-          <path d="M81.66 2.12 L157.73 40.27 L118.54 61.65 L82.33 42.12 L42.43 63.25 L81.67 83.87 L81.67 121.87 L42.43 103.27 L42.43 143.28 L81.67 161.88 L81.67 201.89 L3.18 161.88 L3.18 41.84 Z" fill="#E3E2DE"></path>
-          <path d="M87.12 84.59 L160.82 45.12 L160.82 88.97 L132.38 139.99 L160.81 125.85 L160.60 163.79 L87.20 201.89 L86.98 162.51 L120.87 106.03 L87.12 122.52 Z" fill="#C00000"></path>
-        </g>
-      </svg>
+    <a href="#home" dir="ltr" class="inline-flex items-center" aria-label="Ethar Al Zahrani">
+      <svg class="h-8 w-auto" viewBox="0 0 650 206" aria-hidden="true"><use href="#logoWord"></use><use href="#logoMark" x="480"></use></svg>
     </a>
     <div class="flex items-center gap-2">
-      <div data-avail class="avail-badge inline-flex items-center gap-2 px-3 bg-white/5 border border-white/10 text-xs text-zinc-300 whitespace-nowrap h-9">
+      <div data-avail class="inline-flex items-center gap-2 px-3 bg-white/5 border border-white/10 text-xs text-zinc-300 whitespace-nowrap h-9">
         <span class="relative flex h-2 w-2">
-          <span data-avail-ping class="animate-ping absolute inline-flex h-full w-full rounded-full bg-skybrand opacity-75"></span>
-          <span data-avail-core class="relative inline-flex rounded-full h-2 w-2 bg-skybrand"></span>
+          <span data-avail-ping class="animate-ping absolute inline-flex h-full w-full bg-skybrand opacity-75"></span>
+          <span data-avail-core class="relative inline-flex h-2 w-2 bg-skybrand"></span>
         </span>
         <span data-avail-text>متاحة</span>
       </div>
-      <button id="mobileLangToggleBtn" data-lang-toggle class="flex items-center justify-center h-9 px-3 bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-display font-semibold text-zinc-200 cursor-pointer">EN</button>
+      <button data-lang-toggle class="flex items-center justify-center h-9 px-3 bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-display font-semibold text-zinc-200 cursor-pointer">EN</button>
       <button id="mobileMenuBtn" class="flex items-center justify-center h-9 w-9 bg-white/5 border border-white/10 cursor-pointer" aria-label="Menu">
         <svg class="w-5 h-5 icon-red" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
       </button>
     </div>
   </div>
 
-  <!-- Mobile Dropdown -->
+  <!-- Phone menu (opened by the menu button) -->
   <div id="mobileMenu" class="hidden lg:hidden fixed top-14 inset-x-0 z-50 bg-[#1C1C1C] border-b border-white/10 p-4 space-y-2 shadow-2xl">
     <a href="#showreel" class="mobile-nav-link block px-4 py-2.5 hover:bg-white/5 text-zinc-200 font-medium" data-i18n="navReel">Showreel</a>
     <a href="#work" class="mobile-nav-link block px-4 py-2.5 hover:bg-white/5 text-zinc-200 font-medium" data-i18n="navWork">معرض الأعمال</a>
@@ -148,17 +140,19 @@
   <section id="home" class="relative min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-6 overflow-hidden">
     <!-- Soft colour glows; .hero-glow fades them out before the section edge so they never end in a hard line -->
     <div class="hero-glow pointer-events-none absolute inset-0" aria-hidden="true">
-      <div class="absolute -top-24 -left-24 w-96 h-96 bg-crimson/20 rounded-full blur-[130px]"></div>
-      <div class="absolute bottom-10 right-0 w-80 h-80 bg-skybrand/15 rounded-full blur-[120px]"></div>
+      <div class="absolute -top-24 -left-24 w-96 h-96 bg-crimson/20 blur-[130px]"></div>
+      <div class="absolute bottom-10 right-0 w-80 h-80 bg-skybrand/15 blur-[120px]"></div>
     </div>
 
     <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-      <!-- Text Column -->
-      <div class="lg:col-span-6 space-y-6 z-10">
+
+      <!-- On wide screens the column is as tall as the 3D stage: the name lines up with the
+           top controls and the numbers end level with the bottom bar. -->
+      <div class="lg:col-span-6 lg:self-stretch flex flex-col gap-5 lg:justify-between lg:pt-1.5 lg:pb-3.5 z-10">
         <div class="space-y-2">
           <p class="eyebrow font-display text-white font-bold tracking-[0.22em] text-[13px] sm:text-[15px] uppercase" data-i18n="heroSubtitle">PORTFOLIO • 2D &amp; 3D VISUAL ARTIST</p>
 
-          <!-- Medium-Weight Hero Name with Moving Thin Outer Sky-Blue Stroke Only (Zero Inner Intersections) -->
+          <!-- The name: a solid fill plus a thin sky-blue outline with a light moving along it (js/hero.js) -->
           <div id="heroNameStage" class="hero-name-stage">
             <svg id="heroNameSvg" viewBox="-344.5812683105469 -7.930879592895508 356.5812683105469 123.889404296875" preserveAspectRatio="xMinYMid meet" aria-label="إيثار الزهراني" style="max-width: 357px;">
               <defs>
@@ -187,7 +181,7 @@
               </defs>
 
               <!-- Layer 1: Thin Moving Sky-Blue Outer Stroke Only -->
-              <text id="heroNameStrokeText" x="0" y="66" class="hero-svg-text-base" fill="url(#heroMovingStrokeGrad)" filter="url(#heroThinStrokeFilter)" direction="rtl" text-anchor="start">
+              <text x="0" y="66" class="hero-svg-text-base" fill="url(#heroMovingStrokeGrad)" filter="url(#heroThinStrokeFilter)" direction="rtl" text-anchor="start">
                 <tspan class="svg-hero-first">إيثار</tspan><tspan> </tspan><tspan class="svg-hero-last">الزهراني</tspan>
               </text>
 
@@ -205,60 +199,62 @@
           </div>
         </div>
 
-        <p class="text-base sm:text-lg text-zinc-300/90 leading-relaxed max-w-xl" data-i18n="heroBio">متخصصة في تصميم الأعمال ثنائية وثلاثية الأبعاد ومتمكنة في مجال الذكاء الاصطناعي، أعمل على تحويل الأفكار إلى تجربة بصرية مدروسة</p>
+        <div class="space-y-5">
+          <p class="text-base sm:text-lg text-zinc-300/90 leading-relaxed max-w-xl" data-i18n="heroBio">متخصصة في تصميم الأعمال ثنائية وثلاثية الأبعاد ومتمكنة في مجال الذكاء الاصطناعي، أعمل على تحويل الأفكار إلى تجربة بصرية مدروسة</p>
 
-        <!-- Quick Stats Strip (filled from content/sections/hero.json → stats) -->
-        <div id="heroStats" class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/10"></div>
+          <!-- Quick Stats Strip (filled from content/sections/hero.json → stats) -->
+          <div id="heroStats" class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/10"></div>
+        </div>
       </div>
 
-      <!-- ==================== INTERACTIVE 3D STAGE (REAL EZ LOGO + SKY-BLUE STROKE CUBE + RINGS + LIGHTING) ==================== -->
+      <!-- ==================== 3D LOGO (js/hero-3d.js) ==================== -->
       <div class="lg:col-span-6 relative">
-        <div id="hero3dStageCard" class="relative w-full aspect-square max-w-[640px] mx-auto lg:max-w-none">
+        <div class="relative w-full aspect-square max-w-[640px] mx-auto lg:max-w-none">
           <!-- HUD: Wireframe Modes + Pause + Lighting Studio + Outer Frame -->
           <div id="hero3dHud" class="absolute top-0 inset-x-3.5 z-20 flex flex-wrap items-center justify-between gap-1.5 pointer-events-none">
             <!-- Wireframe Mode Switcher: Solid | Quads | Tris | Hybrid -->
-            <div class="pointer-events-auto inline-flex items-center p-1 rounded-xl bg-black/75 border border-white/15 backdrop-blur-md gap-1">
-              <button data-wf-mode="solid" class="wf-mode-btn px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-display font-bold bg-crimson text-white transition-all cursor-pointer">SOLID</button>
-              <button data-wf-mode="quads" class="wf-mode-btn px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-display font-bold text-zinc-300 hover:text-white hover:bg-white/10 transition-all cursor-pointer">QUADS</button>
-              <button data-wf-mode="tris" class="wf-mode-btn px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-display font-bold text-zinc-300 hover:text-white hover:bg-white/10 transition-all cursor-pointer">TRIS</button>
-              <button data-wf-mode="hybrid" class="wf-mode-btn px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-display font-bold text-zinc-300 hover:text-white hover:bg-white/10 transition-all cursor-pointer">HYBRID</button>
+            <div class="pointer-events-auto inline-flex items-center p-1 bg-black/75 border border-white/15 backdrop-blur-md gap-1">
+              <button data-wf-mode="solid" class="wf-mode-btn px-2.5 py-1 text-[10px] sm:text-[11px] font-display font-bold bg-crimson text-white transition-all cursor-pointer">SOLID</button>
+              <button data-wf-mode="quads" class="wf-mode-btn px-2.5 py-1 text-[10px] sm:text-[11px] font-display font-bold text-zinc-300 hover:text-white hover:bg-white/10 transition-all cursor-pointer">QUADS</button>
+              <button data-wf-mode="tris" class="wf-mode-btn px-2.5 py-1 text-[10px] sm:text-[11px] font-display font-bold text-zinc-300 hover:text-white hover:bg-white/10 transition-all cursor-pointer">TRIS</button>
+              <button data-wf-mode="hybrid" class="wf-mode-btn px-2.5 py-1 text-[10px] sm:text-[11px] font-display font-bold text-zinc-300 hover:text-white hover:bg-white/10 transition-all cursor-pointer">HYBRID</button>
             </div>
 
             <div class="pointer-events-auto flex items-stretch gap-1.5">
               <!-- Pause / Play Auto-Spin -->
-              <button id="heroSpinToggle" class="inline-flex items-center justify-center px-2 rounded-xl bg-black/75 hover:bg-white/20 border border-white/15 transition-colors cursor-pointer" data-i18n-title="spinToggleTitle" title="إيقاف / تشغيل الدوران">
+              <button id="heroSpinToggle" class="inline-flex items-center justify-center px-2 bg-black/75 hover:bg-white/20 border border-white/15 transition-colors cursor-pointer" data-i18n-title="spinToggleTitle" title="إيقاف / تشغيل الدوران">
                 <span id="heroSpinIcon" class="flex items-center justify-center">
                   <svg class="w-3.5 h-3.5 icon-red" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
                 </span>
               </button>
               <!-- 3D Lighting Studio Button -->
-              <button id="heroLightPanelBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-black/75 hover:bg-skybrand/20 border border-skybrand/40 text-[10px] sm:text-[11px] font-bold text-zinc-200 transition-all cursor-pointer" data-i18n-title="light3dTitle" title="تعديل إضاءة المجسم 3D">
+              <button id="heroLightPanelBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-black/75 hover:bg-skybrand/20 border border-skybrand/40 text-[10px] sm:text-[11px] font-bold text-zinc-200 transition-all cursor-pointer" data-i18n-title="light3dTitle" title="تعديل إضاءة المجسم 3D">
                 <svg class="w-3.5 h-3.5 icon-sky" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
                 <span class="hud-label" data-i18n="light3dBtn">إضاءة 3D</span>
               </button>
               <!-- Outer Decorative Frame Switcher -->
-              <button id="heroFrameToggle" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-black/75 hover:bg-skybrand/20 border border-white/15 hover:border-skybrand/50 text-[10px] sm:text-[11px] font-bold text-zinc-200 transition-all cursor-pointer" data-i18n-title="frameToggleTitle" title="تغيير الإطار المحيط بالمجسم"><svg class="w-3.5 h-3.5 icon-sky" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"></rect><circle cx="12" cy="12" r="4"></circle></svg><span class="hud-label">مكعب + حلقة</span></button>
+              <button id="heroFrameToggle" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-black/75 hover:bg-skybrand/20 border border-white/15 hover:border-skybrand/50 text-[10px] sm:text-[11px] font-bold text-zinc-200 transition-all cursor-pointer" data-i18n-title="frameToggleTitle" title="تغيير الإطار المحيط بالمجسم"><svg class="w-3.5 h-3.5 icon-sky" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"></rect><circle cx="12" cy="12" r="4"></circle></svg><span class="hud-label">مكعب + حلقة</span></button>
             </div>
           </div>
 
           <!-- Floating 3D Lighting Control Panel -->
-          <div id="heroLightPanel" class="hidden absolute top-[46px] left-3.5 z-30 w-64 rounded-2xl bg-[#1C1C1C]/95 backdrop-blur-xl border border-skybrand/40 p-3.5 shadow-2xl space-y-3 text-xs">
+          <div id="heroLightPanel" class="hidden absolute top-[46px] left-3.5 z-30 w-64 bg-[#1C1C1C]/95 backdrop-blur-xl border border-skybrand/40 p-3.5 shadow-2xl space-y-3 text-xs">
             <div class="flex items-center justify-between border-b border-white/10 pb-2">
               <span class="font-bold text-white flex items-center gap-1.5">
                 <svg class="w-3.5 h-3.5 icon-sky" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"></path></svg>
                 <span data-i18n="light3dPanelTitle">تحكم إضاءة 3D</span>
               </span>
-              <button id="closeHeroLightPanel" class="p-1 rounded-lg bg-white/10 hover:bg-crimson/30 cursor-pointer">
+              <button id="closeHeroLightPanel" class="p-1 bg-white/10 hover:bg-crimson/30 cursor-pointer">
                 <svg class="w-3 h-3 icon-red" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
               </button>
             </div>
 
             <!-- Lighting Presets -->
             <div class="grid grid-cols-2 gap-1.5">
-              <button data-light-preset="brand" class="light-preset-btn px-2 py-1.5 rounded-lg border text-[10px] font-bold text-white cursor-pointer bg-white/5 border-white/10" data-i18n="presetBrand">هوية سماوي</button>
-              <button data-light-preset="studio" class="light-preset-btn px-2 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[10px] font-bold text-zinc-200 cursor-pointer" data-i18n="presetStudio">استوديو ناصع</button>
-              <button data-light-preset="crimson" class="light-preset-btn px-2 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[10px] font-bold text-zinc-200 cursor-pointer" data-i18n="presetCrimson">أحمر درامي</button>
-              <button data-light-preset="contrast" class="light-preset-btn px-2 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[10px] font-bold text-zinc-200 cursor-pointer" data-i18n="presetContrast">تباين عالي</button>
+              <button data-light-preset="brand" class="light-preset-btn px-2 py-1.5 border text-[10px] font-bold text-white cursor-pointer bg-white/5 border-white/10" data-i18n="presetBrand">هوية سماوي</button>
+              <button data-light-preset="studio" class="light-preset-btn px-2 py-1.5 bg-white/5 border border-white/10 text-[10px] font-bold text-zinc-200 cursor-pointer" data-i18n="presetStudio">استوديو ناصع</button>
+              <button data-light-preset="crimson" class="light-preset-btn px-2 py-1.5 bg-white/5 border border-white/10 text-[10px] font-bold text-zinc-200 cursor-pointer" data-i18n="presetCrimson">أحمر درامي</button>
+              <button data-light-preset="contrast" class="light-preset-btn px-2 py-1.5 bg-white/5 border border-white/10 text-[10px] font-bold text-zinc-200 cursor-pointer" data-i18n="presetContrast">تباين عالي</button>
             </div>
 
             <!-- Sliders -->
@@ -287,10 +283,10 @@
               <div class="flex items-center justify-between pt-1">
                 <span class="text-zinc-300" data-i18n="rimColorLbl">لون الحواف (Rim):</span>
                 <div class="flex items-center gap-1.5">
-                  <button data-rim-hex="#80CCFF" class="rim-swatch w-4 h-4 rounded-full bg-[#80CCFF] border border-white/50 cursor-pointer" data-i18n-title="rimSky" title="سماوي"></button>
-                  <button data-rim-hex="#C00000" class="rim-swatch w-4 h-4 rounded-full bg-[#C00000] border border-white/50 cursor-pointer" data-i18n-title="rimRed" title="أحمر"></button>
-                  <button data-rim-hex="#E3E2DE" class="rim-swatch w-4 h-4 rounded-full bg-[#E3E2DE] border border-white/50 cursor-pointer" data-i18n-title="rimOffWhite" title="أوف وايت"></button>
-                  <input id="pickerRimColor" type="color" value="#80CCFF" class="w-5 h-5 rounded bg-transparent border-0 cursor-pointer p-0">
+                  <button data-rim-hex="#80CCFF" class="rim-swatch w-4 h-4 bg-[#80CCFF] border border-white/50 cursor-pointer" data-i18n-title="rimSky" title="سماوي"></button>
+                  <button data-rim-hex="#C00000" class="rim-swatch w-4 h-4 bg-[#C00000] border border-white/50 cursor-pointer" data-i18n-title="rimRed" title="أحمر"></button>
+                  <button data-rim-hex="#E3E2DE" class="rim-swatch w-4 h-4 bg-[#E3E2DE] border border-white/50 cursor-pointer" data-i18n-title="rimOffWhite" title="أوف وايت"></button>
+                  <input id="pickerRimColor" type="color" value="#80CCFF" class="w-5 h-5 bg-transparent border-0 cursor-pointer p-0">
                 </div>
               </div>
             </div>
@@ -299,10 +295,10 @@
           <!-- Three.js Canvas Container (larger than the stage so the model reads bigger; the controls stay inside the stage) -->
           <div id="heroCanvasContainer" class="absolute -inset-[12%] cursor-grab active:cursor-grabbing"></div>
 
-          <!-- Bottom Telemetry Bar -->
+          <!-- Bottom bar: drag hint and polygon count -->
           <div class="absolute bottom-3.5 inset-x-3.5 z-20 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] pointer-events-none">
-            <span class="px-2.5 py-1 rounded-lg bg-black/75 border border-white/10 text-zinc-300" data-i18n="dragHint">اسحب للتدوير 360° • عجلة الماوس للتكبير</span>
-            <span id="heroPolyStats" class="font-display text-skybrand font-semibold px-2.5 py-1 rounded-lg bg-black/75 border border-skybrand/30">QUADS: 152 • TRIS: 304</span>
+            <span class="px-2.5 py-1 bg-black/75 border border-white/10 text-zinc-300" data-i18n="dragHint">اسحب للتدوير 360° • عجلة الماوس للتكبير</span>
+            <span id="heroPolyStats" class="font-display text-skybrand font-semibold px-2.5 py-1 bg-black/75 border border-skybrand/30">QUADS: 152 • TRIS: 304</span>
           </div>
         </div>
       </div>
@@ -317,8 +313,8 @@
     <div class="reel-stage">
       <div class="reel-head" id="reelHead">
         <span class="eyebrow font-display text-skybrand text-[13px] font-bold tracking-[0.25em] uppercase mb-2" data-i18n="reelTag">MY SHOWREEL</span>
-        <h2 id="reelHeading" class="font-display text-2xl sm:text-3xl font-black text-white" data-i18n="reelHeading">Showreel</h2>
-        <p class="section-sub text-sm text-zinc-400" data-i18n="reelSub"></p>
+        <h2 id="reelHeading" class="text-3xl sm:text-4xl font-black text-white" data-i18n="reelHeading">Showreel</h2>
+        <p class="section-sub text-zinc-400 text-sm sm:text-base" data-i18n="reelSub"></p>
       </div>
 
       <div class="reel-frame" id="reelFrame">
@@ -353,36 +349,21 @@
         <span class="text-sm sm:text-base font-bold text-white" data-i18n="certifiedLabel">شهادات واعتمادات رسمية:</span>
       </div>
 
-      <!-- Row 1: Prominent Ministry & Government Accreditations (HRSD + Freelance | MCIT + SDA) -->
+      <!-- Row 1: government accreditations -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <!-- 1) Certified Graphic Designer + HRSD & Freelance Official Monochrome Logos -->
-        <div class="accred-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+        <!-- Freelance document + HRSD and Freelance logos -->
+        <div class="accred-card p-5 flex flex-col justify-between gap-4">
           <div class="flex items-start justify-between gap-3">
             <div class="leading-tight">
               <div class="text-xs font-medium text-skybrand" data-i18n="hrsdOrg">وثيقة العمل الحر المعتمدة</div>
               <div class="text-base sm:text-lg font-extrabold text-white mt-1" data-i18n="hrsdRole">مصممة جرافيك معتمدة</div>
             </div>
-            <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-[10px] font-display font-bold text-white uppercase tracking-wider shrink-0">HRSD • KSA</span>
+            <span class="px-2.5 py-1 bg-white/10 border border-white/15 text-[10px] font-display font-bold text-white uppercase tracking-wider shrink-0">HRSD • KSA</span>
           </div>
-          <!-- HRSD & Freelance Prominent Logos Row -->
-          <div class="flex flex-wrap items-center justify-around sm:justify-between gap-4 pt-3.5 border-t border-white/15">
-            <!-- Ministry of Human Resources & Social Development (HRSD) -->
-            <div class="flex items-center justify-center">
-              <img src="https://ar.wikipedia.org/wiki/Special:FilePath/Ministry_of_Human_Resources_and_Social_Development.svg" alt="وزارة الموارد البشرية والتنمية الاجتماعية" class="accred-img-mono h-10 sm:h-11 w-auto max-w-[185px] object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-              <svg class="hidden entity-svg-mono h-10 w-auto" viewBox="0 0 165 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="الموارد البشرية والتنمية الاجتماعية">
-                <g transform="translate(130, 3)" fill="currentColor">
-                  <path d="M16 2 C12.5 9 12.5 16 16 22 C19.5 16 19.5 9 16 2 Z"></path>
-                  <path d="M27 8 C21.5 11.5 18 16 17 22 C23 19.5 26 14 27 8 Z" opacity="0.85"></path>
-                  <path d="M5 8 C10.5 11.5 14 16 15 22 C9 19.5 6 14 5 8 Z" opacity="0.85"></path>
-                  <path d="M29 19.5 C23.5 19.5 19 21.5 17 25 C22.5 25 27 23 29 19.5 Z" opacity="0.7"></path>
-                  <path d="M3 19.5 C8.5 19.5 13 21.5 15 25 C9.5 25 5 23 3 19.5 Z" opacity="0.7"></path>
-                </g>
-                <text x="122" y="17" text-anchor="end" fill="currentColor" font-family="'Alexandria','Noto Kufi Arabic',sans-serif" font-size="11" font-weight="800">الموارد البشرية</text>
-                <text x="122" y="32" text-anchor="end" fill="currentColor" font-family="'Alexandria','Noto Kufi Arabic',sans-serif" font-size="9.5" font-weight="600" opacity="0.88">والتنمية الاجتماعية</text>
-              </svg>
-            </div>
+                    <div class="flex flex-wrap items-center justify-around sm:justify-between gap-4 pt-3.5 border-t border-white/15">
+            <img src="https://ar.wikipedia.org/wiki/Special:FilePath/Ministry_of_Human_Resources_and_Social_Development.svg" alt="وزارة الموارد البشرية والتنمية الاجتماعية" class="accred-img-mono h-10 sm:h-11 w-auto max-w-[185px] object-contain">
             <span class="hidden sm:block h-8 w-px bg-white/20 shrink-0"></span>
-            <!-- Freelance Platform (العمل الحر) Prominent Monochrome SVG -->
+            <!-- Freelance platform (العمل الحر) -->
             <svg class="entity-svg-mono h-10 sm:h-11 w-auto shrink-0" viewBox="0 0 108 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="العمل الحر">
               <text x="54" y="18" text-anchor="middle" fill="currentColor" font-family="'Alexandria','Noto Kufi Arabic',sans-serif" font-size="14.5" font-weight="800">العمل</text>
               <text x="54" y="33" text-anchor="middle" fill="currentColor" font-family="'Alexandria','Noto Kufi Arabic',sans-serif" font-size="13.5" font-weight="700">الحر</text>
@@ -392,48 +373,27 @@
           </div>
         </div>
 
-        <!-- 2) Digital Hemam Bootcamps + MCIT & SDA Official Monochrome Logos -->
-        <div class="accred-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+        <!-- Digital Hemam bootcamps + MCIT and SDA logos -->
+        <div class="accred-card p-5 flex flex-col justify-between gap-4">
           <div class="flex items-start justify-between gap-3">
             <div class="leading-tight">
               <div class="text-xs font-display text-skybrand uppercase tracking-wider">Unreal Engine • CG Spectrum</div>
               <div class="text-base sm:text-lg font-extrabold text-white mt-1" data-i18n="badgeBootcamp">معسكرات همة الرقمية</div>
             </div>
-            <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-[10px] font-display font-bold text-white uppercase tracking-wider shrink-0">UE5</span>
+            <span class="px-2.5 py-1 bg-white/10 border border-white/15 text-[10px] font-display font-bold text-white uppercase tracking-wider shrink-0">UE5</span>
           </div>
-          <!-- MCIT & SDA Prominent Official Logos Row -->
-          <div class="flex flex-wrap items-center justify-around sm:justify-between gap-4 pt-3.5 border-t border-white/15">
-            <!-- Ministry of Communications & Information Technology (MCIT) Official Logo -->
-            <div class="flex items-center justify-center">
-              <img src="https://ar.wikipedia.org/wiki/Special:FilePath/%D9%88%D8%B2%D8%A7%D8%B1%D8%A9_%D8%A7%D9%84%D8%A7%D8%AA%D8%B5%D8%A7%D9%84%D8%A7%D8%AA_%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9.svg" alt="وزارة الاتصالات وتقنية المعلومات MCIT" class="accred-img-mono h-10 sm:h-11 w-auto max-w-[205px] object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-              <svg class="hidden entity-svg-mono h-10 w-auto" viewBox="0 0 170 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="وزارة الاتصالات وتقنية المعلومات">
-                <g stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill="none" transform="translate(4, 3)">
-                  <polygon points="14,3 30,13 24,31 7,25"></polygon>
-                  <polyline points="7,12 20,6 32,24 16,33"></polyline>
-                </g>
-                <text x="166" y="15" text-anchor="end" fill="currentColor" font-family="'Alexandria','Noto Kufi Arabic',sans-serif" font-size="10.2" font-weight="800">وزارة الاتصالات</text>
-                <text x="166" y="27" text-anchor="end" fill="currentColor" font-family="'Alexandria','Noto Kufi Arabic',sans-serif" font-size="9.2" font-weight="600" opacity="0.9">وتقنية المعلومات</text>
-                <text x="166" y="37" text-anchor="end" fill="currentColor" font-family="'Alexandria',sans-serif" font-size="6.4" font-weight="600" letter-spacing="0.4" opacity="0.78">MINISTRY OF COMMUNICATIONS &amp; IT</text>
-              </svg>
-            </div>
+                    <div class="flex flex-wrap items-center justify-around sm:justify-between gap-4 pt-3.5 border-t border-white/15">
+            <img src="https://ar.wikipedia.org/wiki/Special:FilePath/%D9%88%D8%B2%D8%A7%D8%B1%D8%A9_%D8%A7%D9%84%D8%A7%D8%AA%D8%B5%D8%A7%D9%84%D8%A7%D8%AA_%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9.svg" alt="وزارة الاتصالات وتقنية المعلومات MCIT" class="accred-img-mono h-10 sm:h-11 w-auto max-w-[205px] object-contain">
             <span class="hidden sm:block h-8 w-px bg-white/20 shrink-0"></span>
-            <!-- Saudi Digital Academy (SDA) Official Logo -->
-            <div class="flex items-center justify-center">
-              <img src="https://ar.wikipedia.org/wiki/Special:FilePath/Sda-logo-crop.svg" alt="الأكاديمية السعودية الرقمية SDA" class="accred-img-mono h-9 sm:h-10 w-auto max-w-[185px] object-contain" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-              <svg class="hidden entity-svg-mono h-9 w-auto" viewBox="0 0 165 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="الأكاديمية السعودية الرقمية">
-                <text x="160" y="15" text-anchor="end" fill="currentColor" font-family="'Alexandria','Noto Kufi Arabic',sans-serif" font-size="10.2" font-weight="800">الأكاديمية السعودية الرقمية</text>
-                <text x="160" y="29" text-anchor="end" fill="currentColor" font-family="'Alexandria',sans-serif" font-size="8.2" font-weight="600" letter-spacing="0.5" opacity="0.88">SAUDI DIGITAL ACADEMY</text>
-                <text x="4" y="26" fill="currentColor" font-family="'Alexandria',sans-serif" font-size="17" font-weight="800" letter-spacing="1">SDA</text>
-              </svg>
-            </div>
+            <img src="https://ar.wikipedia.org/wiki/Special:FilePath/Sda-logo-crop.svg" alt="الأكاديمية السعودية الرقمية SDA" class="accred-img-mono h-9 sm:h-10 w-auto max-w-[185px] object-contain">
           </div>
         </div>
       </div>
 
-      <!-- Row 2: Prominent Adobe Certified Professional Shield Badges -->
+      <!-- Row 2: Adobe Certified badges -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <!-- Adobe Certified Professional — Photoshop -->
-        <div class="accred-card rounded-2xl px-5 py-4 flex items-center gap-4">
+        <div class="accred-card px-5 py-4 flex items-center gap-4">
           <svg class="adobe-shield-svg w-14 h-16 shrink-0" viewBox="0 0 80 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Adobe Certified Professional Photoshop Badge">
             <path class="shield-fill" stroke-width="2.2" d="M12 4 H68 A6 6 0 0 1 74 10 V14 H6 V10 A6 6 0 0 1 12 4 Z"></path>
             <rect class="shield-banner" x="2" y="18" width="76" height="22" rx="3"></rect>
@@ -449,7 +409,7 @@
         </div>
 
         <!-- Adobe Certified Professional — Illustrator -->
-        <div class="accred-card rounded-2xl px-5 py-4 flex items-center gap-4">
+        <div class="accred-card px-5 py-4 flex items-center gap-4">
           <svg class="adobe-shield-svg w-14 h-16 shrink-0" viewBox="0 0 80 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Adobe Certified Professional Illustrator Badge">
             <path class="shield-fill" stroke-width="2.2" d="M12 4 H68 A6 6 0 0 1 74 10 V14 H6 V10 A6 6 0 0 1 12 4 Z"></path>
             <rect class="shield-banner" x="2" y="18" width="76" height="22" rx="3"></rect>
@@ -465,7 +425,7 @@
         </div>
 
         <!-- Adobe Certified Professional — Visual Design -->
-        <div class="accred-card rounded-2xl px-5 py-4 flex items-center gap-4">
+        <div class="accred-card px-5 py-4 flex items-center gap-4">
           <svg class="adobe-shield-svg w-14 h-16 shrink-0" viewBox="0 0 80 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Adobe Certified Professional Visual Design Badge">
             <path class="shield-fill" stroke-width="2.2" d="M12 4 H68 A6 6 0 0 1 74 10 V13 H6 V10 A6 6 0 0 1 12 4 Z"></path>
             <rect class="shield-banner" x="2" y="16" width="76" height="26" rx="3"></rect>
@@ -488,7 +448,7 @@
   <!-- ==================== PORTFOLIO GALLERY ==================== -->
   <section id="work" class="py-20 px-4 sm:px-6">
     <div class="max-w-7xl mx-auto space-y-10">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal visible">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div class="space-y-2">
           <span class="eyebrow font-display text-skybrand text-[13px] font-bold tracking-[0.25em] uppercase" data-i18n="workTag">SELECTED WORKS</span>
           <h2 class="text-3xl sm:text-4xl font-black text-white" data-i18n="workHeading">معرض الأعمال المختارة</h2>
@@ -497,24 +457,18 @@
       </div>
 
       <!-- Filter Pills -->
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div id="filterBar" class="flex flex-wrap gap-2">
-          <!-- Built by js/portfolio.js (renderFilters) from content/sections/portfolio-filters.json -->
-        </div>
+      <!-- Filter buttons: js/portfolio.js → renderFilters, from content/sections/portfolio-filters.json -->
+      <div id="filterBar" class="flex flex-wrap gap-2"></div>
 
-      </div>
-
-      <!-- Dynamic Projects Grid -->
-      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Project cards are rendered by renderProjects() in js/portfolio.js from content/sections/portfolio.json -->
-        </div>
+      <!-- Project cards: js/portfolio.js → renderProjects, from content/sections/portfolio.json -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
     </div>
   </section>
 
   <!-- ==================== BEFORE / AFTER INTERACTIVE BREAKDOWN ==================== -->
   <section id="breakdown" class="py-20 px-4 sm:px-6 bg-surface/50 border-y border-white/10">
-    <div class="max-w-6xl mx-auto space-y-8 reveal visible">
+    <div class="max-w-6xl mx-auto space-y-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div class="space-y-2">
           <span class="eyebrow font-display text-skybrand text-[13px] font-bold tracking-[0.25em] uppercase" data-i18n="bdTag">PROCESS BREAKDOWN</span>
@@ -537,20 +491,20 @@
       </div>
 
       <!-- Comparison Slider Viewport -->
-      <div class="glass-panel rounded-3xl p-3 sm:p-4 border border-white/10 shadow-2xl">
-        <div id="compareContainer" class="compare-slider-container relative w-full aspect-[16/9] max-h-[540px] rounded-2xl overflow-hidden bg-[#1A1A1A] cursor-ew-resize">
+      <div class="glass-panel p-3 sm:p-4 border border-white/10 shadow-2xl">
+        <div id="compareContainer" class="compare-slider-container relative w-full aspect-[16/9] max-h-[540px] overflow-hidden bg-[#1A1A1A] cursor-ew-resize">
           <!-- After Layer (Base) -->
           <div id="bdAfterLayer" class="absolute inset-0 w-full h-full"></div>
           <!-- Before Layer (Clipped) -->
           <div id="bdBeforeLayer" class="absolute inset-0 w-full h-full" style="clip-path: inset(0 50% 0 0);"></div>
 
           <!-- Top Badges -->
-          <span id="bdBeforeBadge" class="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-xl bg-black/75 border border-white/15 text-xs font-bold text-white">BEFORE • WIREFRAME &amp; CLAY</span>
-          <span id="bdAfterBadge" class="absolute top-4 right-4 z-10 px-3 py-1.5 rounded-xl bg-crimson/90 text-xs font-bold text-white">AFTER • FINAL RENDER</span>
+          <span id="bdBeforeBadge" class="absolute top-4 left-4 z-10 px-3 py-1.5 bg-black/75 border border-white/15 text-xs font-bold text-white">BEFORE • WIREFRAME &amp; CLAY</span>
+          <span id="bdAfterBadge" class="absolute top-4 right-4 z-10 px-3 py-1.5 bg-crimson/90 text-xs font-bold text-white">AFTER • FINAL RENDER</span>
 
           <!-- Vertical Divider & Handle -->
           <div id="compareDivider" class="absolute top-0 bottom-0 w-0.5 bg-skybrand z-20 pointer-events-none" style="left: 50%;">
-            <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-crimson border-2 border-white shadow-2xl flex items-center justify-center text-white font-bold text-sm">
+            <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 bg-crimson border-2 border-white shadow-2xl flex items-center justify-center text-white font-bold text-sm">
               ⇄
             </div>
           </div>
@@ -563,9 +517,9 @@
     </div>
   </section>
 
-  <!-- ==================== INTERACTIVE 3D LAB (REAL MUSHROOMTECH & SINDBAD, FAB) ==================== -->
+  <!-- ==================== 3D LAB (models from content/sections/lab.json; js/lab.js) ==================== -->
   <section id="lab3d" class="py-20 px-4 sm:px-6">
-    <div class="max-w-7xl mx-auto space-y-8 reveal visible">
+    <div class="max-w-7xl mx-auto space-y-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div class="space-y-2">
           <span class="eyebrow font-display text-skybrand text-[13px] font-bold tracking-[0.25em] uppercase" data-i18n="labTag">LIVE 360° 3D INSPECTOR</span>
@@ -574,8 +528,8 @@
         </div>
       </div>
 
-      <div class="glass-panel rounded-3xl p-3 sm:p-4 border border-white/10 shadow-2xl space-y-3">
-        <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[580px] rounded-2xl overflow-hidden bg-black">
+      <div class="glass-panel p-3 sm:p-4 border border-white/10 shadow-2xl space-y-3">
+        <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[580px] overflow-hidden bg-black">
           <iframe id="sketchfabLabIframe" title="3D model" class="w-full h-full border-0" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen=""></iframe>
           <!-- Previous / next model (models come from content/sections/lab.json) -->
           <button type="button" id="labPrev" class="lab-arrow lab-arrow--prev" data-i18n-title="labPrevTitle" title="النموذج السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button>
@@ -583,24 +537,24 @@
         </div>
         <div class="flex flex-wrap items-center justify-between gap-3 px-2 text-xs sm:text-sm">
           <div class="flex items-center gap-2 text-zinc-200 font-bold">
-            <span class="w-2 h-2 rounded-full bg-crimson"></span>
+            <span class="w-2 h-2 bg-crimson"></span>
             <span id="sfLabTitle"></span>
           </div>
-          <a id="sfLabExternalLink" href="https://www.fab.com/sellers/Etharza" target="_blank" rel="noopener noreferrer" class="text-crimson hover:underline font-semibold" data-i18n="labOpenLink">اقتنيها من FAB ↗</a>
+          <a href="https://www.fab.com/sellers/Etharza" target="_blank" rel="noopener noreferrer" class="text-crimson hover:underline font-semibold" data-i18n="labOpenLink">اقتنيها من FAB ↗</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== CREATIVE SOFTWARE RIBBON MARQUEE ==================== -->
+  <!-- ==================== SKILLS (tools ribbon; js/skills.js) ==================== -->
   <section id="skills" class="py-14 px-4 sm:px-6 bg-surface/50 border-y border-white/10 overflow-hidden">
-    <div class="max-w-7xl mx-auto space-y-6 reveal visible">
+    <div class="max-w-7xl mx-auto space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div class="space-y-2">
           <span class="eyebrow font-display text-skybrand text-[13px] font-bold tracking-[0.25em] uppercase" data-i18n="skillsTag">CREATIVE TOOLKIT</span>
           <h2 class="text-3xl sm:text-4xl font-black text-white" data-i18n="skillsHeading">البرامج والأدوات الإبداعية</h2>
         </div>
-        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/5 border border-skybrand/25 text-xs text-zinc-300 w-fit">
+        <div class="inline-flex items-center gap-2 px-3.5 py-2 bg-white/5 border border-skybrand/25 text-xs text-zinc-300 w-fit">
           <span class="skill-dot" aria-hidden="true"></span>
           <span data-i18n="skillsCertifiedHint">نقطة حمراء = شهادة Adobe معتمدة</span>
         </div>
@@ -616,7 +570,7 @@
 
   <!-- ==================== CONTACT SECTION ==================== -->
   <section id="contact" class="py-20 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto space-y-10 reveal visible">
+    <div class="max-w-6xl mx-auto space-y-10">
       <div class="space-y-3">
         <span class="eyebrow font-display text-skybrand text-[13px] font-bold tracking-[0.25em] uppercase" data-i18n="contactTag">LET’S COLLABORATE</span>
         <h2 class="text-3xl sm:text-5xl font-black text-white" data-i18n="contactHeading">عندك فكرة مشروع؟ خلينا نحولها لواقع بصري</h2>
@@ -629,33 +583,29 @@
 
   <!-- ==================== FOOTER ==================== -->
   <footer class="py-10 px-4 sm:px-6 border-t border-white/10 bg-[#1A1A1A]">
-    <div class="max-w-7xl mx-auto">
-      <div dir="ltr" class="flex justify-start text-xs text-zinc-400">
-        <div class="text-left">
-          <p>© 2027 ETHAR AL ZAHRANI</p>
-          <p class="text-[11px] text-zinc-500 mt-0.5">Dammam, Saudi Arabia</p>
-        </div>
-      </div>
+    <div dir="ltr" class="max-w-7xl mx-auto text-xs text-zinc-400">
+      <p>© 2027 ETHAR AL ZAHRANI</p>
+      <p class="text-[11px] text-zinc-500 mt-0.5">Dammam, Saudi Arabia</p>
     </div>
   </footer>
 
-  <!-- ==================== FULL-SCREEN CLICK PROJECT MODAL ==================== -->
+  <!-- ==================== PROJECT VIEW (opens when a card is clicked) ==================== -->
   <div id="projectModal" class="hidden fixed inset-0 z-[60] bg-black/90 backdrop-blur-lg flex items-center justify-center p-2 sm:p-4">
-    <div class="glass-panel rounded-3xl w-[96vw] max-w-6xl max-h-[94vh] overflow-y-auto border border-skybrand/40 shadow-[0_0_80px_rgba(128,204,255,0.18)] p-5 sm:p-7 space-y-5">
+    <div class="glass-panel w-[96vw] max-w-6xl max-h-[94vh] overflow-y-auto border border-skybrand/40 shadow-[0_0_80px_rgba(128,204,255,0.18)] p-5 sm:p-7 space-y-5">
       <div class="flex items-start justify-between gap-4">
         <div>
           <span id="pmCategory" class="text-xs font-bold text-skybrand uppercase tracking-wider"></span>
           <h3 id="pmTitle" class="text-2xl sm:text-3xl font-black text-white mt-1"></h3>
         </div>
-        <button id="closeProjectModalBtn" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-crimson/25 border border-white/15 hover:border-crimson flex items-center justify-center cursor-pointer shrink-0">
+        <button id="closeProjectModalBtn" class="w-10 h-10 bg-white/10 hover:bg-crimson/25 border border-white/15 hover:border-crimson flex items-center justify-center cursor-pointer shrink-0">
           <svg class="w-4 h-4 icon-red" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
-      <div id="pmMedia" class="w-full rounded-2xl overflow-hidden bg-black/80 border border-white/10"></div>
+      <div id="pmMedia" class="w-full overflow-hidden bg-black/80 border border-white/10"></div>
       <p id="pmDesc" class="text-sm sm:text-base text-zinc-200 leading-relaxed"></p>
       <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-white/10">
         <div id="pmTools" class="flex flex-wrap gap-2"></div>
-        <a id="pmExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-crimson hover:bg-crimson/85 text-white text-xs sm:text-sm font-bold">
+        <a id="pmExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-5 py-2.5 bg-crimson hover:bg-crimson/85 text-white text-xs sm:text-sm font-bold">
           <span data-i18n="viewOriginal">مشاهدة العمل الأصلي</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
         </a>
@@ -665,21 +615,21 @@
 
   <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div id="toastBox" class="fixed top-24 right-4 sm:right-6 z-[70] pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
-    <div id="toastText" class="px-4 py-3 rounded-2xl bg-crimson text-white text-xs sm:text-sm font-bold shadow-2xl"></div>
+    <div id="toastText" class="px-4 py-3 bg-crimson text-white text-xs sm:text-sm font-bold shadow-2xl"></div>
   </div>
 
   <!-- Application behavior -->
-  <script src="js/ez-logo-data.js?v=20261231a"></script>
-  <script src="js/core.js?v=20261231a"></script>
-  <script src="js/hero-3d.js?v=20261231a"></script>
-  <script src="js/hero.js?v=20261231a"></script>
-  <script src="js/effects.js?v=20261231a"></script>
-  <script src="js/portfolio.js?v=20261231a"></script>
-  <script src="js/skills.js?v=20261231a"></script>
-  <script src="js/lab.js?v=20261231a"></script>
-  <script src="js/before-after.js?v=20261231a"></script>
-  <script src="js/showreel.js?v=20261231a"></script>
-  <script src="js/contact.js?v=20261231a"></script>
-  <script src="js/app.js?v=20261231a"></script>
+  <script src="js/ez-logo-data.js?v=20261231c"></script>
+  <script src="js/core.js?v=20261231c"></script>
+  <script src="js/hero-3d.js?v=20261231c"></script>
+  <script src="js/hero.js?v=20261231c"></script>
+  <script src="js/effects.js?v=20261231c"></script>
+  <script src="js/portfolio.js?v=20261231c"></script>
+  <script src="js/skills.js?v=20261231c"></script>
+  <script src="js/lab.js?v=20261231c"></script>
+  <script src="js/before-after.js?v=20261231c"></script>
+  <script src="js/showreel.js?v=20261231c"></script>
+  <script src="js/contact.js?v=20261231c"></script>
+  <script src="js/app.js?v=20261231c"></script>
 
 </body></html>

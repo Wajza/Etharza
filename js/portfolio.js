@@ -29,7 +29,7 @@ function renderFilters() {
     const look = active
       ? 'active bg-crimson text-white font-bold'
       : 'bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 font-semibold';
-    return `<button type="button" data-filter="${escapeHtml(id)}" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer transition-all ${look}">${escapeHtml(label)}</button>`;
+    return `<button type="button" data-filter="${escapeHtml(id)}" class="filter-btn px-4 py-2 text-xs sm:text-sm cursor-pointer transition-all ${look}">${escapeHtml(label)}</button>`;
   };
   bar.innerHTML = button('all', t('fAll')) + ids.map((id) => button(id, categoryLabel(id))).join('');
 }
@@ -47,10 +47,10 @@ function projectCardHtml(p) {
        </div>`;
 
   return `
-    <article data-project-id="${key}" class="project-card group relative glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-skybrand/60 transition-all duration-300 flex flex-col">
+    <article data-project-id="${key}" class="project-card group relative glass-panel overflow-hidden border border-white/10 hover:border-skybrand/60 transition-all duration-300 flex flex-col">
       <div class="relative aspect-[16/11] bg-[#1C1C1C] overflow-hidden cursor-pointer" data-open-project="${key}">
         ${cover}
-        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 border border-white/15 text-[10px] font-display font-bold text-white">${escapeHtml(projectBadge(p))}</span>
+        <span class="absolute top-3 right-3 px-2.5 py-1 bg-black/75 border border-white/15 text-[10px] font-display font-bold text-white">${escapeHtml(projectBadge(p))}</span>
       </div>
 
       <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
@@ -60,7 +60,7 @@ function projectCardHtml(p) {
         </div>
         <div class="flex items-center justify-between pt-3 border-t border-white/10">
           <div class="flex flex-wrap gap-1.5">
-            ${tools.slice(0, 3).map((tool) => `<span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">${escapeHtml(tool)}</span>`).join('')}
+            ${tools.slice(0, 3).map((tool) => `<span class="px-2 py-0.5 bg-white/5 text-[10px] text-zinc-300">${escapeHtml(tool)}</span>`).join('')}
           </div>
           <button data-open-project="${key}" class="text-xs font-bold text-crimson hover:text-skybrand transition-colors cursor-pointer shrink-0">
             ${escapeHtml(t(sketchfabModelId(p) ? 'rotate3d' : 'viewFull'))}
@@ -119,7 +119,7 @@ function openProjectModal(key) {
   const link = document.getElementById('pmExternalLink');
   link.href = p.link || '#';
   link.classList.toggle('hidden', !p.link);
-  document.getElementById('pmTools').innerHTML = tools.map((tool) => `<span class="px-3 py-1 rounded-xl bg-white/10 text-xs font-semibold text-zinc-200">${escapeHtml(tool)}</span>`).join('');
+  document.getElementById('pmTools').innerHTML = tools.map((tool) => `<span class="px-3 py-1 bg-white/10 text-xs font-semibold text-zinc-200">${escapeHtml(tool)}</span>`).join('');
   document.getElementById('pmMedia').innerHTML = projectMediaHtml(p);
   document.getElementById('projectModal').classList.remove('hidden');
 }

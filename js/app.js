@@ -50,6 +50,16 @@ function initHeader() {
   }));
 }
 
+// The accreditation logos load from Wikipedia: hide any that fails to load
+// instead of showing a broken-image icon.
+function hideBrokenLogos() {
+  document.querySelectorAll('.accred-img-mono').forEach((img) => {
+    const hide = () => { img.hidden = true; };
+    if (img.complete && !img.naturalWidth) hide();
+    else img.addEventListener('error', hide);
+  });
+}
+
 // ==================== START ====================
 // Runs as soon as the page structure is ready, without waiting for the 3D
 // embeds and other slow external content.
@@ -67,8 +77,8 @@ async function initSite() {
     initPortfolioEvents();
     initLab();
     initEmailCopy();
-    initScrollReveal();
     initHeroName();
+    hideBrokenLogos();
 
     try {
       await loadSiteContent();

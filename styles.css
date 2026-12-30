@@ -6,7 +6,6 @@
          Alexandria (main font) for headings, menus and buttons. */
       font-family: 'Noto Kufi Arabic', 'Alexandria', sans-serif;
       overflow-x: hidden;
-      transition: background-color 0.35s ease, color 0.35s ease;
     }
     h1, h2, h3, nav, button {
       font-family: 'Alexandria', 'Noto Kufi Arabic', sans-serif;
@@ -53,23 +52,12 @@
       flex-shrink: 0;
     }
 
-    /* Reveal Transition */
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     /* ==================== BRAND IDENTITY: SHARP GEOMETRIC EDGES (0px RADIUS) ==================== */
     * {
       border-radius: 0px !important;
     }
 
-    /* Subtle re-public inspired hairline & hover stroke animation */
+    /* Menu links: a red line grows under the link on hover */
     .rp-link {
       position: relative;
       display: inline-flex;
@@ -119,13 +107,11 @@
     }
 
     /* Smooth Single-Row Software Ribbon Marquee (No Icons) */
-    .tools-marquee-wrap {
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
-    }
     /* The ribbon is moved by initToolsRibbon() in js/effects.js: it scrolls on its own,
        pauses on hover, and can be moved with the mouse wheel or by dragging */
     .tools-marquee-wrap {
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
       touch-action: pan-y; /* horizontal swipes move the ribbon, vertical swipes still scroll the page */
     }
     .tools-marquee-track {
@@ -207,7 +193,7 @@
     }
     .accred-card:hover .entity-svg-mono { opacity: 1; transform: scale(1.03); }
 
-    /* Brand Header Logo RTL/LTR Toggle (Prevents both SVGs from showing at once) */
+    /* Header logo: the mark sits on the right in Arabic and on the left in English */
     .brand-logo-rtl,
     .brand-logo-ltr {
       display: none;
@@ -217,14 +203,6 @@
     }
     html[dir="ltr"] .brand-logo-ltr {
       display: block;
-    }
-    
-    .brand-official-logo,
-    .brand-official-logo * {
-      animation: none !important;
-      stroke-dasharray: none !important;
-      stroke-dashoffset: 0 !important;
-      filter: none !important;
     }
 
     /* ==================== HERO NAME (SVG TEXT WITH A MOVING OUTER STROKE) ==================== */
@@ -242,13 +220,13 @@
     }
     .hero-svg-text-base {
       font-family: 'Alexandria', 'Noto Kufi Arabic', sans-serif;
-      font-weight: 500;
+      font-weight: 700;
       font-size: 54px;
       letter-spacing: -0.01em;
     }
     html[dir="ltr"] .hero-svg-text-base {
       font-family: 'Alexandria', sans-serif;
-      font-weight: 500;
+      font-weight: 700;
       font-size: 47px;
       letter-spacing: 0.03em;
     }

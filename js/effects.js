@@ -1,5 +1,5 @@
 // Background effects that do not depend on the site content: the cursor
-// sparks, the moving grid, the tools ribbon and the scroll-in reveal.
+// sparks, the moving grid and the tools ribbon.
 
 // ==================== CURSOR SPARKS ====================
 // Small sky-blue sparks trail the mouse; the loop stops when none are left.
@@ -271,17 +271,4 @@ function initToolsRibbon() {
   }
   render();
   requestAnimationFrame(frame);
-}
-
-// ==================== SCROLL-IN REVEAL ====================
-// Elements with the "reveal" class fade in the first time they scroll into view.
-function initScrollReveal() {
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add('visible');
-      io.unobserve(e.target);
-    });
-  }, { threshold: 0.08 });
-  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 }

@@ -65,7 +65,7 @@ connection is needed for those resources.
   - `core.js`: content loading, the labels in both languages, icons, toast and clipboard helpers.
   - `hero-3d.js`: the spinning 3D logo, its lighting panel and buttons.
   - `hero.js`: the outlined hero name, the hero numbers and the availability badge.
-  - `effects.js`: cursor sparks, the moving background grid, the tools ribbon and scroll-in reveal.
+  - `effects.js`: cursor sparks, the moving background grid, and the tools ribbon.
   - `portfolio.js`: filters, project cards and the project window.
   - `lab.js`: the 3D Lab viewer and its previous / next arrows.
   - `skills.js`: the tools ribbon.
