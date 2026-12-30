@@ -1,30 +1,20 @@
 {
   "available": true,
   "ar": {
-    "heroBadge": "متاحة",
-    "heroBadgeBusy": "غير متاحة",
     "heroSubtitle": "2D & 3D VISUAL ARTIST",
     "heroFirst": "إيثار",
     "heroLast": "الزهراني",
     "heroBio": "متخصصة في تصميم الأعمال ثنائية وثلاثية الأبعاد ومتمكنة في مجال الذكاء الاصطناعي، أعمل على تحويل الأفكار إلى تجربة بصرية مدروسة.",
-    "credTag": "CREDENTIALS & ACCREDITATIONS",
-    "certifiedLabel": "شهادات واعتمادات رسمية:",
-    "hrsdOrg": "وثيقة العمل الحر المعتمدة",
-    "hrsdRole": "مصممة جرافيك معتمدة",
-    "badgeBootcamp": "معسكرات همة الرقمية"
+    "heroBadge": "متاحة",
+    "heroBadgeBusy": "غير متاحة"
   },
   "en": {
-    "heroBadge": "Available",
-    "heroBadgeBusy": "Not available",
     "heroSubtitle": "PORTFOLIO • 2D & 3D VISUAL ARTIST",
     "heroFirst": "ETHAR",
     "heroLast": "AL ZAHRANI",
     "heroBio": "Specialized in 2D & 3D design and proficient in Artificial Intelligence (AI), I create visuals that reflect the idea clearly—combining thoughtful design with artistic precision across brand identities, product modeling, and exhibition booths.",
-    "credTag": "CREDENTIALS & ACCREDITATIONS",
-    "certifiedLabel": "Official Accreditations:",
-    "hrsdOrg": "Certified Freelance Practitioner",
-    "hrsdRole": "Certified Graphic Designer",
-    "badgeBootcamp": "Digital Hemam Bootcamps"
+    "heroBadge": "Available",
+    "heroBadgeBusy": "Not available"
   },
   "stats": [
     {

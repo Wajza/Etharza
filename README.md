@@ -49,6 +49,7 @@ connection is needed for those resources.
   - `menu.json`: the top menu.
   - `hero.json`: the top of the page, the availability switch, and the numbers.
   - `showreel.json`: the Showreel heading and its video (an uploaded file or a link).
+  - `credentials.json`: the credentials strip under the Showreel.
   - `portfolio-filters.json`: the portfolio filter buttons (after "All").
   - `portfolio.json`: the portfolio heading and the projects.
   - `before-after.json`: the before/after heading and slides.

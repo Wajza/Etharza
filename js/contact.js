@@ -1,5 +1,5 @@
 // Contact: one icon per link in content/sections/contact.json → links
-// (9. Contact in Pages CMS). Each link has a platform, which picks the icon,
+// (10. Contact in Pages CMS). Each link has a platform, which picks the icon,
 // and a value: the link, or the address / number for email and WhatsApp.
 
 const SIMPLE_ICONS = 'https://cdn.jsdelivr.net/npm/simple-icons@13/icons/';

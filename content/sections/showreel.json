@@ -1,10 +1,12 @@
 {
   "videoFile": "/videos/file.mp4",
   "ar": {
+    "reelTag": "MY SHOWREEL",
     "reelHeading": "Showreel",
     "reelSub": "لمحة سريعة عن أعمالي"
   },
   "en": {
+    "reelTag": "MY SHOWREEL",
     "reelHeading": "Showreel",
     "reelSub": "A quick look at my work"
   }

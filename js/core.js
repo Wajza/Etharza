@@ -8,7 +8,7 @@
 // plus that section's own data (projects, slides, links...). Pages CMS edits
 // those files on GitHub, and GitHub Pages republishes the site, so every
 // change reaches every visitor.
-const CONTENT_SECTIONS = ['menu', 'hero', 'showreel', 'portfolio-filters', 'portfolio', 'before-after', 'lab', 'skills', 'contact'];
+const CONTENT_SECTIONS = ['menu', 'hero', 'showreel', 'credentials', 'portfolio-filters', 'portfolio', 'before-after', 'lab', 'skills', 'contact'];
 let siteContent = { projects: [], filters: [], tools: [], labModels: [], contactLinks: [], site: { available: true, beforeAfter: [], showreelUrl: '', stats: [] } };
 
 function safeJsonParse(raw, fallback) {

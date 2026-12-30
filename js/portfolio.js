@@ -18,7 +18,7 @@ function categoryLabel(id) {
 const projectBadge = (p) => (sketchfabModelId(p) ? '3D 360°' : (p.videoUrl ? 'VIDEO' : categoryLabel(p.category).toUpperCase()));
 
 // ==================== FILTERS ====================
-// "All" plus one button per item in 4. Portfolio filters.
+// "All" plus one button per item in 6. Portfolio filter buttons.
 function renderFilters() {
   const bar = document.getElementById('filterBar');
   if (!bar) return;

@@ -90,7 +90,7 @@
       width: 100%;
     }
     .rp-link:hover {
-      color: #FFFFFF !important;
+      color: #E3E2DE !important;
     }
 
 
@@ -193,11 +193,11 @@
       fill: #222222;
     }
     .adobe-shield-svg .shield-main-txt {
-      fill: #FFFFFF;
+      fill: #E3E2DE;
     }
     .accred-card:hover .adobe-shield-svg .shield-fill {
       fill: rgba(227, 226, 222, 0.22);
-      stroke: #FFFFFF;
+      stroke: #E3E2DE;
     }
 
     .entity-svg-mono {
@@ -243,17 +243,17 @@
     .hero-svg-text-base {
       font-family: 'Alexandria', 'Noto Kufi Arabic', sans-serif;
       font-weight: 500;
-      font-size: 62px;
+      font-size: 54px;
       letter-spacing: -0.01em;
     }
     html[dir="ltr"] .hero-svg-text-base {
       font-family: 'Alexandria', sans-serif;
       font-weight: 500;
-      font-size: 54px;
+      font-size: 47px;
       letter-spacing: 0.03em;
     }
     .hero-name-solid-fill {
-      fill: #E3E2DE;
+      fill: #C00000;
       transition: fill 0.3s ease;
     }
     
@@ -431,7 +431,7 @@
   width: 14px;
   height: 14px;
   transform: translate(-50%, 50%);
-  background: #fff;
+  background: #E3E2DE;
   border: 2px solid #C00000;
   transition: transform 0.15s;
 }
@@ -459,12 +459,12 @@
   height: 30px;
   background: transparent;
   border: 0;
-  color: #e4e4e7;
+  color: #D0CFCB;
   cursor: pointer;
   transition: color 0.2s;
 }
 .reel-sound-btn:hover {
-  color: #fff;
+  color: #E3E2DE;
 }
 .reel-sound-btn[aria-pressed="true"] {
   color: #C00000;
@@ -537,7 +537,7 @@
   width: 72px;
   height: 72px;
   padding: 18px;
-  color: #fff;
+  color: #E3E2DE;
   background: rgba(0, 0, 0, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.25);
 }
@@ -633,7 +633,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #d4d4d8;
+  color: #BCBCB8;
   background: transparent;
   border: 0;
   cursor: pointer;
@@ -642,7 +642,7 @@
 }
 .bd-tab:hover,
 .bd-tab.is-active {
-  color: #fff;
+  color: #E3E2DE;
 }
 /* Keyboard focus: underline the name (no frame around the red box). */
 .bd-tab:focus {
@@ -658,7 +658,7 @@
   justify-content: center;
   width: 40px;
   flex: none;
-  color: #e4e4e7;
+  color: #D0CFCB;
   background: transparent;
   border: 0;
   cursor: pointer;
@@ -669,7 +669,7 @@
 }
 .bd-arrow:hover:not(:disabled) {
   background: #C00000;
-  color: #fff;
+  color: #E3E2DE;
 }
 .bd-arrow:disabled {
   opacity: 0.3;
@@ -764,7 +764,7 @@ section p:not(.keep-leading) {
   width: 44px;
   height: 44px;
   transform: translateY(-50%);
-  color: #fff;
+  color: #E3E2DE;
   background: rgba(0, 0, 0, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(6px);
@@ -803,4 +803,32 @@ html[dir="rtl"] .lab-arrow svg {
    titles would break them apart; js/app.js adds .has-arabic to Arabic texts. */
 .has-arabic {
   letter-spacing: 0 !important;
+}
+
+/* Small titles above the headings (class .eyebrow): the brand arrow (images/arrow.svg)
+   sits before the text and points at it, so it is mirrored in Arabic. */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.eyebrow::before {
+  content: '';
+  flex: none;
+  width: 0.95em;
+  height: 0.95em;
+  background: url('images/arrow.svg') no-repeat center / contain;
+}
+html[dir="rtl"] .eyebrow::before {
+  transform: scaleX(-1);
+}
+
+/* The red + and x after the hero numbers (js/hero.js → statSuffixHtml): one size for both. */
+.stat-sign {
+  flex: none;
+  width: 0.56em;
+  height: 0.56em;
+  fill: none;
+  stroke: #C00000;
+  stroke-width: 2.6;
 }

@@ -1,6 +1,6 @@
 // 3D Lab: one embedded 3D model at a time, with previous / next arrows on the
 // viewer's sides. Models come from content/sections/lab.json → models
-// (7. 3D Lab in Pages CMS); the arrows loop from the last model to the first.
+// (8. 3D Lab in Pages CMS); the arrows loop from the last model to the first.
 
 let activeLabIndex = 0;
 

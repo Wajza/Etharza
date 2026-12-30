@@ -55,38 +55,28 @@ content:
     fields:
       - name: available
         label: Available for work
-        description: "On: green dot and the \"available\" text. Off: red dot and the \"not available\" text."
+        description: "On: blue square and the \"available\" text. Off: red square and the \"not available\" text."
         type: boolean
       - name: ar
         label: Arabic texts
         type: object
         fields:
-          - { name: heroBadge, label: Availability badge - text when available, type: text }
-          - { name: heroBadgeBusy, label: Availability badge - text when not available, type: text }
-          - { name: heroSubtitle, label: Small title (above the name), type: string }
+          - { name: heroSubtitle, label: "Small title (with the arrow, above the name)", type: string }
           - { name: heroFirst, label: First name, type: string }
           - { name: heroLast, label: Last name, type: string }
           - { name: heroBio, label: Bio, type: text }
-          - { name: credTag, label: Small title (above the heading), type: string }
-          - { name: certifiedLabel, label: Title, type: string }
-          - { name: hrsdOrg, label: Freelance document, type: string }
-          - { name: hrsdRole, label: Role, type: string }
-          - { name: badgeBootcamp, label: Bootcamps, type: string }
+          - { name: heroBadge, label: Availability badge - text when available, type: text }
+          - { name: heroBadgeBusy, label: Availability badge - text when not available, type: text }
       - name: en
         label: English texts
         type: object
         fields:
-          - { name: heroBadge, label: Availability badge - text when available, type: text }
-          - { name: heroBadgeBusy, label: Availability badge - text when not available, type: text }
-          - { name: heroSubtitle, label: Small title (above the name), type: string }
+          - { name: heroSubtitle, label: "Small title (with the arrow, above the name)", type: string }
           - { name: heroFirst, label: First name, type: string }
           - { name: heroLast, label: Last name, type: string }
           - { name: heroBio, label: Bio, type: text }
-          - { name: credTag, label: Small title (above the heading), type: string }
-          - { name: certifiedLabel, label: Title, type: string }
-          - { name: hrsdOrg, label: Freelance document, type: string }
-          - { name: hrsdRole, label: Role, type: string }
-          - { name: badgeBootcamp, label: Bootcamps, type: string }
+          - { name: heroBadge, label: Availability badge - text when available, type: text }
+          - { name: heroBadgeBusy, label: Availability badge - text when not available, type: text }
       - name: stats
         label: Numbers
         description: The numbers under the hero text.
@@ -119,33 +109,44 @@ content:
         label: Arabic texts
         type: object
         fields:
+          - { name: reelTag, label: "Small title (with the arrow, above the heading)", type: string }
           - { name: reelHeading, label: Heading, type: string }
           - { name: reelSub, label: Subtitle, type: string }
       - name: en
         label: English texts
         type: object
         fields:
+          - { name: reelTag, label: "Small title (with the arrow, above the heading)", type: string }
           - { name: reelHeading, label: Heading, type: string }
           - { name: reelSub, label: Subtitle, type: string }
 
-  - name: filters
-    label: 4. Portfolio filters
-    description: The filter buttons above the projects (after "All"). Drag to reorder. Each project picks one of these in 5. Portfolio.
+  - name: credentials
+    label: 4. Credentials (strip under the Showreel)
     type: file
-    path: content/sections/portfolio-filters.json
+    path: content/sections/credentials.json
     format: json
-    list: true
     fields:
-      - name: id
-        label: ID
-        description: Short and unique, no spaces, for example 3d. Do not change it once projects use it.
-        type: string
-        required: true
-      - { name: labelAr, label: Button text (Arabic), type: string, required: true }
-      - { name: labelEn, label: Button text (English), type: string, required: true }
+      - name: ar
+        label: Arabic texts
+        type: object
+        fields:
+          - { name: credTag, label: "Small title (with the arrow, above the heading)", type: string }
+          - { name: certifiedLabel, label: Heading, type: string }
+          - { name: hrsdOrg, label: Freelance document - name, type: string }
+          - { name: hrsdRole, label: Freelance document - role, type: string }
+          - { name: badgeBootcamp, label: Bootcamps, type: string }
+      - name: en
+        label: English texts
+        type: object
+        fields:
+          - { name: credTag, label: "Small title (with the arrow, above the heading)", type: string }
+          - { name: certifiedLabel, label: Heading, type: string }
+          - { name: hrsdOrg, label: Freelance document - name, type: string }
+          - { name: hrsdRole, label: Freelance document - role, type: string }
+          - { name: badgeBootcamp, label: Bootcamps, type: string }
 
   - name: portfolio
-    label: 5. Portfolio (projects)
+    label: 5. Portfolio (texts and projects)
     type: file
     path: content/sections/portfolio.json
     format: json
@@ -154,7 +155,7 @@ content:
         label: Arabic texts
         type: object
         fields:
-          - { name: workTag, label: Small title (above the heading), type: string }
+          - { name: workTag, label: "Small title (with the arrow, above the heading)", type: string }
           - { name: workHeading, label: Heading, type: string }
           - { name: workSub, label: Subtitle, type: text }
           - { name: fAll, label: All (first filter button), type: string }
@@ -162,7 +163,7 @@ content:
         label: English texts
         type: object
         fields:
-          - { name: workTag, label: Small title (above the heading), type: string }
+          - { name: workTag, label: "Small title (with the arrow, above the heading)", type: string }
           - { name: workHeading, label: Heading, type: string }
           - { name: workSub, label: Subtitle, type: text }
           - { name: fAll, label: All (first filter button), type: string }
@@ -174,7 +175,7 @@ content:
         fields:
           - name: category
             label: Category (filter)
-            description: Choose from the list in 4. Portfolio filters.
+            description: Choose from the list in 6. Portfolio filter buttons.
             type: reference
             required: true
             options:
@@ -208,8 +209,24 @@ content:
             description: The code at the end of the 3D model link. Shows the model in 3D.
             type: string
 
+  - name: filters
+    label: 6. Portfolio filter buttons
+    description: The filter buttons above the projects (after "All"). Drag to reorder. Each project picks one of these in 5. Portfolio.
+    type: file
+    path: content/sections/portfolio-filters.json
+    format: json
+    list: true
+    fields:
+      - name: id
+        label: ID
+        description: Short and unique, no spaces, for example 3d. Do not change it once projects use it.
+        type: string
+        required: true
+      - { name: labelAr, label: Button text (Arabic), type: string, required: true }
+      - { name: labelEn, label: Button text (English), type: string, required: true }
+
   - name: before_after
-    label: 6. Before & After
+    label: 7. Before & After
     type: file
     path: content/sections/before-after.json
     format: json
@@ -218,14 +235,14 @@ content:
         label: Arabic texts
         type: object
         fields:
-          - { name: bdTag, label: Small title (above the heading), type: string }
+          - { name: bdTag, label: "Small title (with the arrow, above the heading)", type: string }
           - { name: bdHeading, label: Heading, type: string }
           - { name: bdSub, label: Subtitle, type: text }
       - name: en
         label: English texts
         type: object
         fields:
-          - { name: bdTag, label: Small title (above the heading), type: string }
+          - { name: bdTag, label: "Small title (with the arrow, above the heading)", type: string }
           - { name: bdHeading, label: Heading, type: string }
           - { name: bdSub, label: Subtitle, type: text }
       - name: slides
@@ -243,7 +260,7 @@ content:
           - { name: afterImage, label: After image, type: image }
 
   - name: lab
-    label: 7. 3D Lab
+    label: 8. 3D Lab
     type: file
     path: content/sections/lab.json
     format: json
@@ -252,14 +269,14 @@ content:
         label: Arabic texts
         type: object
         fields:
-          - { name: labTag, label: Small title (above the heading), type: string }
+          - { name: labTag, label: "Small title (with the arrow, above the heading)", type: string }
           - { name: labHeading, label: Heading, type: string }
           - { name: labSub, label: Subtitle, type: text }
       - name: en
         label: English texts
         type: object
         fields:
-          - { name: labTag, label: Small title (above the heading), type: string }
+          - { name: labTag, label: "Small title (with the arrow, above the heading)", type: string }
           - { name: labHeading, label: Heading, type: string }
           - { name: labSub, label: Subtitle, type: text }
       - name: models
@@ -277,7 +294,7 @@ content:
             required: true
 
   - name: skills
-    label: 8. Skills
+    label: 9. Skills
     type: file
     path: content/sections/skills.json
     format: json
@@ -286,14 +303,14 @@ content:
         label: Arabic texts
         type: object
         fields:
-          - { name: skillsTag, label: Small title (above the heading), type: string }
+          - { name: skillsTag, label: "Small title (with the arrow, above the heading)", type: string }
           - { name: skillsHeading, label: Heading, type: string }
           - { name: skillsCertifiedHint, label: Red dot hint, type: string }
       - name: en
         label: English texts
         type: object
         fields:
-          - { name: skillsTag, label: Small title (above the heading), type: string }
+          - { name: skillsTag, label: "Small title (with the arrow, above the heading)", type: string }
           - { name: skillsHeading, label: Heading, type: string }
           - { name: skillsCertifiedHint, label: Red dot hint, type: string }
       - name: tools
@@ -306,7 +323,7 @@ content:
           - { name: certified, label: Has a certificate (red dot), type: boolean, default: false }
 
   - name: contact
-    label: 9. Contact
+    label: 10. Contact
     type: file
     path: content/sections/contact.json
     format: json
@@ -315,13 +332,13 @@ content:
         label: Arabic texts
         type: object
         fields:
-          - { name: contactTag, label: Small title (above the heading), type: string }
+          - { name: contactTag, label: "Small title (with the arrow, above the heading)", type: string }
           - { name: contactHeading, label: Heading, type: string }
       - name: en
         label: English texts
         type: object
         fields:
-          - { name: contactTag, label: Small title (above the heading), type: string }
+          - { name: contactTag, label: "Small title (with the arrow, above the heading)", type: string }
           - { name: contactHeading, label: Heading, type: string }
       - name: links
         label: Contact links

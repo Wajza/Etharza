@@ -100,13 +100,27 @@ function initHeroName() {
 
 // ==================== HERO NUMBERS ====================
 // Built from content/sections/hero.json → stats.
+
+// "+" and "x" are drawn as the same-size icon (the font's x is a small letter);
+// any other sign after a number stays text.
+const STAT_SIGN_PATHS = {
+  '+': 'M5 0.6V9.4M0.6 5H9.4',
+  x: 'M1.1 1.1L8.9 8.9M8.9 1.1L1.1 8.9'
+};
+function statSuffixHtml(suffix) {
+  const key = String(suffix ?? '').trim().toLowerCase().replace('×', 'x');
+  const path = STAT_SIGN_PATHS[key];
+  if (!path) return `<span class="text-crimson">${escapeHtml(suffix)}</span>`;
+  return `<svg class="stat-sign" viewBox="0 0 10 10" aria-label="${escapeHtml(suffix)}" role="img"><path d="${path}"/></svg>`;
+}
+
 function renderHeroStats() {
   const wrap = document.getElementById('heroStats');
   if (!wrap) return;
   const stats = Array.isArray(siteContent.site.stats) ? siteContent.site.stats : [];
   wrap.classList.toggle('hidden', stats.length === 0);
   wrap.innerHTML = stats.map((s) => `<div>
-      <div class="font-display text-2xl sm:text-3xl font-black text-white"><span>${escapeHtml(s.number)}</span><span class="text-crimson">${escapeHtml(s.suffix)}</span></div>
+      <div class="font-display text-2xl sm:text-3xl font-black text-white flex items-center gap-1"><span>${escapeHtml(s.number)}</span>${statSuffixHtml(s.suffix)}</div>
       <div class="text-xs text-zinc-400 mt-0.5">${escapeHtml(localized(s, 'label'))}</div>
     </div>`).join('');
 }
