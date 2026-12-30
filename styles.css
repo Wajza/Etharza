@@ -772,3 +772,43 @@ section p:not(.keep-leading) {
 .section-sub {
   margin-top: 1rem !important;
 }
+
+/* 3D Lab: previous / next arrows on the sides of the viewer. "prev" sits at
+   the start of the reading direction, so in Arabic it is on the right. */
+.lab-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  transform: translateY(-50%);
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.lab-arrow--prev { inset-inline-start: 12px; }
+.lab-arrow--next { inset-inline-end: 12px; }
+.lab-arrow:hover {
+  background: #C00000;
+  border-color: #C00000;
+}
+.lab-arrow:focus-visible {
+  outline: 2px solid #80CCFF;
+  outline-offset: 2px;
+}
+.lab-arrow svg {
+  width: 20px;
+  height: 20px;
+}
+html[dir="rtl"] .lab-arrow svg {
+  transform: scaleX(-1);
+}
+.lab-arrow[hidden] {
+  display: none;
+}

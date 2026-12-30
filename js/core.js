@@ -140,7 +140,9 @@ const i18nDict = {
     reelSoundOn: 'الصوت يعمل',
     emailCopied: 'تم نسخ البريد: {email}',
     emailShown: 'البريد: {email}',
-    labOpenLink: 'فتح على Fab ↗',
+    labOpenLink: 'اقتنيها من FAB ↗',
+    labPrevTitle: 'النموذج السابق',
+    labNextTitle: 'النموذج التالي',
     contentError: 'تعذر تحميل محتوى الموقع'
   },
   en: {
@@ -179,7 +181,9 @@ const i18nDict = {
     reelSoundOn: 'Sound on',
     emailCopied: 'Email copied: {email}',
     emailShown: 'Email: {email}',
-    labOpenLink: 'Open on Fab ↗',
+    labOpenLink: 'Get it on FAB ↗',
+    labPrevTitle: 'Previous model',
+    labNextTitle: 'Next model',
     contentError: 'Could not load the site content'
   }
 };

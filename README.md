@@ -52,7 +52,7 @@ connection is needed for those resources.
   - `portfolio-filters.json`: the portfolio filter buttons (after "All").
   - `portfolio.json`: the portfolio heading and the projects.
   - `before-after.json`: the before/after heading and slides.
-  - `lab.json`: the 3D lab heading and its 3D models (button text, title, model link, icon).
+  - `lab.json`: the 3D lab heading and its 3D models (title, model link, optional Fab link).
   - `skills.json`: the skills heading and the tools in the moving ribbon (tick a tool's certificate for a red dot).
   - `contact.json`: the contact heading and links.
 - `images/` holds images uploaded through Pages CMS, plus the Fab logo (`fab.svg`).
@@ -66,7 +66,7 @@ connection is needed for those resources.
   - `hero.js`: the outlined hero name, the hero numbers and the availability badge.
   - `effects.js`: cursor sparks, the moving background grid, the tools ribbon and scroll-in reveal.
   - `portfolio.js`: filters, project cards and the project window.
-  - `lab.js`: the 3D Lab model buttons and viewer.
+  - `lab.js`: the 3D Lab viewer and its previous / next arrows.
   - `skills.js`: the tools ribbon.
   - `before-after.js`: the Before & After slide wheel and compare slider.
   - `showreel.js`: the Showreel video and its controls.

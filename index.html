@@ -43,7 +43,7 @@
   </script>
 
   <!-- ?v= makes browsers fetch the new file after a change: bump it (on the stylesheet and every script) whenever styles.css or any js/ file changes -->
-  <link rel="stylesheet" href="styles.css?v=20261230l">
+  <link rel="stylesheet" href="styles.css?v=20261230n">
 </head>
 <body class="bg-arch-grid antialiased selection:bg-crimson selection:text-white">
 
@@ -564,20 +564,22 @@
           <h2 class="text-3xl sm:text-4xl font-black text-white" data-i18n="labHeading">مختبر 3D التفاعلي — أعمالي الحقيقية</h2>
           <p class="section-sub text-zinc-400 text-sm sm:text-base" data-i18n="labSub">حرّك شخصية المشروم (MushroomTech) أو السندباد بزاوية 360° وتفحص التفاصيل والـ Wireframe مباشرة.</p>
         </div>
-        <!-- Model buttons: built from content/sections/lab.json → models -->
-        <div id="labModelButtons" class="flex flex-wrap gap-2"></div>
       </div>
 
       <div class="glass-panel rounded-3xl p-3 sm:p-4 border border-white/10 shadow-2xl space-y-3">
         <div class="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[580px] rounded-2xl overflow-hidden bg-black">
           <iframe id="sketchfabLabIframe" title="3D model" class="w-full h-full border-0" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen=""></iframe>
+          <!-- Previous / next model (models come from content/sections/lab.json) -->
+          <button type="button" id="labPrev" class="lab-arrow lab-arrow--prev" data-i18n-title="labPrevTitle" title="النموذج السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button>
+          <button type="button" id="labNext" class="lab-arrow lab-arrow--next" data-i18n-title="labNextTitle" title="النموذج التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-3 px-2 text-xs sm:text-sm">
           <div class="flex items-center gap-2 text-zinc-200 font-bold">
             <span class="w-2 h-2 rounded-full bg-crimson"></span>
             <span id="sfLabTitle"></span>
+            <span id="labCounter" class="text-zinc-500 font-semibold" dir="ltr"></span>
           </div>
-          <a id="sfLabExternalLink" href="https://www.fab.com/sellers/Etharza" target="_blank" rel="noopener noreferrer" class="text-crimson hover:underline font-semibold" data-i18n="labOpenLink">فتح على Fab ↗</a>
+          <a id="sfLabExternalLink" href="https://www.fab.com/sellers/Etharza" target="_blank" rel="noopener noreferrer" class="text-crimson hover:underline font-semibold" data-i18n="labOpenLink">اقتنيها من FAB ↗</a>
         </div>
       </div>
     </div>
@@ -688,16 +690,16 @@
   </div>
 
   <!-- Application behavior -->
-  <script src="js/ez-logo-data.js?v=20261230l"></script>
-  <script src="js/core.js?v=20261230l"></script>
-  <script src="js/hero-3d.js?v=20261230l"></script>
-  <script src="js/hero.js?v=20261230l"></script>
-  <script src="js/effects.js?v=20261230l"></script>
-  <script src="js/portfolio.js?v=20261230l"></script>
-  <script src="js/skills.js?v=20261230l"></script>
-  <script src="js/lab.js?v=20261230l"></script>
-  <script src="js/before-after.js?v=20261230l"></script>
-  <script src="js/showreel.js?v=20261230l"></script>
-  <script src="js/app.js?v=20261230l"></script>
+  <script src="js/ez-logo-data.js?v=20261230n"></script>
+  <script src="js/core.js?v=20261230n"></script>
+  <script src="js/hero-3d.js?v=20261230n"></script>
+  <script src="js/hero.js?v=20261230n"></script>
+  <script src="js/effects.js?v=20261230n"></script>
+  <script src="js/portfolio.js?v=20261230n"></script>
+  <script src="js/skills.js?v=20261230n"></script>
+  <script src="js/lab.js?v=20261230n"></script>
+  <script src="js/before-after.js?v=20261230n"></script>
+  <script src="js/showreel.js?v=20261230n"></script>
+  <script src="js/app.js?v=20261230n"></script>
 
 </body></html>

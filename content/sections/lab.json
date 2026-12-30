@@ -9,21 +9,15 @@
   },
   "models": [
     {
-      "nameAr": "MushroomTech (المشروم)",
-      "nameEn": "MushroomTech",
       "titleAr": "MushroomTech — شخصية المشروم",
       "titleEn": "MushroomTech — Mushroom character",
       "model": "https://sketchfab.com/3d-models/mushroomtech-7e84293498a246ed901fd2ee76937a10",
-      "icon": "mushroom",
       "link": ""
     },
     {
-      "nameAr": "Sindbad (السندباد)",
-      "nameEn": "Sindbad",
       "titleAr": "Sindbad & Imp — السندباد والجني",
       "titleEn": "Sindbad & Imp",
       "model": "https://sketchfab.com/3d-models/sindbad-c6af19dc9d6a492cb5339c8e16e32ac0",
-      "icon": "compass",
       "link": ""
     }
   ]
