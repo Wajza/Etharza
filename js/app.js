@@ -312,10 +312,11 @@ f 150 153 155 152
 f 154 139 141 156
 `;
 
-    // ==================== 1. EMBEDDED STATE & INDEXEDDB STORAGE ====================
-    const DB_NAME = 'EtharPortfolioAssetsDB_v2';
-    const DB_STORE = 'assets';
-    let assetMemoryCache = {};
+    // ==================== 1. SITE CONTENT ====================
+    // Projects, texts, contact links, showreel and before/after slides live in the
+    // content/*.json files. Pages CMS edits those files on GitHub, and GitHub Pages
+    // republishes the site, so every change reaches every visitor.
+    let siteContent = { projects: [], site: { contact: {}, beforeAfter: [], showreelUrl: '' } };
 
     function safeJsonParse(raw, fallback) {
       if (!raw || typeof raw !== 'string') return fallback;
@@ -327,54 +328,34 @@ f 154 139 141 156
       }
     }
 
-    function openAssetDB() {
-      return new Promise((resolve, reject) => {
-        try {
-          const req = indexedDB.open(DB_NAME, 1);
-          req.onupgradeneeded = (e) => {
-            const db = e.target.result;
-            if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE);
-          };
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => reject(req.error);
-        } catch (err) { reject(err); }
-      });
+    async function loadJson(path) {
+      // no-cache: always check for a newer version so edits show up right away
+      const response = await fetch(path, { cache: 'no-cache' });
+      if (!response.ok) throw new Error(`Could not load ${path}: ${response.status}`);
+      return response.json();
     }
 
-    async function saveAsset(key, value) {
-      assetMemoryCache[key] = value;
-      try {
-        const db = await openAssetDB();
-        return new Promise((resolve) => {
-          const tx = db.transaction(DB_STORE, 'readwrite');
-          tx.objectStore(DB_STORE).put(value, key);
-          tx.oncomplete = () => resolve(true);
-          tx.onerror = () => resolve(false);
-        });
-      } catch (e) { return false; }
+    async function loadSiteContent() {
+      const [texts, projectsFile, site] = await Promise.all([
+        loadJson('content/texts.json'),
+        loadJson('content/projects.json'),
+        loadJson('content/site.json')
+      ]);
+      ['ar', 'en'].forEach((lang) => Object.assign(i18nDict[lang], texts[lang] || {}));
+      siteContent = {
+        projects: Array.isArray(projectsFile.projects) ? projectsFile.projects : [],
+        site: { contact: {}, beforeAfter: [], showreelUrl: '', ...site }
+      };
     }
 
-    async function loadAllAssets() {
-      try {
-        const db = await openAssetDB();
-        return new Promise((resolve) => {
-          const tx = db.transaction(DB_STORE, 'readonly');
-          const store = tx.objectStore(DB_STORE);
-          const result = {};
-          const cursorReq = store.openCursor();
-          cursorReq.onsuccess = (e) => {
-            const cursor = e.target.result;
-            if (cursor) {
-              result[cursor.key] = cursor.value;
-              cursor.continue();
-            } else {
-              resolve(result);
-            }
-          };
-          cursorReq.onerror = () => resolve({});
-        });
-      } catch (e) { return {}; }
+    // Image paths saved by the CMS start with "/". Make them relative so the site
+    // also works when GitHub Pages serves it from a sub-folder (username.github.io/repo/).
+    function assetUrl(path) {
+      if (!path) return '';
+      if (/^(https?:|data:|blob:)/i.test(path)) return path;
+      return path.replace(/^\/+/, '');
     }
+
     // ==================== 2. CLEAN RED & SKY-BLUE STROKE SVG ICONS REGISTRY ====================
     const SVG_ICONS = {
       sun: `<svg class="w-4 h-4 icon-red" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
@@ -406,164 +387,84 @@ f 154 139 141 156
       }, 3200);
     }
 
-    // ==================== 4. LANGUAGE & TEXT DATA ====================
+    // ==================== 4. LANGUAGE & UI LABELS ====================
+    // Labels for the site's controls. The editable site texts (headings, bio,
+    // stats, filters...) are added from content/texts.json by loadSiteContent().
     let currentLang = 'ar';
-    let deleteModeActive = false;
-    let reorderModeActive = false;
 
     const i18nDict = {
       ar: {
-        brandName: 'إيثار الزهراني',
-        navLogoFirst: 'إيثار',
-        navLogoLast: 'الزهراني',
-        navWork: 'معرض الأعمال',
-        navBreakdown: 'قبل وبعد',
-        navLab: 'مختبر 3D',
-        navSkills: 'المهارات',
-        navContact: 'تواصل معي',
-        navCv: 'السيرة الذاتية',
-        navEditTexts: 'تعديل النصوص',
-        btnShowreel: 'Showreel',
-        watchShowreel: 'مشاهدة Showreel',
-        heroBadge: 'متاحة لمشاريع التصميم 2D & 3D وتصميم المنتجات والبوثات والهويات — الدمام',
-        heroSubtitle: 'PORTFOLIO • 2D & 3D VISUAL ARTIST',
-        heroFirst: 'إيثار',
-        heroLast: 'الزهراني',
-        heroBio: 'متخصصة في تصميم الأعمال ثنائية وثلاثية الأبعاد ومتمكنة في مجال الذكاء الاصطناعي، أعمل على تحويل الأفكار إلى تجربة بصرية مدروسة واحترافية تعكس مضمون المشروع بدقة؛ من الهويات البصرية وتصميم المنتجات والبوثات إلى الإخراج البصري والرسوم الرقمية.',
-        ctaExplore: 'استكشف أعمالي',
-        ctaReel: 'شاهد Showreel',
-        statDomains: 'تخصصات بصرية',
-        statTools: 'برنامج ومحرك',
-        statAdobe: 'شهادات Adobe Certified',
-        statExperience: 'سنوات من الخبرة',
-        uploadGlbBtn: 'إضافة مجسم GLB',
-        dragHint: 'اسحب 360° • عجلة الماوس للتكبير • أو اسحب ملف GLB وأفلته هنا',
-        certifiedLabel: 'شهادات واعتمادات رسمية:',
-        hrsdOrg: 'وثيقة العمل الحر المعتمدة',
-        hrsdRole: 'مصممة جرافيك معتمدة',
-        badgeBootcamp: 'معسكرات همة الرقمية',
-        workHeading: 'معرض الأعمال المختارة',
-        workSub: 'مجموعة منتقاة تبدأ بأعمالي ثلاثية الأبعاد ثم التصميم والهويات — اضغطي على أي عمل لعرضه بملء الشاشة وبكامل تفاصيله.',
-        pdfBtn: 'استخراج صور أعمالي من PDF',
-        fAll: 'الكل', fChar: 'شخصيات 3D', fProd: 'منتجات 3D', fCine: 'مشاهد سينمائية', fBrand: 'جرافيك وهويات', f2d: 'رسم وموشن 2D', fAi: 'تصاميم AI',
-        bdHeading: 'مراحل البناء: قبل وبعد',
-        bdSub: 'اسحب المؤشر للمقارنة بين مراحل الـ Wireframe والسكتش وبين النتيجة النهائية.',
-        labHeading: 'مختبر 3D التفاعلي — أعمالي الحقيقية',
-        labSub: 'حرّك شخصية المشروم (MushroomTech) أو السندباد بزاوية 360° وتفحص التفاصيل والـ Wireframe مباشرة.',
-        skillsHeading: 'البرامج والأدوات الإبداعية',
-        skillsCertifiedHint: 'نقطة حمراء = شهادة Adobe معتمدة',
-        contactHeading: 'عندك فكرة مشروع؟ خلينا نحولها لواقع بصري',
-        contactSub: 'سواء كنت تبحث عن تصميم منتج ثلاثي الأبعاد، بوث معرض احترافي، هوية بصرية متكاملة، أو عمل فني رقمي — يسعدني تواصلك!',
-        locationVal: 'الدمام، المملكة العربية السعودية',
-        cvHeading: 'السيرة الذاتية (CV)',
-        cvSub: 'ملخص الخبرات والشهادات المعتمدة — يمكنك إرفاق ملف سيرتك الذاتية وتحديثه في أي وقت.'
+        light3dBtn: 'إضاءة 3D',
+        light3dPanelTitle: 'تحكم إضاءة 3D',
+        presetBrand: 'هوية سماوي',
+        presetStudio: 'استوديو ناصع',
+        presetCrimson: 'أحمر درامي',
+        presetContrast: 'تباين عالي',
+        keyLightLbl: 'الإضاءة الرئيسية',
+        ambLightLbl: 'الإضاءة المحيطة',
+        lightAngleLbl: 'زاوية الضوء',
+        rimColorLbl: 'لون الحواف (Rim):',
+        frameBoth: 'مكعب + حلقة',
+        frameCube: 'مكعب ستروك',
+        frameRing: 'حلقات مدارية',
+        frameOff: 'بدون إطار',
+        spinToggleTitle: 'إيقاف / تشغيل الدوران',
+        light3dTitle: 'تعديل إضاءة المجسم 3D',
+        frameToggleTitle: 'تغيير الإطار المحيط بالمجسم',
+        rimSky: 'سماوي',
+        rimRed: 'أحمر',
+        rimOffWhite: 'أوف وايت',
+        dragHint: 'اسحب للتدوير 360° • عجلة الماوس للتكبير',
+        bdDragHint: 'اسحب يميناً ويساراً للمقارنة',
+        viewOriginal: 'مشاهدة العمل الأصلي',
+        viewFull: 'عرض كامل ←',
+        rotate3d: 'حرّك 3D ←',
+        noMedia: 'اضغط على "مشاهدة العمل الأصلي" بالأسفل لرؤية العمل كاملاً.',
+        reelSoon: 'الـ Showreel قريباً',
+        reelMeanwhile: 'وحتى ذلك الحين، شاهد فيلم "بين البين" المرشح لجائزة وعي عبر ArtStation',
+        reelWatchInBetween: 'مشاهدة فيلم بين البين ↗',
+        contentError: 'تعذر تحميل محتوى الموقع'
       },
       en: {
-        brandName: 'Ethar Al Zahrani',
-        navLogoFirst: 'ETHAR',
-        navLogoLast: 'AL ZAHRANI',
-        navWork: 'Portfolio',
-        navBreakdown: 'Before & After',
-        navLab: '3D Lab',
-        navSkills: 'Skills',
-        navContact: 'Contact',
-        navCv: 'Resume / CV',
-        navEditTexts: 'Edit Texts',
-        btnShowreel: 'Showreel',
-        watchShowreel: 'Watch Showreel',
-        heroBadge: 'Available for 2D & 3D Design, Product Visualization, Booths & Branding — Dammam',
-        heroSubtitle: 'PORTFOLIO • 2D & 3D VISUAL ARTIST',
-        heroFirst: 'ETHAR',
-        heroLast: 'AL ZAHRANI',
-        heroBio: 'Specialized in 2D & 3D design and proficient in Artificial Intelligence (AI), I create visuals that reflect the idea clearly—combining thoughtful design with artistic precision across brand identities, product modeling, and exhibition booths.',
-        ctaExplore: 'Explore My Work',
-        ctaReel: 'Watch Showreel',
-        statDomains: 'Visual Disciplines',
-        statTools: 'Tools & Engines',
-        statAdobe: 'Adobe Certified',
-        statExperience: 'Years of Experience',
-        uploadGlbBtn: 'Upload GLB',
-        dragHint: 'Drag 360° • Scroll to Zoom • Drop any .GLB file here',
-        certifiedLabel: 'Official Accreditations:',
-        hrsdOrg: 'Certified Freelance Practitioner',
-        hrsdRole: 'Certified Graphic Designer',
-        badgeBootcamp: 'Digital Hemam Bootcamps',
-        workHeading: 'Selected Portfolio',
-        workSub: 'Curated showcase starting with 3D works followed by branding & 2D art — click any project to view full-screen details.',
-        pdfBtn: 'Extract Real Artworks from PDF',
-        fAll: 'All', fChar: '3D Characters', fProd: '3D Products', fCine: 'Cinematics', fBrand: 'Branding', f2d: '2D & Motion', fAi: 'AI Visuals',
-        bdHeading: 'Process Breakdown: Before & After',
-        bdSub: 'Drag the slider to compare Wireframe / Sketch stages against the final polished render.',
-        labHeading: 'Interactive 3D Lab — Real Models',
-        labSub: 'Rotate MushroomTech or Sindbad in real-time 360° and inspect topology directly.',
-        skillsHeading: 'Creative Software & Toolkit',
-        skillsCertifiedHint: 'Red Dot = Adobe Certified',
-        contactHeading: 'Have a project in mind? Let’s visualize it.',
-        contactSub: 'Whether you need a 3D product render, exhibition booth design, full brand identity, or digital artwork — let’s talk!',
-        locationVal: 'Dammam, Saudi Arabia',
-        cvHeading: 'Curriculum Vitae (CV)',
-        cvSub: 'Summary of certifications & experience — attach or update your CV file anytime.'
+        light3dBtn: '3D Lighting',
+        light3dPanelTitle: '3D Lighting Controls',
+        presetBrand: 'Brand Sky',
+        presetStudio: 'Bright Studio',
+        presetCrimson: 'Dramatic Red',
+        presetContrast: 'High Contrast',
+        keyLightLbl: 'Key Light',
+        ambLightLbl: 'Ambient Light',
+        lightAngleLbl: 'Light Angle',
+        rimColorLbl: 'Rim Color:',
+        frameBoth: 'Cube + Ring',
+        frameCube: 'Stroke Cube',
+        frameRing: 'Orbit Rings',
+        frameOff: 'No Frame',
+        spinToggleTitle: 'Pause / play rotation',
+        light3dTitle: 'Adjust the 3D lighting',
+        frameToggleTitle: 'Change the frame around the model',
+        rimSky: 'Sky blue',
+        rimRed: 'Red',
+        rimOffWhite: 'Off-white',
+        dragHint: 'Drag to rotate 360° • Scroll to zoom',
+        bdDragHint: 'Drag left and right to compare',
+        viewOriginal: 'View Original Work',
+        viewFull: 'View →',
+        rotate3d: 'Rotate in 3D →',
+        noMedia: 'Click "View Original Work" below to see the full project.',
+        reelSoon: 'Showreel coming soon',
+        reelMeanwhile: 'Meanwhile, watch "In Between", nominated for the Wa\'ai Award, on ArtStation',
+        reelWatchInBetween: 'Watch In Between ↗',
+        contentError: 'Could not load the site content'
       }
     };
 
-    // ==================== 5. PORTFOLIO PROJECTS DATA (3D WORKS FIRST BY DEFAULT) ====================
-    const defaultProjectsData = [
-      // --- 3D Exhibition Booths, Products & Visual Works ---
-      { id: 'octanorm_booth', cat: 'products', isInteractiveGlb: true, titleAr: 'بوث معرض OCTANORM 2×2m — تفاعلي 3D', titleEn: 'Exhibition Stand OCTANORM 2×2m — Interactive 3D', descAr: 'تصميم وتنفيذ بوث معرض ثلاثي الأبعاد بنظام OCTANORM مقاس 2×2 متر مع تفاصيل الإضاءة والواجهات. اضغطي لتفحصه ورفع ملف الـ GLB الأصلي مباشرة للعرض التفاعلي 360°.', descEn: 'Interactive 3D exhibition stand (OCTANORM 2×2m) featuring modular framing and camera/product display details. Click to inspect and drop the original .GLB file.', tools: ['Blender', 'Maya', 'Substance Painter'], url: 'https://www.behance.net/ethaar', accent: '#026AA2' },
-      { id: 'mushrotech', cat: 'characters', pdfPage: 17, sketchfabId: '7e84293498a246ed901fd2ee76937a10', titleAr: 'شخصية MushroomTech (المشروم)', titleEn: 'MushroomTech — 3D Model', descAr: 'شخصية روبوتية مستلهمة من الفطر تجمع بين الطبيعة والميكانيكا، مهيأة للعرض التفاعلي 360°.', descEn: 'Robotic mushroom 3D model combining organic silhouettes with hard-surface detailing.', tools: ['Maya', 'Substance Painter', 'Photoshop'], url: 'https://sketchfab.com/3d-models/mushroomtech-7e84293498a246ed901fd2ee76937a10', accent: '#C00000' },
-      { id: 'sindbad', cat: 'characters', pdfPage: 19, sketchfabId: 'c6af19dc9d6a492cb5339c8e16e32ac0', titleAr: 'Sindbad & Imp — السندباد والجني', titleEn: 'Sindbad & Imp — 3D Character', descAr: 'مجسم ثلاثي الأبعاد لشخصية السندباد والجني مهيأ للعرض التفاعلي بزاوية 360° مع تفاصيل الخامات والإضاءة.', descEn: 'Interactive 3D character model of Sindbad and the Imp with detailed PBR textures and real-time 360° inspection.', tools: ['Maya', 'ZBrush', 'Substance Painter'], url: 'https://sketchfab.com/3d-models/sindbad-c6af19dc9d6a492cb5339c8e16e32ac0', accent: '#C00000' },
-      { id: 'fajr', cat: 'characters', pdfPage: 16, titleAr: 'شخصية FAJR الواقعية', titleEn: 'FAJR — Realistic 3D Character', descAr: 'نمذجة ونحت وتوبولوجي دقيق لوجه شخصية واقعية مع تفاصيل البشرة والشعر والإضاءة.', descEn: 'High-detail realistic character bust showcasing clean quad topology, skin shading, and grooming.', tools: ['Maya', 'ZBrush', 'Substance Painter'], url: 'https://www.artstation.com/ethar', accent: '#C00000' },
-      { id: 'chessmonster', cat: 'characters', pdfPage: 18, titleAr: 'تمثال Chess Monster', titleEn: 'Chess Monster — Dark Sculpt', descAr: 'نحت داكن بتفاصيل تشريحية وإضاءة حمراء حادة تبرز خامات القماش والسلاسل المعدنية.', descEn: 'Dark fantasy bust sculpture featuring crimson rim lighting, chain details, and woven textures.', tools: ['ZBrush', 'Photoshop'], url: 'https://www.artstation.com/ethar', accent: '#C00000' },
-      { id: 'inbetween', cat: 'cinematic', pdfPage: 25, isVideo: true, titleAr: 'فيلم "بين البين" — مرشحة لجائزة وعي', titleEn: "In Between — Wa'ai Award Nominee", descAr: 'مشهد سينمائي توعوي قصير مرشح لجائزة وعي من وزارة الصحة يتناول اضطراب ثنائي القطب بأسلوب إضاءة درامي عبر Unreal Engine.', descEn: "Short awareness cinematic nominated for the Ministry of Health Wa'ai Award, crafted in Unreal Engine.", tools: ['Unreal Engine 5', 'DaVinci Resolve'], url: 'https://www.artstation.com/artwork/WBe1ON', accent: '#80CCFF' },
-      { id: 'artstation_vjdnvx', cat: 'cinematic', pdfPage: 22, isVideo: true, titleAr: 'عمل فني مميز — ArtStation Showcase', titleEn: 'Featured 3D Artwork — ArtStation', descAr: 'مشروع فني ثلاثي الأبعاد يستعرض الإخراج البصري، الإضاءة السينمائية، وتفاصيل الخامات.', descEn: 'Featured 3D project on ArtStation highlighting lighting composition and detailed shading.', tools: ['Unreal Engine 5', 'Maya', 'Photoshop'], url: 'https://www.artstation.com/artwork/vJDNvx', accent: '#C00000' },
-      { id: 'nobodywins', cat: 'cinematic', pdfPage: 22, titleAr: 'مشهد Nobody Wins In War', titleEn: 'Nobody Wins In War — UE5 Scene', descAr: 'بيئة سينمائية درامية وسط الضباب الناري والشرر المتطاير بتكوين بصري يروي قصة ما بعد المعركة.', descEn: 'Dramatic Unreal Engine 5 environment enveloped in fiery atmospheric fog and embers.', tools: ['Unreal Engine 5', 'Photoshop'], url: 'https://www.artstation.com/ethar', accent: '#C00000' },
-      { id: 'safehouse', cat: 'cinematic', pdfPage: 24, titleAr: 'مشهد Safe House', titleEn: 'Safe House — Cinematic Shot', descAr: 'لقطة مقربة لجهاز لاسلكي بإضاءة حمراء وعمق ميدان سينمائي عبر Unreal Engine.', descEn: 'Close-up cinematic shot of a tactical radio transceiver lit with moody red key light.', tools: ['Unreal Engine 5'], url: 'https://www.artstation.com/ethar', accent: '#C00000' },
-      { id: 'instax', cat: 'products', pdfPage: 10, titleAr: 'كاميرا Fujifilm Instax SQ1', titleEn: 'Fujifilm Instax Square SQ1', descAr: 'نمذجة دقيقة لمنتج كاميرا Instax SQ1 بجميع زواياها وتفاصيل الملمس البلاستيكي والعدسة الزجاجية.', descEn: 'Precision 3D product modeling and realistic PBR texturing for Fujifilm Instax Square SQ1.', tools: ['Maya', 'Substance Painter', 'Photoshop'], url: 'https://www.behance.net/ethaar', accent: '#80CCFF' },
-      { id: 'xppen', cat: 'products', pdfPage: 12, titleAr: 'شاشة وقلم XP-Pen Artist 22', titleEn: 'XP-Pen Artist 22 — 3D Product', descAr: 'تصميم ثلاثي الأبعاد لشاشة الرسم وقلم XP-Pen بإضاءة استوديو احترافية تبرز الانعكاسات.', descEn: 'Sleek studio product visualization for XP-Pen Artist 22 display and stylus.', tools: ['Maya', 'Substance Painter', 'Photoshop'], url: 'https://www.behance.net/ethaar', accent: '#80CCFF' },
-      { id: 'nd93', cat: 'products', pdfPage: 14, titleAr: 'ملابس اليوم الوطني السعودي 93', titleEn: 'Saudi National Day 93 Apparel', descAr: 'تصميم وعرض ثلاثي الأبعاد لتيشيرتات مستوحاة من رؤية 2030 ومشروع ذا لاين.', descEn: '3D apparel visualization celebrating Saudi National Day 93 and Vision 2030.', tools: ['Photoshop'], url: 'https://www.behance.net/ethaar', accent: '#10B981' },
-      // --- Branding, 2D Art & AI Works After 3D ---
-      { id: 'raya', cat: 'branding', pdfPage: 5, titleAr: 'هوية وتغليف Ice Tea RAYA', titleEn: 'Ice Tea RAYA — Brand Identity', descAr: 'هوية بصرية متكاملة وتصميم عبوات ومنصات عرض ثلاثية الأبعاد لمشروب شاي مثلج.', descEn: 'Complete packaging, visual identity, and promotional displays for RAYA Ice Tea.', tools: ['Illustrator', 'Photoshop'], url: 'https://www.behance.net/ethaar', accent: '#80CCFF' },
-      { id: 'awali', cat: 'branding', pdfPage: 6, titleAr: 'هوية عوالي المتحدة', titleEn: 'Awali United — Brand Identity', descAr: 'تصميم الهوية المؤسسية والمطبوعات والبروشورات لشركة عوالي المتحدة لخدمات السيارات.', descEn: 'Corporate identity, stationery, and brochures for Awali United Car Services.', tools: ['Illustrator', 'Photoshop'], url: 'https://www.behance.net/ethaar', accent: '#80CCFF' },
-      { id: 'mustqr', cat: 'branding', pdfPage: 7, titleAr: 'سوشال ميديا — مستقر (Mustqr)', titleEn: 'Mustqr — Social Media Design', descAr: 'تصميم شبكة منشورات متناسقة لـ "مستقر" مساحة العمل الإبداعية بروح عصرية.', descEn: 'Cohesive editorial Instagram grid crafted for Mustqr Creative Workspace.', tools: ['Photoshop', 'Illustrator'], url: 'https://www.behance.net/ethaar', accent: '#C00000' },
-      { id: 'ssc', cat: 'branding', pdfPage: 8, titleAr: 'مركز خدمات الابتعاث — وزارة التعليم', titleEn: 'Scholarship Services Center — Infographic', descAr: 'تصميم إنفوجرافيك وهيدر رسمي لملتقى تأهيل المبتعثين لوزارة التعليم.', descEn: 'Official event infographic and social media header for the Ministry of Education.', tools: ['Illustrator', 'Photoshop'], url: 'https://www.behance.net/ethaar', accent: '#80CCFF' },
-      { id: 'portraits', cat: 'art2d', pdfPage: 29, titleAr: 'رسم بورتريه رقمي واقعي', titleEn: 'Realistic Digital Portraits', descAr: 'سلسلة رسومات رقمية واقعية تبرز التحكم في الإضاءة والظلال وملامح الوجه.', descEn: 'Digital painting studies focused on realistic lighting, skin tones, and emotion.', tools: ['Photoshop'], url: 'https://www.artstation.com/ethar', accent: '#C00000' },
-      { id: 'monshaat_ai', cat: 'ai', pdfPage: 33, titleAr: 'بوثات معارض منشآت — AI', titleEn: "Monsha'at AI Exhibition Booths", descAr: 'رسم الفكرة المعمارية يدوياً وإعادة إخراجها بالذكاء الاصطناعي وفق هوية هيئة منشآت.', descEn: "Hand-drawn booth concepts transformed into polished visuals aligned with Monsha'at branding.", tools: ['Procreate', 'Leonardo.ai', 'Photoshop'], url: 'https://www.behance.net/ethaar', accent: '#80CCFF' },
-      { id: 'malicioustree', cat: 'ai', pdfPage: 34, titleAr: 'الشجرة الشريرة — Malicious Tree', titleEn: 'Malicious Tree — Sketch to 3D AI', descAr: 'تحويل سكتش يدوي مرسوم بالقلم إلى مجسم كرتوني ثلاثي الأبعاد حيوي بالذكاء الاصطناعي.', descEn: 'Stylized character tree taken from pencil sketch to polished 3D-styled AI illustration.', tools: ['Procreate', 'Leonardo.ai'], url: 'https://www.behance.net/ethaar', accent: '#80CCFF' }
-    ];
+    const t = (key) => (i18nDict[currentLang] && i18nDict[currentLang][key]) ?? (i18nDict.ar[key] ?? '');
 
-    let projects = [...defaultProjectsData];
-    let deletedProjectIds = new Set();
-    let customProjectMeta = {};
+    // ==================== 5. PORTFOLIO & BEFORE / AFTER STATE ====================
     let activeFilter = 'all';
-
-    // ==================== 6. BEFORE / AFTER DATA ====================
-    const breakdownItems = {
-      fajr: {
-        title: 'FAJR — مقارنة الـ Topology والـ Clay مقابل الرندر النهائي',
-        beforeLabel: 'BEFORE • WIREFRAME & CLAY',
-        afterLabel: 'AFTER • FINAL RENDER',
-        beforeImg: '',
-        afterImg: '',
-        pdfPage: 16
-      },
-      monshaat: {
-        title: 'بوثات منشآت — السكتش المعماري اليدوي مقابل الإخراج بالذكاء الاصطناعي',
-        beforeLabel: 'BEFORE • HAND SKETCH',
-        afterLabel: 'AFTER • AI VISUALIZATION',
-        beforeImg: '',
-        afterImg: '',
-        pdfPage: 33
-      },
-      tree: {
-        title: 'Malicious Tree — الرسم اليدوي مقابل الإخراج 3D بالذكاء الاصطناعي',
-        beforeLabel: 'BEFORE • PENCIL LINEART',
-        afterLabel: 'AFTER • 3D AI RENDER',
-        beforeImg: '',
-        afterImg: '',
-        pdfPage: 34
-      }
-    };
-    let activeBdKey = 'fajr';
+    let activeBdIndex = 0;
+    const sketchfabThumbs = {}; // projectId -> thumbnail URL, used when a project has no image
 
     // ==================== 7. REAL EZ OBJ PARSER, BRAND COLOR ACCURACY & HERO 3D LIGHTING ====================
     let heroScene, heroCamera, heroRenderer;
@@ -998,55 +899,15 @@ f 154 139 141 156
       if (badge && badgeLabel) badge.textContent = badgeLabel;
     }
 
-    function loadGlbFromArrayBuffer(arrayBuffer, fileName) {
-      if (typeof THREE === 'undefined' || !THREE.GLTFLoader) {
-        showToast('تعذر تحميل محرك GLTFLoader — تأكدي من الاتصال بالإنترنت');
-        return;
-      }
-      const loader = new THREE.GLTFLoader();
-      loader.parse(arrayBuffer, '', (gltf) => {
-        const model = gltf.scene || (gltf.scenes && gltf.scenes[0]);
-        if (!model) { showToast('الملف لا يحتوي على مجسم 3D صالح'); return; }
-        setHeroModelObject(model, `GLB • ${fileName.slice(0, 22)}`);
-        document.getElementById('heroGlbResetBtn')?.classList.remove('hidden');
-        showToast(`تم تحميل المجسم "${fileName}" بنجاح`);
-      }, (err) => {
-        console.error(err);
-        showToast('تعذر قراءة ملف المجسم، تأكدي أنه بصيغة .GLB أو .GLTF صالحة');
-      });
-    }
-
-    function handleGlbFile(file) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async (ev) => {
-        const buf = ev.target.result;
-        loadGlbFromArrayBuffer(buf.slice(0), file.name);
-        const b64Reader = new FileReader();
-        b64Reader.onload = async () => {
-          await saveAsset('heroGlbModel', { name: file.name, dataUrl: b64Reader.result });
-        };
-        b64Reader.readAsDataURL(file);
-      };
-      reader.readAsArrayBuffer(file);
-    }
-
-    function dataUrlToArrayBuffer(dataUrl) {
-      const base64 = dataUrl.split(',')[1];
-      const binary = atob(base64);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-      return bytes.buffer;
-    }
-
     function updateFrameVisibility() {
       const btn = document.getElementById('heroFrameToggle');
       if (!outerWireCube || !outerRingGroup || !btn) return;
+      const t = i18nDict[currentLang] || i18nDict.ar;
       const configs = [
-        { icon: SVG_ICONS.frameBoth, label: 'مكعب + حلقة' },
-        { icon: SVG_ICONS.frameCube, label: 'مكعب ستروك' },
-        { icon: SVG_ICONS.frameRing, label: 'حلقات مدارية' },
-        { icon: SVG_ICONS.frameOff, label: 'بدون إطار' }
+        { icon: SVG_ICONS.frameBoth, label: t.frameBoth },
+        { icon: SVG_ICONS.frameCube, label: t.frameCube },
+        { icon: SVG_ICONS.frameRing, label: t.frameRing },
+        { icon: SVG_ICONS.frameOff, label: t.frameOff }
       ];
       outerWireCube.visible = (currentFrameMode === 0 || currentFrameMode === 1);
       outerRingGroup.visible = (currentFrameMode === 0 || currentFrameMode === 2);
@@ -1172,15 +1033,17 @@ f 154 139 141 156
         heroCamera.position.z = Math.max(2.6, Math.min(9.5, heroCamera.position.z + e.deltaY * 0.003));
       }, { passive: false });
 
-      // Responsive Resize
-      window.addEventListener('resize', () => {
+      // Responsive Resize: follow the container's real size (it can change after the styles load)
+      const resizeHero = () => {
         if (!container || !heroRenderer || !heroCamera) return;
         const nw = container.clientWidth || 400;
         const nh = container.clientHeight || 400;
         heroCamera.aspect = nw / nh;
         heroCamera.updateProjectionMatrix();
         heroRenderer.setSize(nw, nh);
-      });
+      };
+      window.addEventListener('resize', resizeHero);
+      if ('ResizeObserver' in window) new ResizeObserver(resizeHero).observe(container);
 
       // Pause 3D rendering when Hero is scrolled out of view for smooth fast page scrolling
       let heroVisible = true;
@@ -1489,184 +1352,59 @@ f 154 139 141 156
       requestAnimationFrame(frame);
     }
 
-    // ==================== 9. GALLERY RENDERING, DRAG-AND-DROP REORDER & CLICK FULLSCREEN MODAL ====================
+    // ==================== 9. GALLERY RENDERING & FULL-SCREEN PROJECT MODAL ====================
     function escapeHtml(str) {
       return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function applySavedProjectOrder(orderIds) {
-      if (!Array.isArray(orderIds) || orderIds.length === 0) {
-        projects = [...defaultProjectsData];
-        return;
-      }
-      const byId = new Map(defaultProjectsData.map((p) => [p.id, p]));
-      const ordered = [];
-      orderIds.forEach((id) => {
-        if (byId.has(id)) {
-          ordered.push(byId.get(id));
-          byId.delete(id);
-        }
-      });
-      byId.forEach((p) => ordered.push(p));
-      projects = ordered;
-    }
-
-    function saveCurrentProjectOrder() {
-      const ids = projects.map((p) => p.id);
-      localStorage.setItem('etharProjectOrder', JSON.stringify(ids));
-    }
-
-    window.moveProjectOrder = function(id, delta) {
-      const idx = projects.findIndex((p) => p.id === id);
-      if (idx < 0) return;
-      const targetIdx = Math.max(0, Math.min(projects.length - 1, idx + delta));
-      if (targetIdx === idx) return;
-      const [moved] = projects.splice(idx, 1);
-      projects.splice(targetIdx, 0, moved);
-      saveCurrentProjectOrder();
-      renderProjects();
-    };
-
-    let draggedProjectId = null;
+    const projectTitle = (p) => (currentLang === 'ar' ? p.titleAr : p.titleEn) || p.titleAr || p.titleEn || '';
+    const projectDesc = (p) => (currentLang === 'ar' ? p.descriptionAr : p.descriptionEn) || p.descriptionAr || p.descriptionEn || '';
+    const projectImage = (p) => assetUrl(p.image) || sketchfabThumbs[p.id] || '';
+    const projectBadge = (p) => (p.sketchfabId ? '3D 360°' : (p.videoUrl ? 'VIDEO' : String(p.category || '').toUpperCase()));
+    // Only allow plain hex colors from the CMS into the card's inline style
+    const safeAccent = (c) => (/^#[0-9a-f]{3,8}$/i.test(c || '') ? c : '#80CCFF');
 
     function renderProjects() {
       const grid = document.getElementById('projectsGrid');
       if (!grid) return;
 
-      const visible = projects.filter((p) => !deletedProjectIds.has(p.id) && (activeFilter === 'all' || p.cat === activeFilter));
-      grid.innerHTML = visible.map((p, idx) => {
-        const meta = customProjectMeta[p.id] || {};
-        const imgSrc = meta.imgData || assetMemoryCache[`proj_${p.id}`] || '';
-        const title = currentLang === 'ar' ? p.titleAr : p.titleEn;
-        const desc = currentLang === 'ar' ? p.descAr : p.descEn;
-        const badge = p.isInteractiveGlb ? 'INTERACTIVE GLB' : (p.sketchfabId ? '3D 360°' : (p.isVideo ? 'VIDEO & GALLERY' : p.cat.toUpperCase()));
+      const visible = siteContent.projects.filter((p) => activeFilter === 'all' || p.category === activeFilter);
+      grid.innerHTML = visible.map((p) => {
+        const imgSrc = projectImage(p);
+        const title = projectTitle(p);
+        const badge = projectBadge(p);
+        const tools = Array.isArray(p.tools) ? p.tools : [];
 
         return `
-          <article data-project-id="${p.id}" ${reorderModeActive ? 'draggable="true"' : ''} class="project-card group relative glass-panel rounded-3xl overflow-hidden border ${reorderModeActive ? 'border-skybrand/55 cursor-grab active:cursor-grabbing' : 'border-white/10 hover:border-skybrand/60'} transition-all duration-300 flex flex-col">
-            ${reorderModeActive ? `
-              <div class="flex items-center justify-between px-3.5 py-2 bg-skybrand/15 border-b border-skybrand/35 text-xs">
-                <div class="flex items-center gap-2 font-bold text-skybrand">
-                  ${SVG_ICONS.dragHandle}
-                  <span class="font-display">#${idx + 1}</span>
-                  <span>اسحب للترتيب</span>
-                </div>
-                <div class="flex items-center gap-1">
-                  <button onclick="event.stopPropagation(); moveProjectOrder('${p.id}', -1)" class="px-2 py-0.5 rounded-lg bg-black/50 hover:bg-skybrand/30 text-white font-bold cursor-pointer keep-white-text" title="تقديم للأول">▲</button>
-                  <button onclick="event.stopPropagation(); moveProjectOrder('${p.id}', 1)" class="px-2 py-0.5 rounded-lg bg-black/50 hover:bg-skybrand/30 text-white font-bold cursor-pointer keep-white-text" title="تأخير">▼</button>
-                </div>
-              </div>
-            ` : ''}
-
-            <div class="relative aspect-[16/11] bg-[#141418] overflow-hidden ${reorderModeActive ? '' : 'cursor-pointer'}" ${reorderModeActive ? '' : `onclick="openProjectModal('${p.id}')"`}>
+          <article data-project-id="${escapeHtml(p.id)}" class="project-card group relative glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-skybrand/60 transition-all duration-300 flex flex-col">
+            <div class="relative aspect-[16/11] bg-[#141418] overflow-hidden cursor-pointer" data-open-project="${escapeHtml(p.id)}">
               ${imgSrc
-                ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(title)}" class="w-full h-full object-cover ${reorderModeActive ? 'pointer-events-none' : 'group-hover:scale-105'} transition-transform duration-500" />`
-                : `<div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative" style="background: radial-gradient(circle at 80% 20%, ${p.accent}28, #141418 70%);">
-                    <span class="font-display text-[11px] tracking-widest uppercase px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300 mb-3">${badge}</span>
+                ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />`
+                : `<div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative" style="background: radial-gradient(circle at 80% 20%, ${safeAccent(p.accentColor)}28, #141418 70%);">
                     <div class="text-white font-black text-lg leading-snug keep-white-text">${escapeHtml(title)}</div>
-                    <span class="text-[11px] text-zinc-400 mt-2">ارفعي ملف PDF بالأعلى أو صورة للعمل</span>
                    </div>`
               }
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 border border-white/15 text-[10px] font-display font-bold text-white keep-white-text">${badge}</span>
-
-              ${deleteModeActive ? `
-                <div class="absolute inset-0 bg-black/75 flex flex-col items-center justify-center gap-2 p-4 z-20" onclick="event.stopPropagation()">
-                  <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl btn-red-outline bg-black/80 text-white text-xs font-bold cursor-pointer keep-white-text">
-                    ${SVG_ICONS.image}
-                    <span>تغيير الصورة</span>
-                    <input type="file" accept="image/*" class="hidden" onchange="uploadProjectImage('${p.id}', this.files[0])" />
-                  </label>
-                  <button onclick="deleteProject('${p.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-600/90 hover:bg-red-600 text-white text-xs font-bold cursor-pointer">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
-                    <span>حذف العمل</span>
-                  </button>
-                </div>` : ''}
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 border border-white/15 text-[10px] font-display font-bold text-white keep-white-text">${escapeHtml(badge)}</span>
             </div>
 
             <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
               <div class="space-y-2">
-                <h3 class="text-lg font-bold text-white group-hover:text-skybrand transition-colors ${reorderModeActive ? '' : 'cursor-pointer'}" ${reorderModeActive ? '' : `onclick="openProjectModal('${p.id}')"`}>${escapeHtml(title)}</h3>
-                <p class="text-xs text-zinc-400 leading-relaxed line-clamp-2">${escapeHtml(desc)}</p>
+                <h3 class="text-lg font-bold text-white group-hover:text-skybrand transition-colors cursor-pointer" data-open-project="${escapeHtml(p.id)}">${escapeHtml(title)}</h3>
+                <p class="text-xs text-zinc-400 leading-relaxed line-clamp-2">${escapeHtml(projectDesc(p))}</p>
               </div>
               <div class="flex items-center justify-between pt-3 border-t border-white/10">
                 <div class="flex flex-wrap gap-1.5">
-                  ${p.tools.slice(0, 3).map(t => `<span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">${escapeHtml(t)}</span>`).join('')}
+                  ${tools.slice(0, 3).map((tool) => `<span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">${escapeHtml(tool)}</span>`).join('')}
                 </div>
-                <button onclick="openProjectModal('${p.id}')" class="text-xs font-bold text-crimson hover:text-skybrand transition-colors cursor-pointer shrink-0">
-                  ${p.sketchfabId ? 'حرّك 3D ←' : 'عرض كامل ←'}
+                <button data-open-project="${escapeHtml(p.id)}" class="text-xs font-bold text-crimson hover:text-skybrand transition-colors cursor-pointer shrink-0">
+                  ${escapeHtml(p.sketchfabId ? t('rotate3d') : t('viewFull'))}
                 </button>
               </div>
             </div>
           </article>
         `;
       }).join('');
-
-      // Attach HTML5 Drag & Drop Reorder Events when Reorder Mode is Active
-      if (reorderModeActive) {
-        grid.querySelectorAll('.project-card').forEach((card) => {
-          card.addEventListener('dragstart', (e) => {
-            draggedProjectId = card.dataset.projectId;
-            card.classList.add('reorder-dragging');
-            e.dataTransfer.effectAllowed = 'move';
-            e.dataTransfer.setData('text/plain', draggedProjectId);
-          });
-          card.addEventListener('dragend', () => {
-            card.classList.remove('reorder-dragging');
-            grid.querySelectorAll('.project-card').forEach((c) => c.classList.remove('reorder-drag-over'));
-            draggedProjectId = null;
-          });
-          card.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            e.dataTransfer.dropEffect = 'move';
-            if (card.dataset.projectId !== draggedProjectId) {
-              card.classList.add('reorder-drag-over');
-            }
-          });
-          card.addEventListener('dragleave', () => {
-            card.classList.remove('reorder-drag-over');
-          });
-          card.addEventListener('drop', (e) => {
-            e.preventDefault();
-            card.classList.remove('reorder-drag-over');
-            const targetId = card.dataset.projectId;
-            if (!draggedProjectId || draggedProjectId === targetId) return;
-            const fromIdx = projects.findIndex((p) => p.id === draggedProjectId);
-            const toIdx = projects.findIndex((p) => p.id === targetId);
-            if (fromIdx < 0 || toIdx < 0) return;
-            const [moved] = projects.splice(fromIdx, 1);
-            projects.splice(toIdx, 0, moved);
-            saveCurrentProjectOrder();
-            renderProjects();
-            showToast('تم تحديث ترتيب الأعمال وحفظه');
-          });
-        });
-      }
-
-      // Update Restore Deleted Counter
-      const restoreBtn = document.getElementById('restoreDeletedBtn');
-      const countSpan = document.getElementById('deletedCountSpan');
-      if (restoreBtn && countSpan) {
-        countSpan.textContent = deletedProjectIds.size;
-        restoreBtn.classList.toggle('hidden', deletedProjectIds.size === 0);
-      }
     }
-
-    window.deleteProject = function(id) {
-      deletedProjectIds.add(id);
-      localStorage.setItem('etharDeletedProjects', JSON.stringify([...deletedProjectIds]));
-      renderProjects();
-      showToast('تم إخفاء العمل — يمكنك استعادته بأي وقت من زر الاستعادة');
-    };
-
-    window.uploadProjectImage = function(id, file) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async (e) => {
-        await saveAsset(`proj_${id}`, e.target.result);
-        renderProjects();
-        showToast('تم تحديث صورة العمل وحفظها');
-      };
-      reader.readAsDataURL(file);
-    };
 
     function buildVideoEmbedHtml(url) {
       if (!url) return '';
@@ -1678,69 +1416,75 @@ f 154 139 141 156
         const m = url.match(/vimeo\.com\/(\d+)/);
         if (m) return `<iframe class="w-full aspect-video" src="https://player.vimeo.com/video/${m[1]}" allowfullscreen></iframe>`;
       }
-      if (url.endsWith('.mp4') || url.endsWith('.webm')) {
-        return `<video class="w-full aspect-video bg-black" controls src="${escapeHtml(url)}"></video>`;
+      if (/\.(mp4|webm)(\?|$)/i.test(url)) {
+        return `<video class="w-full aspect-video bg-black" controls src="${escapeHtml(assetUrl(url))}"></video>`;
       }
       return '';
     }
 
-    window.openProjectModal = function(id) {
-      const p = projects.find(x => x.id === id);
+    function openProjectModal(id) {
+      const p = siteContent.projects.find((x) => x.id === id);
       if (!p) return;
-      const meta = customProjectMeta[id] || {};
-      const imgSrc = meta.imgData || assetMemoryCache[`proj_${id}`] || '';
-      const finalUrl = meta.url || p.url;
+      const imgSrc = projectImage(p);
+      const tools = Array.isArray(p.tools) ? p.tools : [];
 
-      document.getElementById('pmCategory').textContent = p.cat.toUpperCase();
-      document.getElementById('pmTitle').textContent = currentLang === 'ar' ? p.titleAr : p.titleEn;
-      document.getElementById('pmDesc').textContent = currentLang === 'ar' ? p.descAr : p.descEn;
-      document.getElementById('pmExternalLink').href = finalUrl;
-      document.getElementById('pmTools').innerHTML = p.tools.map(t => `<span class="px-3 py-1 rounded-xl bg-white/10 text-xs font-semibold text-zinc-200 keep-white-text">${escapeHtml(t)}</span>`).join('');
+      document.getElementById('pmCategory').textContent = String(p.category || '').toUpperCase();
+      document.getElementById('pmTitle').textContent = projectTitle(p);
+      document.getElementById('pmDesc').textContent = projectDesc(p);
+      const link = document.getElementById('pmExternalLink');
+      link.href = p.link || '#';
+      link.classList.toggle('hidden', !p.link);
+      document.getElementById('pmTools').innerHTML = tools.map((tool) => `<span class="px-3 py-1 rounded-xl bg-white/10 text-xs font-semibold text-zinc-200 keep-white-text">${escapeHtml(tool)}</span>`).join('');
 
       const mediaBox = document.getElementById('pmMedia');
-      if (p.sketchfabId) {
-        mediaBox.innerHTML = `<iframe class="w-full h-[60vh] sm:h-[68vh] border-0" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen src="https://sketchfab.com/models/${p.sketchfabId}/embed?autospin=0.25&ui_theme=dark&dnt=1"></iframe>`;
-      } else if (p.isInteractiveGlb) {
-        mediaBox.innerHTML = `
-          <div class="p-6 sm:p-8 text-center space-y-4 bg-[#141418]">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-skybrand/15 border border-skybrand/40 flex items-center justify-center">
-              <svg class="w-7 h-7 icon-sky" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-            </div>
-            <div class="space-y-1.5">
-              <h4 class="text-white font-bold text-lg keep-white-text">عارض بوث OCTANORM 2×2m التفاعلي (.GLB)</h4>
-              <p class="text-xs text-zinc-300 max-w-md mx-auto keep-white-text">ارفعي ملف الـ <span class="font-display text-skybrand">.GLB</span> الأصلي من جهازك ليظهر ويدور بزاوية 360° مباشرة في منصة العرض ثلاثية الأبعاد أعلى الصفحة مع حفظه تلقائياً.</p>
-            </div>
-            <label class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-crimson hover:bg-crimsonGlow text-white text-xs sm:text-sm font-bold cursor-pointer transition-all shadow-lg">
-              <span>اختيار ورفع ملف .GLB للمجسم</span>
-              <input type="file" accept=".glb,.gltf" class="hidden" onchange="if(this.files[0]){ handleGlbFile(this.files[0]); document.getElementById('projectModal').classList.add('hidden'); window.scrollTo({top:0, behavior:'smooth'}); }" />
-            </label>
-          </div>
-        `;
-      } else if (meta.videoUrl && buildVideoEmbedHtml(meta.videoUrl)) {
-        mediaBox.innerHTML = buildVideoEmbedHtml(meta.videoUrl);
+      const sketchfabId = String(p.sketchfabId || '').replace(/[^a-zA-Z0-9]/g, '');
+      if (sketchfabId) {
+        mediaBox.innerHTML = `<iframe class="w-full h-[60vh] sm:h-[68vh] border-0" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen src="https://sketchfab.com/models/${sketchfabId}/embed?autospin=0.25&ui_theme=dark&dnt=1"></iframe>`;
+      } else if (buildVideoEmbedHtml(p.videoUrl)) {
+        mediaBox.innerHTML = buildVideoEmbedHtml(p.videoUrl);
       } else if (imgSrc) {
-        mediaBox.innerHTML = `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.titleAr)}" class="w-full max-h-[72vh] object-contain mx-auto" />`;
+        mediaBox.innerHTML = `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(projectTitle(p))}" class="w-full max-h-[72vh] object-contain mx-auto" />`;
       } else {
-        mediaBox.innerHTML = `<div class="p-14 text-center text-sm text-zinc-400">اضغطي على "مشاهدة العمل الأصلي" بالأسفل أو ارفعي صورة العمل من ملف الـ PDF.</div>`;
+        mediaBox.innerHTML = `<div class="p-14 text-center text-sm text-zinc-400">${escapeHtml(t('noMedia'))}</div>`;
       }
 
       document.getElementById('projectModal').classList.remove('hidden');
-    };
+    }
 
-    // ==================== 10. BEFORE / AFTER SLIDER & EDITOR ====================
+    function closeProjectModal() {
+      document.getElementById('projectModal')?.classList.add('hidden');
+      const mediaBox = document.getElementById('pmMedia');
+      if (mediaBox) mediaBox.innerHTML = ''; // stop any playing video or 3D embed
+    }
+
+    // ==================== 10. BEFORE / AFTER SLIDER ====================
+    function renderBreakdownTabs() {
+      const wrap = document.getElementById('bdTabs');
+      if (!wrap) return;
+      const items = siteContent.site.beforeAfter || [];
+      wrap.classList.toggle('hidden', items.length < 2);
+      wrap.innerHTML = items.map((item, idx) => {
+        const label = (currentLang === 'ar' ? item.tabAr : item.tabEn) || item.tabAr || item.tabEn || `#${idx + 1}`;
+        const active = idx === activeBdIndex;
+        return `<button data-bd-index="${idx}" class="bd-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold cursor-pointer transition-all ${active ? 'bg-crimson text-white' : 'text-zinc-300 hover:text-white'}">${escapeHtml(label)}</button>`;
+      }).join('');
+    }
+
     function renderBreakdown() {
-      const item = breakdownItems[activeBdKey];
+      const section = document.getElementById('breakdown');
+      const items = siteContent.site.beforeAfter || [];
+      section?.classList.toggle('hidden', items.length === 0);
+      const item = items[activeBdIndex];
       if (!item) return;
 
-      const beforeSrc = item.beforeImg || assetMemoryCache[`bd_${activeBdKey}_before`] || '';
-      const afterSrc = item.afterImg || assetMemoryCache[`bd_${activeBdKey}_after`] || assetMemoryCache[`proj_${activeBdKey === 'tree' ? 'malicioustree' : (activeBdKey === 'monshaat' ? 'monshaat_ai' : 'fajr')}`] || '';
-
+      const beforeSrc = assetUrl(item.beforeImage);
+      const afterSrc = assetUrl(item.afterImage);
       const beforeBadge = document.getElementById('bdBeforeBadge');
       const afterBadge = document.getElementById('bdAfterBadge');
       const captionEl = document.getElementById('bdCaption');
-      if (beforeBadge) beforeBadge.textContent = item.beforeLabel;
-      if (afterBadge) afterBadge.textContent = item.afterLabel;
-      if (captionEl) captionEl.textContent = item.title;
+      if (beforeBadge) beforeBadge.textContent = item.beforeLabel || 'BEFORE';
+      if (afterBadge) afterBadge.textContent = item.afterLabel || 'AFTER';
+      if (captionEl) captionEl.textContent = (currentLang === 'ar' ? item.captionAr : item.captionEn) || item.captionAr || item.captionEn || '';
 
       const beforeLayer = document.getElementById('bdBeforeLayer');
       const afterLayer = document.getElementById('bdAfterLayer');
@@ -1750,30 +1494,15 @@ f 154 139 141 156
         ? `<img src="${escapeHtml(beforeSrc)}" class="w-full h-full object-cover" alt="Before" />`
         : `<div class="w-full h-full flex flex-col items-center justify-center bg-[#15151C] text-zinc-400 text-sm p-6 text-center">
             ${SVG_ICONS.gridPlaceholder}
-            <div class="font-bold text-white keep-white-text">${escapeHtml(item.beforeLabel)}</div>
-            <div class="text-xs mt-1">اضغطي "تعديل صور قبل وبعد" لرفع صورة مرحلة البناء</div>
+            <div class="font-bold text-white keep-white-text">${escapeHtml(item.beforeLabel || 'BEFORE')}</div>
            </div>`;
 
       afterLayer.innerHTML = afterSrc
         ? `<img src="${escapeHtml(afterSrc)}" class="w-full h-full object-cover" alt="After" />`
         : `<div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#231015] to-[#0D0D12] text-zinc-300 text-sm p-6 text-center">
             ${SVG_ICONS.sparkPlaceholder}
-            <div class="font-bold text-white keep-white-text">${escapeHtml(item.afterLabel)}</div>
-            <div class="text-xs mt-1">اضغطي "تعديل صور قبل وبعد" أو ارفعي ملف الـ PDF</div>
+            <div class="font-bold text-white keep-white-text">${escapeHtml(item.afterLabel || 'AFTER')}</div>
            </div>`;
-
-      const edName = document.getElementById('bdEditorName');
-      const bLblInp = document.getElementById('bdBeforeLabelInput');
-      const aLblInp = document.getElementById('bdAfterLabelInput');
-      const tInp = document.getElementById('bdTitleInput');
-      const bUrlInp = document.getElementById('bdBeforeUrlInput');
-      const aUrlInp = document.getElementById('bdAfterUrlInput');
-      if (edName) edName.textContent = activeBdKey.toUpperCase();
-      if (bLblInp) bLblInp.value = item.beforeLabel;
-      if (aLblInp) aLblInp.value = item.afterLabel;
-      if (tInp) tInp.value = item.title;
-      if (bUrlInp) bUrlInp.value = item.beforeImg && item.beforeImg.startsWith('http') ? item.beforeImg : '';
-      if (aUrlInp) aUrlInp.value = item.afterImg && item.afterImg.startsWith('http') ? item.afterImg : '';
     }
 
     function initCompareSlider() {
@@ -1799,73 +1528,28 @@ f 154 139 141 156
       container.addEventListener('touchend', () => { dragging = false; });
     }
 
-    // ==================== 11. PDF HD ARTWORK EXTRACTOR ====================
-    async function extractArtworksFromPdf(file) {
-      if (!file || typeof pdfjsLib === 'undefined') {
-        showToast('تعذر تحميل مكتبة PDF.js');
-        return;
-      }
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-      const box = document.getElementById('pdfProgressBox');
-      const bar = document.getElementById('pdfProgressBar');
-      const pctTxt = document.getElementById('pdfPercentText');
-      const stTxt = document.getElementById('pdfStatusText');
-      box.classList.remove('hidden');
-
-      try {
-        const buf = await file.arrayBuffer();
-        const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-        const pageMap = {};
-        projects.forEach(p => { if (p.pdfPage) (pageMap[p.pdfPage] = pageMap[p.pdfPage] || []).push(p); });
-
-        const uniquePages = Object.keys(pageMap).map(Number);
-        let done = 0;
-
-        for (const pageNum of uniquePages) {
-          if (pageNum > pdf.numPages) continue;
-          const page = await pdf.getPage(pageNum);
-          const viewport = page.getViewport({ scale: 1.8 });
-          const canvas = document.createElement('canvas');
-          canvas.width = viewport.width;
-          canvas.height = viewport.height;
-          await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-          const imgData = canvas.toDataURL('image/jpeg', 0.88);
-
-          // Also read clickable links (CLICK HERE) on the PDF page
-          let foundUrl = '';
-          try {
-            const annots = await page.getAnnotations();
-            const link = annots.find((a) => a.url && !a.url.includes('mailto:'));
-            if (link) foundUrl = link.url;
-          } catch (e) {}
-
-          for (const proj of pageMap[pageNum]) {
-            await saveAsset(`proj_${proj.id}`, imgData);
-            if (foundUrl) {
-              customProjectMeta[proj.id] = { ...(customProjectMeta[proj.id] || {}), url: foundUrl };
-            }
-          }
-
-          done++;
-          const pct = Math.round((done / uniquePages.length) * 100);
-          bar.style.width = `${pct}%`;
-          pctTxt.textContent = `${pct}%`;
-          stTxt.textContent = `تم استخراج صفحة ${pageNum} بجودة HD...`;
-        }
-
-        localStorage.setItem('etharCustomProjectMeta', JSON.stringify(customProjectMeta));
-        renderProjects();
-        renderBreakdown();
-        showToast('تم استخراج جميع صور أعمالك الحقيقية من الـ PDF وحفظها بنجاح');
-      } catch (err) {
-        console.error('PDF Extraction Error:', err);
-        showToast('حدث خطأ أثناء قراءة ملف الـ PDF');
-      } finally {
-        setTimeout(() => box.classList.add('hidden'), 1400);
-      }
+    // ==================== 11. CONTACT LINKS & SHOWREEL ====================
+    function applyContactLinks() {
+      const contact = siteContent.site.contact || {};
+      document.querySelectorAll('[data-contact]').forEach((a) => {
+        const key = a.dataset.contact;
+        let value = String(contact[key] || '').trim();
+        if (value && key === 'email') value = `mailto:${value.replace(/^mailto:/i, '')}`;
+        if (value && key === 'whatsapp' && !/^https?:/i.test(value)) value = `https://wa.me/${value.replace(/\D/g, '')}`;
+        if (value && !/^(https?:|mailto:)/i.test(value)) value = ''; // only real web or email links
+        a.classList.toggle('hidden', !value);
+        if (value) a.href = value;
+        if (key === 'email' && value) a.title = value.replace(/^mailto:/i, '');
+      });
     }
 
-    // ==================== 12. FULL INLINE TEXT & COLOR EDITING + TYPOGRAPHY + THEME ====================
+    function openShowreel() {
+      const html = buildVideoEmbedHtml(siteContent.site.showreelUrl);
+      if (html) document.getElementById('reelViewport').innerHTML = html;
+      document.getElementById('showreelModal')?.classList.remove('hidden');
+    }
+
+    // ==================== 12. HERO NAME, LANGUAGE & THEME ====================
     /**
      * Minimalist EZ Logo-Only Intro Reveal (Shows ONLY on Initial Load / Page Refresh).
      * Draws exact EZ vector paths -> fills with brand colors -> fades smoothly out.
@@ -2007,32 +1691,15 @@ f 154 139 141 156
         const text = i18nDict[lang] && i18nDict[lang][key];
         if (text !== undefined) el.textContent = text;
       });
+      document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+        const text = i18nDict[lang] && i18nDict[lang][el.dataset.i18nTitle];
+        if (text !== undefined) el.title = text;
+      });
+      updateFrameVisibility();
       syncHeroNameSvg();
       renderProjects();
-    }
-
-    function applyTypography(letterSp, wordSp, lineH) {
-      document.documentElement.style.setProperty('--custom-letter-spacing', `${letterSp}px`);
-      document.documentElement.style.setProperty('--custom-word-spacing', `${wordSp}px`);
-      document.documentElement.style.setProperty('--custom-line-height', `${lineH}`);
-      const isCustom = Number(letterSp) !== 0 || Number(wordSp) !== 0 || Number(lineH) !== 1.65;
-      document.body.classList.toggle('custom-typo-active', isCustom);
-
-      const vLs = document.getElementById('valLetterSpacing');
-      const vWs = document.getElementById('valWordSpacing');
-      const vLh = document.getElementById('valLineHeight');
-      if (vLs) vLs.textContent = `${letterSp}px`;
-      if (vWs) vWs.textContent = `${wordSp}px`;
-      if (vLh) vLh.textContent = `${lineH}`;
-
-      const rLs = document.getElementById('rangeLetterSpacing');
-      const rWs = document.getElementById('rangeWordSpacing');
-      const rLh = document.getElementById('rangeLineHeight');
-      if (rLs) rLs.value = letterSp;
-      if (rWs) rWs.value = wordSp;
-      if (rLh) rLh.value = lineH;
-
-      localStorage.setItem('etharTypography', JSON.stringify({ letterSp, wordSp, lineH }));
+      renderBreakdownTabs();
+      renderBreakdown();
     }
 
     function applyTheme(mode) {
@@ -2044,98 +1711,7 @@ f 154 139 141 156
       localStorage.setItem('etharThemeMode', mode);
     }
 
-    // ==================== 13. STANDALONE EXPORT & ONLINE HR PUBLISHING ====================
-    /**
-     * Builds the complete self-contained HTML string with all embedded images,
-     * 3D model, text edits, colors, lighting, and custom project order.
-     */
-    async function buildExportHtmlString(cleanForClients) {
-      if (reorderModeActive) toggleReorderMode(false);
-
-      const stylesheet = document.querySelector('link[data-export-inline="styles"], style[data-export-inline="styles"]');
-      const applicationScript = document.querySelector('script[data-export-inline="app"]');
-      if (!stylesheet || !applicationScript) {
-        throw new Error('The export stylesheet or application script could not be found.');
-      }
-
-      const readResource = async (element, attribute, label) => {
-        const url = element.getAttribute(attribute);
-        if (!url) return element.textContent;
-
-        const response = await fetch(new URL(url, document.baseURI));
-        if (!response.ok) throw new Error(`Failed to load ${label}: ${response.status}`);
-        return response.text();
-      };
-      const [styleText, scriptText] = await Promise.all([
-        readResource(stylesheet, 'href', 'stylesheet'),
-        readResource(applicationScript, 'src', 'application script')
-      ]);
-
-      const allAssets = { ...(await loadAllAssets()), ...assetMemoryCache };
-      const statePayload = {
-        lang: currentLang,
-        theme: document.documentElement.classList.contains('light-mode') ? 'light' : 'dark',
-        typography: safeJsonParse(localStorage.getItem('etharTypography'), { letterSp: 0, wordSp: 0, lineH: 1.65 }),
-        projectOrder: projects.map((p) => p.id),
-        heroLighting: heroLightingState,
-        deletedProjectIds: [...deletedProjectIds],
-        customProjectMeta,
-        breakdownItems,
-        reelUrl: localStorage.getItem('etharReelUrl') || '',
-        cleanForClients: !!cleanForClients,
-        assets: allAssets
-      };
-
-      const clone = document.documentElement.cloneNode(true);
-      clone.querySelector('#introRevealOverlay')?.classList.remove('intro-hidden', 'intro-exit', 'is-playing');
-      clone.querySelector('#typoPanel')?.classList.add('hidden');
-      clone.querySelector('#projectModal')?.classList.add('hidden');
-      clone.querySelector('#manageModal')?.classList.add('hidden');
-      clone.querySelector('#publishOnlineModal')?.classList.add('hidden');
-      clone.querySelector('#showreelModal')?.classList.add('hidden');
-      clone.querySelector('#softwareLogosMarqueeTrack')?.removeAttribute('style');
-      clone.querySelector('#heroLightPanel')?.classList.add('hidden');
-      clone.querySelector('#reorderHelperBanner')?.classList.add('hidden');
-      if (cleanForClients) clone.querySelector('body')?.classList.add('client-view-mode');
-      else clone.querySelector('body')?.classList.remove('client-view-mode');
-
-      const clonedStylesheet = clone.querySelector('link[data-export-inline="styles"], style[data-export-inline="styles"]');
-      const inlineStylesheet = document.createElement('style');
-      inlineStylesheet.dataset.exportInline = 'styles';
-      inlineStylesheet.textContent = styleText;
-      clonedStylesheet.replaceWith(inlineStylesheet);
-
-      const clonedApplicationScript = clone.querySelector('script[data-export-inline="app"]');
-      const inlineApplicationScript = document.createElement('script');
-      inlineApplicationScript.dataset.exportInline = 'app';
-      inlineApplicationScript.textContent = scriptText;
-      clonedApplicationScript.replaceWith(inlineApplicationScript);
-
-      // Embed the site icons so the single-file export keeps them
-      await Promise.all([...clone.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]')].map(async (link) => {
-        const href = link.getAttribute('href');
-        if (!href || href.startsWith('data:')) return;
-        try {
-          const response = await fetch(new URL(href, document.baseURI));
-          if (!response.ok) return;
-          const blob = await response.blob();
-          link.setAttribute('href', await new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = () => resolve(reader.result);
-            reader.onerror = reject;
-            reader.readAsDataURL(blob);
-          }));
-        } catch (error) {
-          console.warn('Could not embed site icon:', href, error);
-        }
-      }));
-
-      const stateTag = clone.querySelector('#embeddedStateScript');
-      if (stateTag) stateTag.textContent = JSON.stringify(statePayload);
-
-      return '<!DOCTYPE html>\n' + clone.outerHTML;
-    }
-
+    // ==================== 13. CLIPBOARD ====================
     async function copyTextToClipboard(text) {
       if (navigator.clipboard?.writeText) {
         try {
@@ -2159,250 +1735,18 @@ f 154 139 141 156
       if (!copied) throw new Error('Clipboard copy was rejected by the browser.');
     }
 
-    function copyTextAndNotify(text, successMessage) {
-      copyTextToClipboard(text).then(
-        () => showToast(successMessage),
-        (error) => {
-          console.error('Clipboard copy failed:', error);
-          showToast('تعذر نسخ النص إلى الحافظة');
-        }
-      );
-    }
-
-    /**
-     * Pure-JS standards-compliant ZIP archive builder (STORE mode) containing a single file (index.html)
-     * so the site can be uploaded directly to Netlify API or dragged into Tiiny.host.
-     */
-    function createSingleFileZipBlob(filename, contentStr) {
-      const encoder = new TextEncoder();
-      const nameBytes = encoder.encode(filename);
-      const dataBytes = encoder.encode(contentStr);
-
-      // Compute standard IEEE 802.3 CRC32
-      let crc = 0xFFFFFFFF;
-      for (let i = 0; i < dataBytes.length; i++) {
-        crc ^= dataBytes[i];
-        for (let j = 0; j < 8; j++) {
-          crc = (crc >>> 1) ^ (0xEDB88320 & -(crc & 1));
-        }
-      }
-      crc = (crc ^ 0xFFFFFFFF) >>> 0;
-
-      const localHeaderSize = 30 + nameBytes.length;
-      const cdHeaderSize = 46 + nameBytes.length;
-      const eocdSize = 22;
-      const totalSize = localHeaderSize + dataBytes.length + cdHeaderSize + eocdSize;
-
-      const buf = new ArrayBuffer(totalSize);
-      const view = new DataView(buf);
-      const out = new Uint8Array(buf);
-
-      // 1) Local File Header
-      view.setUint32(0, 0x04034b50, true);
-      view.setUint16(4, 20, true);
-      view.setUint16(6, 0x0800, true);
-      view.setUint16(8, 0, true);
-      view.setUint16(10, 0, true);
-      view.setUint16(12, 0, true);
-      view.setUint32(14, crc, true);
-      view.setUint32(18, dataBytes.length, true);
-      view.setUint32(22, dataBytes.length, true);
-      view.setUint16(26, nameBytes.length, true);
-      view.setUint16(28, 0, true);
-      out.set(nameBytes, 30);
-
-      // 2) File Data
-      out.set(dataBytes, localHeaderSize);
-
-      // 3) Central Directory File Header
-      const cdOffset = localHeaderSize + dataBytes.length;
-      view.setUint32(cdOffset + 0, 0x02014b50, true);
-      view.setUint16(cdOffset + 4, 20, true);
-      view.setUint16(cdOffset + 6, 20, true);
-      view.setUint16(cdOffset + 8, 0x0800, true);
-      view.setUint16(cdOffset + 10, 0, true);
-      view.setUint16(cdOffset + 12, 0, true);
-      view.setUint16(cdOffset + 14, 0, true);
-      view.setUint32(cdOffset + 16, crc, true);
-      view.setUint32(cdOffset + 20, dataBytes.length, true);
-      view.setUint32(cdOffset + 24, dataBytes.length, true);
-      view.setUint16(cdOffset + 28, nameBytes.length, true);
-      view.setUint16(cdOffset + 30, 0, true);
-      view.setUint16(cdOffset + 32, 0, true);
-      view.setUint16(cdOffset + 34, 0, true);
-      view.setUint16(cdOffset + 36, 0, true);
-      view.setUint32(cdOffset + 38, 0, true);
-      view.setUint32(cdOffset + 42, 0, true);
-      out.set(nameBytes, cdOffset + 46);
-
-      // 4) End of Central Directory Record
-      const eocdOffset = cdOffset + cdHeaderSize;
-      view.setUint32(eocdOffset + 0, 0x06054b50, true);
-      view.setUint16(eocdOffset + 4, 0, true);
-      view.setUint16(eocdOffset + 6, 0, true);
-      view.setUint16(eocdOffset + 8, 1, true);
-      view.setUint16(eocdOffset + 10, 1, true);
-      view.setUint32(eocdOffset + 12, cdHeaderSize, true);
-      view.setUint32(eocdOffset + 16, cdOffset, true);
-      view.setUint16(eocdOffset + 20, 0, true);
-
-      return new Blob([buf], { type: 'application/zip' });
-    }
-
-    async function exportSiteHtml(cleanForClients, customFilename) {
-      showToast('جاري تجهيز ملف الموقع بجميع صورك ومجسمك وتعديلاتك...');
-      const finalHtml = await buildExportHtmlString(cleanForClients);
-      const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = customFilename || (cleanForClients ? 'index.html' : 'ethar-portfolio-editable.html');
-      a.click();
-      URL.revokeObjectURL(a.href);
-      showToast(cleanForClients ? 'تم تجهيز ملف index.html النظيف للـ HR بنجاح' : 'تم تحميل النسخة القابلة للتعديل خارج المحادثة');
-    }
-
-    async function downloadHrZipPackage() {
-      showToast('جاري بناء حزمة النشر الجاهزة (ZIP)...');
-      const finalHtml = await buildExportHtmlString(true);
-      const zipBlob = createSingleFileZipBlob('index.html', finalHtml);
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(zipBlob);
-      a.download = 'ethar-alzahrani-portfolio-hr.zip';
-      a.click();
-      URL.revokeObjectURL(a.href);
-      showToast('تم تحميل حزمة ZIP الجاهزة — اسحبيها إلى Tiiny.host للحصول على رابط فوري');
-    }
-
-    async function previewCleanHrVersion() {
-      const finalHtml = await buildExportHtmlString(true);
-      const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      window.open(url, '_blank', 'noopener,noreferrer');
-    }
-
-    async function publishDirectToNetlifyOnline() {
-      const tokenInput = document.getElementById('netlifyTokenInput');
-      const siteIdInput = document.getElementById('netlifySiteIdInput');
-      const btnText = document.getElementById('directPublishBtnText');
-      const resultBox = document.getElementById('publishedUrlResultBox');
-      const urlInput = document.getElementById('publishedLiveUrlInput');
-      const openLink = document.getElementById('openPublishedUrlLink');
-
-      const token = (tokenInput?.value || '').trim();
-      const existingSiteId = (siteIdInput?.value || '').trim();
-
-      if (!token) {
-        showToast('يرجى لصق Netlify Token أولاً، أو استخدام خيار النشر السريع بالأسفل');
-        tokenInput?.focus();
-        return;
-      }
-
-      localStorage.setItem('etharNetlifyToken', token);
-      if (btnText) btnText.textContent = 'جاري الرفع والنشر أونلاين...';
-
-      try {
-        const finalHtml = await buildExportHtmlString(true);
-        const zipBlob = createSingleFileZipBlob('index.html', finalHtml);
-
-        const endpoint = existingSiteId
-          ? `https://api.netlify.com/api/v1/sites/${encodeURIComponent(existingSiteId)}/deploys`
-          : 'https://api.netlify.com/api/v1/sites';
-
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/zip'
-          },
-          body: zipBlob
-        });
-
-        if (!res.ok) {
-          const errText = await res.text().catch(() => '');
-          throw new Error(`HTTP ${res.status} ${errText.slice(0, 80)}`);
-        }
-
-        const data = await res.json();
-        const liveUrl = data.ssl_url || data.deploy_ssl_url || data.url || '';
-        const newSiteId = data.site_id || data.id || existingSiteId;
-
-        if (newSiteId && siteIdInput) {
-          siteIdInput.value = newSiteId;
-          localStorage.setItem('etharNetlifySiteId', newSiteId);
-        }
-
-        if (liveUrl) {
-          localStorage.setItem('etharPublishedLiveUrl', liveUrl);
-          if (urlInput) urlInput.value = liveUrl;
-          if (openLink) openLink.href = liveUrl;
-          resultBox?.classList.remove('hidden');
-          showToast('تم نشر موقعك أونلاين بنجاح! انسخي الرابط وأرسليه للـ HR');
-        } else {
-          showToast('تم الرفع بنجاح — افتحي لوحة Netlify لنسخ الرابط');
-        }
-      } catch (err) {
-        console.error('Direct Publish Error:', err);
-        showToast('تعذر النشر المباشر من المتصفح — استخدمي زر (تحميل حزمة ZIP) ثم ارفعيها على Tiiny.host خلال 10 ثوانٍ');
-      } finally {
-        if (btnText) btnText.textContent = 'نشر مباشر على الإنترنت الآن';
-      }
-    }
-
-    // ==================== 15. MANAGE MODAL RENDERER ====================
-    function renderManageModal() {
-      const wrap = document.getElementById('manageList');
-      if (!wrap) return;
-      wrap.innerHTML = projects.map((p) => {
-        const meta = customProjectMeta[p.id] || {};
-        const isDel = deletedProjectIds.has(p.id);
-        return `
-          <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-bold text-sm text-white">${escapeHtml(p.titleAr)} ${isDel ? '<span class="text-red-400 text-xs">(محذوف)</span>' : ''}</span>
-              <div class="flex items-center gap-2">
-                <label class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg btn-red-outline text-white text-[11px] font-bold cursor-pointer">
-                  ${SVG_ICONS.image}
-                  <span>رفع صورة</span>
-                  <input type="file" accept="image/*" class="hidden" onchange="uploadProjectImage('${p.id}', this.files[0])" />
-                </label>
-                <button onclick="toggleDeleteInManage('${p.id}')" class="px-2.5 py-1 rounded-lg ${isDel ? 'bg-emerald-600' : 'bg-red-600'} text-white text-[11px] font-bold cursor-pointer">
-                  ${isDel ? 'استعادة' : 'حذف'}
-                </button>
-              </div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <input type="text" value="${escapeHtml(meta.url || p.url)}" placeholder="رابط المشروع (Behance / ArtStation)..." class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-xs text-white" onchange="updateMetaField('${p.id}', 'url', this.value)" />
-              <input type="text" value="${escapeHtml(meta.videoUrl || '')}" placeholder="رابط فيديو اختياري (YouTube / Vimeo / MP4)..." class="px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-xs text-white" onchange="updateMetaField('${p.id}', 'videoUrl', this.value)" />
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    window.toggleDeleteInManage = function(id) {
-      if (deletedProjectIds.has(id)) deletedProjectIds.delete(id);
-      else deletedProjectIds.add(id);
-      localStorage.setItem('etharDeletedProjects', JSON.stringify([...deletedProjectIds]));
-      renderManageModal();
-      renderProjects();
-    };
-
-    window.updateMetaField = function(id, field, val) {
-      customProjectMeta[id] = { ...(customProjectMeta[id] || {}), [field]: val.trim() };
-      localStorage.setItem('etharCustomProjectMeta', JSON.stringify(customProjectMeta));
-      showToast('تم حفظ الرابط بنجاح');
-    };
-
-    // ==================== 16. SKETCHFAB THUMBS & REORDER TOGGLE ====================
+    // ==================== 14. SKETCHFAB THUMBNAILS ====================
+    // Projects with a Sketchfab model but no image use Sketchfab's own thumbnail
     async function fetchSketchfabThumbs() {
-      for (const p of projects) {
-        if (!p.sketchfabId || assetMemoryCache[`proj_${p.id}`]) continue;
+      for (const p of siteContent.projects) {
+        const id = String(p.sketchfabId || '').replace(/[^a-zA-Z0-9]/g, '');
+        if (!id || p.image || sketchfabThumbs[p.id]) continue;
         try {
-          const res = await fetch(`https://sketchfab.com/oembed?url=https://sketchfab.com/models/${p.sketchfabId}`);
+          const res = await fetch(`https://sketchfab.com/oembed?url=https://sketchfab.com/models/${id}`);
           if (res.ok) {
             const data = await res.json();
             if (data.thumbnail_url) {
-              assetMemoryCache[`proj_${p.id}`] = data.thumbnail_url;
+              sketchfabThumbs[p.id] = data.thumbnail_url;
               renderProjects();
             }
           }
@@ -2410,69 +1754,40 @@ f 154 139 141 156
       }
     }
 
-    function toggleReorderMode(enable) {
-      reorderModeActive = enable;
-      if (enable && deleteModeActive) {
-        deleteModeActive = false;
-        const delBtn = document.getElementById('toggleDeleteModeBtn');
-        delBtn?.classList.remove('border-crimson', 'bg-crimson/20');
-      }
-      if (enable && activeFilter !== 'all') {
-        activeFilter = 'all';
-        document.querySelectorAll('.filter-btn').forEach((b) => {
-          const act = b.dataset.filter === 'all';
-          b.classList.toggle('bg-crimson', act);
-          b.classList.toggle('text-white', act);
-          b.classList.toggle('bg-white/5', !act);
-          b.classList.toggle('text-zinc-300', !act);
-        });
-      }
-      document.getElementById('reorderHelperBanner')?.classList.toggle('hidden', !enable);
-      document.getElementById('resetOrderBtn')?.classList.toggle('hidden', !enable);
-      document.getElementById('toggleReorderModeBtn')?.classList.toggle('bg-skybrand/25', enable);
-      renderProjects();
-    }
-
-    // ==================== 17. INITIALIZATION ON WINDOW LOAD ====================
-    window.onload = async function() {
+    // ==================== 15. INITIALIZATION ====================
+    // Start as soon as the page structure is ready, without waiting for the
+    // Sketchfab embeds and other slow external content to finish loading
+    async function initPortfolio() {
       try {
-        // Hydrate from embedded state (if opened from exported HTML)
-        const embeddedRaw = document.getElementById('embeddedStateScript')?.textContent?.trim();
-        const embedded = embeddedRaw && embeddedRaw !== '{}' ? safeJsonParse(embeddedRaw, {}) : {};
-        if (embedded.cleanForClients) {
-          document.body.classList.add('client-view-mode');
-        }
+        // Leftovers from the old in-browser editing tools: they must never override the site content
+        ['etharCustomTexts', 'etharCustomTextColors', 'etharDeletedProjects', 'etharCustomProjectMeta', 'etharProjectOrder',
+         'etharBreakdownMeta', 'etharTypography', 'etharReelUrl', 'etharNetlifyToken', 'etharNetlifySiteId', 'etharPublishedLiveUrl']
+          .forEach((key) => localStorage.removeItem(key));
+        try { indexedDB.deleteDatabase('EtharPortfolioAssetsDB_v2'); } catch (e) {}
 
-        // Load saved local state + IndexedDB assets
-        const dbAssets = await loadAllAssets();
-        assetMemoryCache = { ...(embedded.assets || {}), ...dbAssets };
-
-        // Text editing was removed: clear any old saved text edits so they never override the page
-        localStorage.removeItem('etharCustomTexts');
-        localStorage.removeItem('etharCustomTextColors');
-        deletedProjectIds = new Set(safeJsonParse(localStorage.getItem('etharDeletedProjects'), null) || embedded.deletedProjectIds || []);
-        customProjectMeta = safeJsonParse(localStorage.getItem('etharCustomProjectMeta'), null) || embedded.customProjectMeta || {};
-
-        const savedOrder = safeJsonParse(localStorage.getItem('etharProjectOrder'), null) || embedded.projectOrder || null;
-        applySavedProjectOrder(savedOrder);
-
-        const savedLight = safeJsonParse(localStorage.getItem('etharHeroLighting'), null) || embedded.heroLighting || null;
+        // Visitor-only preference: the 3D lighting they picked on this device
+        const savedLight = safeJsonParse(localStorage.getItem('etharHeroLighting'), null);
         if (savedLight) heroLightingState = { ...heroLightingState, ...savedLight };
 
-        if (embedded.breakdownItems) Object.assign(breakdownItems, embedded.breakdownItems);
-        const savedBd = safeJsonParse(localStorage.getItem('etharBreakdownMeta'), null);
-        if (savedBd) Object.keys(savedBd).forEach(k => { if (breakdownItems[k]) Object.assign(breakdownItems[k], savedBd[k]); });
-
-        // Theme & Typography
-        applyTheme(localStorage.getItem('etharThemeMode') || embedded.theme || 'dark');
-        const typo = safeJsonParse(localStorage.getItem('etharTypography'), null) || embedded.typography || { letterSp: 0, wordSp: 0, lineH: 1.65 };
-        applyTypography(typo.letterSp, typo.wordSp, typo.lineH);
-
-        // Apply language & render sections
-        applyLanguage(embedded.lang || 'ar');
-
-        // Intro Logo Animation Disabled per user request
+        applyTheme('dark');
         dismissIntroReveal(true);
+
+        // Effects and the 3D logo do not depend on the content files
+        initBlueCursorSparks();
+        initWindGrid();
+        initToolsRibbon();
+        initHero3D();
+        initCompareSlider();
+
+        try {
+          await loadSiteContent();
+        } catch (err) {
+          console.error('Content load error:', err);
+          showToast(t('contentError'));
+        }
+        applyLanguage('ar');
+        applyContactLinks();
+        fetchSketchfabThumbs();
 
         // Re-measure Hero Name SVG cleanly once custom fonts finish loading & pause stroke loop off-screen
         if (document.fonts && document.fonts.ready) {
@@ -2484,24 +1799,6 @@ f 154 139 141 156
             heroNameVisible = entries[0]?.isIntersecting ?? true;
           }, { threshold: 0.01 }).observe(heroNameStageEl);
         }
-
-        renderBreakdown();
-        initCompareSlider();
-        initBlueCursorSparks();
-        initWindGrid();
-        initToolsRibbon();
-        initHero3D();
-
-        // Restore saved custom GLB model if user uploaded one previously
-        if (assetMemoryCache.heroGlbModel && assetMemoryCache.heroGlbModel.dataUrl) {
-          loadGlbFromArrayBuffer(
-            dataUrlToArrayBuffer(assetMemoryCache.heroGlbModel.dataUrl),
-            assetMemoryCache.heroGlbModel.name || 'Custom.glb'
-          );
-        }
-
-        // Fetch real Sketchfab thumbnails for MushroomTech & Sindbad
-        fetchSketchfabThumbs();
 
         // Scroll Reveal Observer
         const io = new IntersectionObserver((entries) => {
@@ -2554,43 +1851,7 @@ f 154 139 141 156
           if (iconEl) iconEl.innerHTML = isAutoSpinning ? SVG_ICONS.pause : SVG_ICONS.play;
         });
 
-        // Hero GLB File Picker & Drag-and-Drop
-        document.getElementById('heroGlbInput')?.addEventListener('change', (e) => handleGlbFile(e.target.files[0]));
-        document.getElementById('heroGlbResetBtn')?.addEventListener('click', async () => {
-          setHeroModelObject(buildRealEZLogoFromOBJ(EZ_LOGO_OBJ_DATA), 'EZ 3D LOGO • AUTO-SPIN');
-          document.getElementById('heroGlbResetBtn').classList.add('hidden');
-          await saveAsset('heroGlbModel', null);
-          showToast('تمت استعادة مجسم شعار EZ الحقيقي');
-        });
-
-        const stageCard = document.getElementById('hero3dStageCard');
-        const dropOverlay = document.getElementById('glbDropOverlay');
-        if (stageCard && dropOverlay) {
-          ['dragenter', 'dragover'].forEach((evt) => {
-            stageCard.addEventListener(evt, (e) => {
-              e.preventDefault();
-              stageCard.classList.add('drop-active');
-              dropOverlay.classList.remove('hidden');
-            });
-          });
-          ['dragleave', 'drop'].forEach((evt) => {
-            stageCard.addEventListener(evt, (e) => {
-              e.preventDefault();
-              stageCard.classList.remove('drop-active');
-              dropOverlay.classList.add('hidden');
-            });
-          });
-          stageCard.addEventListener('drop', (e) => {
-            const file = e.dataTransfer?.files?.[0];
-            if (file && /\.(glb|gltf)$/i.test(file.name)) handleGlbFile(file);
-            else showToast('يرجى إفلات ملف بصيغة .GLB أو .GLTF');
-          });
-        }
-
-        // Theme, Language, Mobile Menu
-        document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
-          applyTheme(document.documentElement.classList.contains('light-mode') ? 'dark' : 'light');
-        });
+        // Language & Mobile Menu
         document.getElementById('langToggleBtn')?.addEventListener('click', () => {
           applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
         });
@@ -2601,20 +1862,7 @@ f 154 139 141 156
           document.getElementById('mobileMenu')?.classList.add('hidden');
         }));
 
-        document.getElementById('navTypoBtn')?.addEventListener('click', () => document.getElementById('typoPanel').classList.toggle('hidden'));
-        document.getElementById('closeTypoPanelBtn')?.addEventListener('click', () => document.getElementById('typoPanel').classList.add('hidden'));
-        ['rangeLetterSpacing', 'rangeWordSpacing', 'rangeLineHeight'].forEach((id) => {
-          document.getElementById(id)?.addEventListener('input', () => {
-            applyTypography(
-              document.getElementById('rangeLetterSpacing').value,
-              document.getElementById('rangeWordSpacing').value,
-              document.getElementById('rangeLineHeight').value
-            );
-          });
-        });
-        document.getElementById('resetTypoBtn')?.addEventListener('click', () => applyTypography(0, 0, 1.65));
-
-        // Portfolio Filters, PDF Extractor, Delete Mode, Restore, Manage Modal
+        // Portfolio Filters
         document.querySelectorAll('.filter-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             activeFilter = btn.dataset.filter;
@@ -2629,93 +1877,23 @@ f 154 139 141 156
           });
         });
 
-        document.getElementById('pdfFileInput')?.addEventListener('change', (e) => extractArtworksFromPdf(e.target.files[0]));
-
-        // Drag & Drop Reorder Mode Controls
-        document.getElementById('toggleReorderModeBtn')?.addEventListener('click', () => toggleReorderMode(!reorderModeActive));
-        document.getElementById('doneReorderBtn')?.addEventListener('click', () => {
-          toggleReorderMode(false);
-          showToast('تم حفظ الترتيب الجديد لأعمالك بنجاح');
+        // Open a project (cards are re-rendered, so listen on the grid)
+        document.getElementById('projectsGrid')?.addEventListener('click', (e) => {
+          const target = e.target.closest('[data-open-project]');
+          if (target) openProjectModal(target.dataset.openProject);
         });
-        document.getElementById('resetOrderBtn')?.addEventListener('click', () => {
-          localStorage.removeItem('etharProjectOrder');
-          applySavedProjectOrder(null);
-          renderProjects();
-          showToast('تمت استعادة الترتيب الافتراضي (أعمال 3D أولاً)');
-        });
-
-        document.getElementById('toggleDeleteModeBtn')?.addEventListener('click', (e) => {
-          deleteModeActive = !deleteModeActive;
-          if (deleteModeActive && reorderModeActive) toggleReorderMode(false);
-          e.currentTarget.classList.toggle('border-crimson', deleteModeActive);
-          e.currentTarget.classList.toggle('bg-crimson/20', deleteModeActive);
-          renderProjects();
-        });
-        document.getElementById('restoreDeletedBtn')?.addEventListener('click', () => {
-          deletedProjectIds.clear();
-          localStorage.setItem('etharDeletedProjects', '[]');
-          renderProjects();
-          showToast('تمت استعادة جميع الأعمال المحذوفة بنجاح');
-        });
-        document.getElementById('openManageModalBtn')?.addEventListener('click', () => {
-          renderManageModal();
-          document.getElementById('manageModal').classList.remove('hidden');
-        });
-        document.getElementById('closeManageModalBtn')?.addEventListener('click', () => document.getElementById('manageModal').classList.add('hidden'));
-        document.getElementById('closeProjectModalBtn')?.addEventListener('click', () => document.getElementById('projectModal').classList.add('hidden'));
+        document.getElementById('closeProjectModalBtn')?.addEventListener('click', closeProjectModal);
         document.getElementById('projectModal')?.addEventListener('click', (e) => {
-          if (e.target.id === 'projectModal') document.getElementById('projectModal').classList.add('hidden');
-        });
-        window.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') document.getElementById('projectModal')?.classList.add('hidden');
+          if (e.target.id === 'projectModal') closeProjectModal();
         });
 
-        // Before / After Tabs & Inline Editor
-        document.querySelectorAll('.bd-tab-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            activeBdKey = btn.dataset.bd;
-            document.querySelectorAll('.bd-tab-btn').forEach((b) => {
-              const act = b === btn;
-              b.classList.toggle('bg-crimson', act);
-              b.classList.toggle('text-white', act);
-              b.classList.toggle('text-zinc-300', !act);
-            });
-            renderBreakdown();
-          });
-        });
-        document.getElementById('toggleBdEditorBtn')?.addEventListener('click', () => document.getElementById('bdEditorPanel').classList.toggle('hidden'));
-        document.getElementById('closeBdEditorBtn')?.addEventListener('click', () => document.getElementById('bdEditorPanel').classList.add('hidden'));
-
-        const bindBreakdownImageUpload = (inputId, side, successMessage) => {
-          document.getElementById(inputId)?.addEventListener('change', (event) => {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = async () => {
-              breakdownItems[activeBdKey][`${side}Img`] = '';
-              await saveAsset(`bd_${activeBdKey}_${side}`, reader.result);
-              renderBreakdown();
-              showToast(successMessage);
-            };
-            reader.onerror = () => showToast('تعذرت قراءة ملف الصورة');
-            reader.readAsDataURL(file);
-          });
-        };
-        bindBreakdownImageUpload('bdBeforeFile', 'before', 'تم تحديث صورة "قبل" بنجاح');
-        bindBreakdownImageUpload('bdAfterFile', 'after', 'تم تحديث صورة "بعد" بنجاح');
-        document.getElementById('saveBdEditBtn')?.addEventListener('click', () => {
-          const item = breakdownItems[activeBdKey];
-          item.beforeLabel = document.getElementById('bdBeforeLabelInput').value.trim() || item.beforeLabel;
-          item.afterLabel = document.getElementById('bdAfterLabelInput').value.trim() || item.afterLabel;
-          item.title = document.getElementById('bdTitleInput').value.trim() || item.title;
-          const bUrl = document.getElementById('bdBeforeUrlInput').value.trim();
-          const aUrl = document.getElementById('bdAfterUrlInput').value.trim();
-          if (bUrl) item.beforeImg = bUrl;
-          if (aUrl) item.afterImg = aUrl;
-          localStorage.setItem('etharBreakdownMeta', JSON.stringify(breakdownItems));
+        // Before / After Tabs
+        document.getElementById('bdTabs')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-bd-index]');
+          if (!btn) return;
+          activeBdIndex = Number(btn.dataset.bdIndex) || 0;
+          renderBreakdownTabs();
           renderBreakdown();
-          showToast('تم حفظ تعديلات قبل وبعد بنجاح');
         });
 
         // Sketchfab 3D Lab Model Switcher (MushroomTech & Sindbad)
@@ -2737,32 +1915,27 @@ f 154 139 141 156
           });
         });
 
-        // Showreel Modal
-        const openReel = () => {
-          const savedReel = localStorage.getItem('etharReelUrl') || embedded.reelUrl || '';
-          if (savedReel && buildVideoEmbedHtml(savedReel)) {
-            document.getElementById('reelViewport').innerHTML = buildVideoEmbedHtml(savedReel);
-            const reelInput = document.getElementById('reelUrlInput');
-            if (reelInput) reelInput.value = savedReel;
+        // Showreel Modal (video link comes from content/site.json)
+        const reelViewport = document.getElementById('reelViewport');
+        const reelPlaceholderHtml = reelViewport ? reelViewport.innerHTML : '';
+        const closeShowreel = () => {
+          document.getElementById('showreelModal')?.classList.add('hidden');
+          if (reelViewport) {
+            reelViewport.innerHTML = reelPlaceholderHtml; // stops the video
+            applyLanguage(currentLang);
           }
-          document.getElementById('showreelModal')?.classList.remove('hidden');
         };
         ['navShowreelBtn', 'heroShowreelBtn', 'mobileShowreelBtn'].forEach((id) => {
-          document.getElementById(id)?.addEventListener('click', openReel);
+          document.getElementById(id)?.addEventListener('click', openShowreel);
         });
-        document.getElementById('closeShowreelBtn')?.addEventListener('click', () => {
-          document.getElementById('showreelModal')?.classList.add('hidden');
-        });
+        document.getElementById('closeShowreelBtn')?.addEventListener('click', closeShowreel);
         document.getElementById('showreelModal')?.addEventListener('click', (e) => {
-          if (e.target.id === 'showreelModal') document.getElementById('showreelModal')?.classList.add('hidden');
+          if (e.target.id === 'showreelModal') closeShowreel();
         });
-        document.getElementById('saveReelUrlBtn')?.addEventListener('click', () => {
-          const url = (document.getElementById('reelUrlInput')?.value || '').trim();
-          const html = buildVideoEmbedHtml(url);
-          if (!html) { showToast('يرجى إدخال رابط YouTube أو Vimeo أو MP4 صالح'); return; }
-          localStorage.setItem('etharReelUrl', url);
-          document.getElementById('reelViewport').innerHTML = html;
-          showToast('تم تفعيل فيديو Showreel بنجاح');
+        window.addEventListener('keydown', (e) => {
+          if (e.key !== 'Escape') return;
+          closeProjectModal();
+          if (!document.getElementById('showreelModal')?.classList.contains('hidden')) closeShowreel();
         });
 
         // Email icon: let mailto open the email app, and also copy the address
@@ -2775,49 +1948,10 @@ f 154 139 141 156
             () => showToast(isAr ? `البريد: ${address}` : `Email: ${address}`)
           );
         });
-
-        // Export & Online HR Publishing Modal Controls
-        document.getElementById('exportEditableBtn')?.addEventListener('click', () => exportSiteHtml(false, 'ethar-portfolio-editable.html'));
-        document.getElementById('exportCleanBtn')?.addEventListener('click', () => {
-          const savedToken = localStorage.getItem('etharNetlifyToken') || '';
-          const savedSiteId = localStorage.getItem('etharNetlifySiteId') || '';
-          const savedLiveUrl = localStorage.getItem('etharPublishedLiveUrl') || '';
-          const tokEl = document.getElementById('netlifyTokenInput');
-          const sidEl = document.getElementById('netlifySiteIdInput');
-          if (tokEl && !tokEl.value && savedToken) tokEl.value = savedToken;
-          if (sidEl && !sidEl.value && savedSiteId) sidEl.value = savedSiteId;
-          if (savedLiveUrl) {
-            document.getElementById('publishedLiveUrlInput').value = savedLiveUrl;
-            document.getElementById('openPublishedUrlLink').href = savedLiveUrl;
-            document.getElementById('publishedUrlResultBox')?.classList.remove('hidden');
-          }
-          document.getElementById('publishOnlineModal')?.classList.remove('hidden');
-        });
-        document.getElementById('closePublishModalBtn')?.addEventListener('click', () => {
-          document.getElementById('publishOnlineModal')?.classList.add('hidden');
-        });
-        document.getElementById('publishOnlineModal')?.addEventListener('click', (e) => {
-          if (e.target.id === 'publishOnlineModal') document.getElementById('publishOnlineModal')?.classList.add('hidden');
-        });
-        document.getElementById('directNetlifyPublishBtn')?.addEventListener('click', publishDirectToNetlifyOnline);
-        document.getElementById('previewHrCleanBtn')?.addEventListener('click', previewCleanHrVersion);
-        document.getElementById('downloadHrZipBtn')?.addEventListener('click', downloadHrZipPackage);
-        document.getElementById('downloadHrIndexBtn')?.addEventListener('click', () => exportSiteHtml(true, 'index.html'));
-        document.getElementById('copyPublishedUrlBtn')?.addEventListener('click', () => {
-          const inp = document.getElementById('publishedLiveUrlInput');
-          if (!inp || !inp.value) return;
-          copyTextAndNotify(inp.value, 'تم نسخ رابط موقعك المباشر للـ HR بنجاح');
-        });
-
-        // Secret Shortcut Ctrl+Shift+E to toggle owner editing controls
-        window.addEventListener('keydown', (e) => {
-          if (e.ctrlKey && e.shiftKey && (e.key === 'E' || e.key === 'e')) {
-            e.preventDefault();
-            document.body.classList.toggle('client-view-mode');
-            showToast(document.body.classList.contains('client-view-mode') ? 'تم تفعيل وضع عرض العملاء' : 'تم إظهار أدوات التعديل');
-          }
-        });
       } catch (err) {
         console.error('Portfolio Init Error:', err);
       }
-    };
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPortfolio);
+    else initPortfolio();

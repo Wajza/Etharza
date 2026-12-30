@@ -136,48 +136,6 @@
     canvas { display: block; width: 100%; height: 100%; }
     .compare-slider-container { user-select: none; -webkit-user-select: none; touch-action: pan-y; }
 
-    /* Drag & Drop Visual Highlight for 3D Stage & Reorder Cards */
-    .drop-active {
-      border-color: #80CCFF !important;
-      box-shadow: 0 0 0 3px rgba(128, 204, 255, 0.45), 0 0 36px rgba(128, 204, 255, 0.32) !important;
-    }
-    .reorder-dragging {
-      opacity: 0.42;
-      transform: scale(0.97);
-    }
-    .reorder-drag-over {
-      border-color: #80CCFF !important;
-      box-shadow: 0 0 0 2px #80CCFF, 0 0 28px rgba(128, 204, 255, 0.35) !important;
-      transform: translateY(-4px);
-    }
-
-    /* Custom Typography Spacing (Tracking / Word Spacing / Line Height) */
-    :root {
-      --custom-letter-spacing: 0px;
-      --custom-word-spacing: 0px;
-      --custom-line-height: 1.65;
-    }
-    body.custom-typo-active,
-    body.custom-typo-active h1,
-    body.custom-typo-active h2,
-    body.custom-typo-active h3,
-    body.custom-typo-active h4,
-    body.custom-typo-active p,
-    body.custom-typo-active li,
-    body.custom-typo-active a,
-    body.custom-typo-active label,
-    body.custom-typo-active span:not(.no-typo) {
-      letter-spacing: var(--custom-letter-spacing) !important;
-      word-spacing: var(--custom-word-spacing) !important;
-    }
-    body.custom-typo-active p,
-    body.custom-typo-active li,
-    body.custom-typo-active h1,
-    body.custom-typo-active h2,
-    body.custom-typo-active h3 {
-      line-height: var(--custom-line-height) !important;
-    }
-
     /* ==================== ANIMATED BACKGROUND GRID + CURSOR SPARKS ==================== */
     #bgGridCanvas {
       position: fixed;
@@ -571,9 +529,6 @@
 
     html.light-mode ::-webkit-scrollbar-track { background: #E3E2DE; }
     html.light-mode ::-webkit-scrollbar-thumb { background: #B8B7B2; }
-
-    /* Clean Client Export Mode (Hides owner editing controls unless Ctrl+Shift+E is pressed) */
-    body.client-view-mode .owner-edit-control { display: none !important; }
 
     /* Contact Icons */
     .contact-tile {

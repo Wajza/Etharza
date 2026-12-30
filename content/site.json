@@ -1,0 +1,46 @@
+{
+  "showreelUrl": "",
+  "contact": {
+    "email": "ethaar.alzahrani@gmail.com",
+    "whatsapp": "966556635884",
+    "linkedin": "https://www.linkedin.com",
+    "instagram": "https://instagram.com/ethaarza",
+    "x": "https://x.com/etharza",
+    "behance": "https://www.behance.net/ethaar",
+    "artstation": "https://www.artstation.com/ethar",
+    "sketchfab": "https://sketchfab.com/etharza",
+    "linktree": "https://linktr.ee/etharza"
+  },
+  "beforeAfter": [
+    {
+      "tabAr": "FAJR 3D",
+      "tabEn": "FAJR 3D",
+      "captionAr": "FAJR — مقارنة الـ Topology والـ Clay مقابل الرندر النهائي",
+      "captionEn": "FAJR — topology and clay vs. the final render",
+      "beforeLabel": "BEFORE • WIREFRAME & CLAY",
+      "afterLabel": "AFTER • FINAL RENDER",
+      "beforeImage": "",
+      "afterImage": ""
+    },
+    {
+      "tabAr": "بوثات منشآت",
+      "tabEn": "Monsha’at Booths",
+      "captionAr": "بوثات منشآت — السكتش المعماري اليدوي مقابل الإخراج بالذكاء الاصطناعي",
+      "captionEn": "Monsha’at booths — hand sketch vs. AI visualization",
+      "beforeLabel": "BEFORE • HAND SKETCH",
+      "afterLabel": "AFTER • AI VISUALIZATION",
+      "beforeImage": "",
+      "afterImage": ""
+    },
+    {
+      "tabAr": "Malicious Tree",
+      "tabEn": "Malicious Tree",
+      "captionAr": "Malicious Tree — الرسم اليدوي مقابل الإخراج 3D بالذكاء الاصطناعي",
+      "captionEn": "Malicious Tree — hand drawing vs. 3D AI render",
+      "beforeLabel": "BEFORE • PENCIL LINEART",
+      "afterLabel": "AFTER • 3D AI RENDER",
+      "beforeImage": "",
+      "afterImage": ""
+    }
+  ]
+}

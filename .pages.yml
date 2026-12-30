@@ -1,0 +1,196 @@
+# Pages CMS settings (https://pagescms.org)
+# Defines the editing forms you see at app.pagescms.org for this site.
+# Saving in Pages CMS commits to GitHub, and GitHub Pages republishes the site.
+
+media:
+  input: images
+  output: /images
+
+content:
+  - name: projects
+    label: Projects
+    type: file
+    path: content/projects.json
+    format: json
+    fields:
+      - name: projects
+        label: Projects
+        description: Drag to reorder. The first projects show first on the site.
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: ID
+            description: A short unique name with no spaces, for example my_project.
+            type: string
+            required: true
+          - name: category
+            label: Category (filter)
+            type: select
+            required: true
+            options:
+              values:
+                - { value: characters, label: 3D Characters }
+                - { value: products, label: 3D Products }
+                - { value: cinematic, label: Cinematics }
+                - { value: branding, label: Branding }
+                - { value: art2d, label: 2D & Motion }
+                - { value: ai, label: AI Visuals }
+          - { name: titleAr, label: Title (Arabic), type: string, required: true }
+          - { name: titleEn, label: Title (English), type: string, required: true }
+          - { name: descriptionAr, label: Description (Arabic), type: text }
+          - { name: descriptionEn, label: Description (English), type: text }
+          - name: image
+            label: Image
+            description: Shown on the card and in the full-screen view.
+            type: image
+          - name: tools
+            label: Tools
+            description: Software used, for example Maya. The first 3 show on the card.
+            type: string
+            list: true
+          - name: link
+            label: Original work link
+            description: Behance, ArtStation or Sketchfab page.
+            type: string
+          - name: videoUrl
+            label: Video link (optional)
+            description: YouTube, Vimeo or an .mp4 link. Plays in the full-screen view.
+            type: string
+          - name: sketchfabId
+            label: Sketchfab model ID (optional)
+            description: The code at the end of a Sketchfab model link. Shows the model in 3D.
+            type: string
+          - name: accentColor
+            label: Placeholder color
+            description: Background tint used while a project has no image, for example #80CCFF.
+            type: string
+
+  - name: texts
+    label: Texts
+    type: file
+    path: content/texts.json
+    format: json
+    fields:
+      - name: ar
+        label: Arabic
+        type: object
+        fields:
+          - { name: navHome, label: Menu - Home, type: string }
+          - { name: navWork, label: Menu - Portfolio, type: string }
+          - { name: navBreakdown, label: Menu - Before & After, type: string }
+          - { name: navLab, label: Menu - 3D Lab, type: string }
+          - { name: navSkills, label: Menu - Skills, type: string }
+          - { name: navContact, label: Menu - Contact, type: string }
+          - { name: btnShowreel, label: Menu - Showreel button, type: string }
+          - { name: heroBadge, label: Hero - Availability badge, type: text }
+          - { name: heroSubtitle, label: Hero - Small title, type: string }
+          - { name: heroFirst, label: Hero - First name, type: string }
+          - { name: heroLast, label: Hero - Last name, type: string }
+          - { name: heroBio, label: Hero - Bio, type: text }
+          - { name: ctaExplore, label: Hero - Explore button, type: string }
+          - { name: ctaReel, label: Hero - Showreel button, type: string }
+          - { name: statDomains, label: Stats - Disciplines label, type: string }
+          - { name: statTools, label: Stats - Tools label, type: string }
+          - { name: statAdobe, label: Stats - Adobe label, type: string }
+          - { name: statExperience, label: Stats - Experience label, type: string }
+          - { name: certifiedLabel, label: Accreditations - Title, type: string }
+          - { name: hrsdOrg, label: Accreditations - Freelance document, type: string }
+          - { name: hrsdRole, label: Accreditations - Role, type: string }
+          - { name: badgeBootcamp, label: Accreditations - Bootcamps, type: string }
+          - { name: workHeading, label: Portfolio - Heading, type: string }
+          - { name: workSub, label: Portfolio - Subtitle, type: text }
+          - { name: fAll, label: Filter - All, type: string }
+          - { name: fChar, label: Filter - 3D Characters, type: string }
+          - { name: fProd, label: Filter - 3D Products, type: string }
+          - { name: fCine, label: Filter - Cinematics, type: string }
+          - { name: fBrand, label: Filter - Branding, type: string }
+          - { name: f2d, label: Filter - 2D & Motion, type: string }
+          - { name: fAi, label: Filter - AI Visuals, type: string }
+          - { name: bdHeading, label: Before & After - Heading, type: string }
+          - { name: bdSub, label: Before & After - Subtitle, type: text }
+          - { name: labHeading, label: 3D Lab - Heading, type: string }
+          - { name: labSub, label: 3D Lab - Subtitle, type: text }
+          - { name: skillsHeading, label: Skills - Heading, type: string }
+          - { name: skillsCertifiedHint, label: Skills - Red dot hint, type: string }
+          - { name: contactHeading, label: Contact - Heading, type: string }
+      - name: en
+        label: English
+        type: object
+        fields:
+          - { name: navHome, label: Menu - Home, type: string }
+          - { name: navWork, label: Menu - Portfolio, type: string }
+          - { name: navBreakdown, label: Menu - Before & After, type: string }
+          - { name: navLab, label: Menu - 3D Lab, type: string }
+          - { name: navSkills, label: Menu - Skills, type: string }
+          - { name: navContact, label: Menu - Contact, type: string }
+          - { name: btnShowreel, label: Menu - Showreel button, type: string }
+          - { name: heroBadge, label: Hero - Availability badge, type: text }
+          - { name: heroSubtitle, label: Hero - Small title, type: string }
+          - { name: heroFirst, label: Hero - First name, type: string }
+          - { name: heroLast, label: Hero - Last name, type: string }
+          - { name: heroBio, label: Hero - Bio, type: text }
+          - { name: ctaExplore, label: Hero - Explore button, type: string }
+          - { name: ctaReel, label: Hero - Showreel button, type: string }
+          - { name: statDomains, label: Stats - Disciplines label, type: string }
+          - { name: statTools, label: Stats - Tools label, type: string }
+          - { name: statAdobe, label: Stats - Adobe label, type: string }
+          - { name: statExperience, label: Stats - Experience label, type: string }
+          - { name: certifiedLabel, label: Accreditations - Title, type: string }
+          - { name: hrsdOrg, label: Accreditations - Freelance document, type: string }
+          - { name: hrsdRole, label: Accreditations - Role, type: string }
+          - { name: badgeBootcamp, label: Accreditations - Bootcamps, type: string }
+          - { name: workHeading, label: Portfolio - Heading, type: string }
+          - { name: workSub, label: Portfolio - Subtitle, type: text }
+          - { name: fAll, label: Filter - All, type: string }
+          - { name: fChar, label: Filter - 3D Characters, type: string }
+          - { name: fProd, label: Filter - 3D Products, type: string }
+          - { name: fCine, label: Filter - Cinematics, type: string }
+          - { name: fBrand, label: Filter - Branding, type: string }
+          - { name: f2d, label: Filter - 2D & Motion, type: string }
+          - { name: fAi, label: Filter - AI Visuals, type: string }
+          - { name: bdHeading, label: Before & After - Heading, type: string }
+          - { name: bdSub, label: Before & After - Subtitle, type: text }
+          - { name: labHeading, label: 3D Lab - Heading, type: string }
+          - { name: labSub, label: 3D Lab - Subtitle, type: text }
+          - { name: skillsHeading, label: Skills - Heading, type: string }
+          - { name: skillsCertifiedHint, label: Skills - Red dot hint, type: string }
+          - { name: contactHeading, label: Contact - Heading, type: string }
+
+  - name: site
+    label: Contact, Showreel & Before/After
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: showreelUrl
+        label: Showreel video link
+        description: YouTube, Vimeo or an .mp4 link. Leave empty to show "coming soon".
+        type: string
+      - name: contact
+        label: Contact links
+        description: Leave a link empty to hide its icon.
+        type: object
+        fields:
+          - { name: email, label: Email address, type: string }
+          - { name: whatsapp, label: WhatsApp number (with country code, digits only), type: string }
+          - { name: linkedin, label: LinkedIn link, type: string }
+          - { name: instagram, label: Instagram link, type: string }
+          - { name: x, label: X link, type: string }
+          - { name: behance, label: Behance link, type: string }
+          - { name: artstation, label: ArtStation link, type: string }
+          - { name: sketchfab, label: Sketchfab link, type: string }
+          - { name: linktree, label: Linktree link, type: string }
+      - name: beforeAfter
+        label: Before & After slides
+        type: object
+        list: true
+        fields:
+          - { name: tabAr, label: Tab name (Arabic), type: string }
+          - { name: tabEn, label: Tab name (English), type: string }
+          - { name: captionAr, label: Caption (Arabic), type: string }
+          - { name: captionEn, label: Caption (English), type: string }
+          - { name: beforeLabel, label: Before badge, type: string }
+          - { name: afterLabel, label: After badge, type: string }
+          - { name: beforeImage, label: Before image, type: image }
+          - { name: afterImage, label: After image, type: image }
