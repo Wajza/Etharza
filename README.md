@@ -8,8 +8,8 @@ GitHub repository:
 
 1. Open <https://app.pagescms.org> and sign in with GitHub.
 2. Choose this repository.
-3. Edit **Projects**, **Texts**, or **Contact, Showreel & Before/After**, then
-   press **Save**.
+3. Open the tab for the section of the page you want to change (they are
+   numbered in page order), edit, then press **Save**.
 
 Each save is a commit to GitHub. GitHub Pages then republishes the site, and
 the change is live for every visitor after about a minute. Images you upload
@@ -43,9 +43,15 @@ connection is needed for those resources.
 
 ## Source layout
 
-- `content/projects.json` holds the portfolio projects.
-- `content/texts.json` holds the Arabic and English site texts.
-- `content/site.json` holds the contact links, showreel link, and before/after slides.
+- `content/sections/` holds the site content, one file per section of the page,
+  each with its Arabic and English texts:
+  - `menu.json`: the top menu.
+  - `hero.json`: the top of the page, plus the showreel link and the numbers.
+  - `portfolio.json`: the portfolio heading, the filters, and the projects.
+  - `before-after.json`: the before/after heading and slides.
+  - `lab.json`: the 3D lab heading.
+  - `skills.json`: the skills heading.
+  - `contact.json`: the contact heading and links.
 - `images/` holds images uploaded through Pages CMS.
 - `index.html` contains the page structure and external library setup.
 - `styles.css` contains the site's styling.

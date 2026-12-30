@@ -1,0 +1,20 @@
+{
+  "ar": {
+    "navHome": "الرئيسية",
+    "navWork": "معرض الأعمال",
+    "navBreakdown": "قبل وبعد",
+    "navLab": "مختبر 3D",
+    "navSkills": "المهارات",
+    "navContact": "تواصل معي",
+    "btnShowreel": "Showreel"
+  },
+  "en": {
+    "navHome": "Home",
+    "navWork": "Portfolio",
+    "navBreakdown": "Before & After",
+    "navLab": "3D Lab",
+    "navSkills": "Skills",
+    "navContact": "Contact",
+    "btnShowreel": "Showreel"
+  }
+}

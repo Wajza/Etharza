@@ -313,9 +313,12 @@ f 154 139 141 156
 `;
 
     // ==================== 1. SITE CONTENT ====================
-    // Projects, texts, contact links, showreel and before/after slides live in the
-    // content/*.json files. Pages CMS edits those files on GitHub, and GitHub Pages
-    // republishes the site, so every change reaches every visitor.
+    // The site's content lives in content/sections/*.json, one file per section of
+    // the page (each is one tab in Pages CMS). Every file has "ar" and "en" texts,
+    // plus that section's own data (projects, slides, links...). Pages CMS edits
+    // those files on GitHub, and GitHub Pages republishes the site, so every
+    // change reaches every visitor.
+    const CONTENT_SECTIONS = ['menu', 'hero', 'portfolio', 'before-after', 'lab', 'skills', 'contact'];
     let siteContent = { projects: [], site: { contact: {}, beforeAfter: [], showreelUrl: '', stats: [] } };
 
     function safeJsonParse(raw, fallback) {
@@ -336,16 +339,34 @@ f 154 139 141 156
     }
 
     async function loadSiteContent() {
-      const [texts, projectsFile, site] = await Promise.all([
-        loadJson('content/texts.json'),
-        loadJson('content/projects.json'),
-        loadJson('content/site.json')
-      ]);
-      ['ar', 'en'].forEach((lang) => Object.assign(i18nDict[lang], texts[lang] || {}));
+      // Load every section; if one file is broken, the others still show.
+      const results = await Promise.allSettled(
+        CONTENT_SECTIONS.map((name) => loadJson(`content/sections/${name}.json`))
+      );
+      const sec = {};
+      const failed = [];
+      results.forEach((r, i) => {
+        const name = CONTENT_SECTIONS[i];
+        if (r.status === 'fulfilled' && r.value && typeof r.value === 'object') {
+          sec[name] = r.value;
+          ['ar', 'en'].forEach((lang) => Object.assign(i18nDict[lang], r.value[lang] || {}));
+        } else {
+          sec[name] = {};
+          failed.push(name);
+          console.error(`Content section "${name}" failed to load:`, r.reason);
+        }
+      });
+      const list = (v) => (Array.isArray(v) ? v : []);
       siteContent = {
-        projects: Array.isArray(projectsFile.projects) ? projectsFile.projects : [],
-        site: { contact: {}, beforeAfter: [], showreelUrl: '', stats: [], ...site }
+        projects: list(sec.portfolio.projects),
+        site: {
+          showreelUrl: sec.hero.showreelUrl || '',
+          stats: list(sec.hero.stats),
+          beforeAfter: list(sec['before-after'].slides),
+          contact: sec.contact.links || {}
+        }
       };
+      if (failed.length) throw new Error(`Failed sections: ${failed.join(', ')}`);
     }
 
     // Image paths saved by the CMS start with "/". Make them relative so the site
@@ -389,7 +410,7 @@ f 154 139 141 156
 
     // ==================== 4. LANGUAGE & UI LABELS ====================
     // Labels for the site's controls. The editable site texts (headings, bio,
-    // filters...) are added from content/texts.json by loadSiteContent().
+    // filters...) are added from content/sections/*.json by loadSiteContent().
     let currentLang = 'ar';
 
     const i18nDict = {
@@ -1729,7 +1750,7 @@ f 154 139 141 156
     }
 
     // ==================== HERO NUMBERS ====================
-    // Built from content/site.json → stats.
+    // Built from content/sections/hero.json → stats.
     function renderHeroStats() {
       const wrap = document.getElementById('heroStats');
       if (!wrap) return;
@@ -1989,7 +2010,7 @@ f 154 139 141 156
           });
         });
 
-        // Showreel Modal (video link comes from content/site.json)
+        // Showreel Modal (video link comes from content/sections/hero.json)
         const reelViewport = document.getElementById('reelViewport');
         const reelPlaceholderHtml = reelViewport ? reelViewport.innerHTML : '';
         const closeShowreel = () => {

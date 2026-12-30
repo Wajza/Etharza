@@ -1,4 +1,26 @@
 {
+  "ar": {
+    "workHeading": "معرض الأعمال المختارة",
+    "workSub": "مجموعة منتقاة تبدأ بأعمالي ثلاثية الأبعاد ثم التصميم والهويات — اضغطي على أي عمل لعرضه بملء الشاشة وبكامل تفاصيله.",
+    "fAll": "الكل",
+    "fChar": "شخصيات 3D",
+    "fProd": "منتجات 3D",
+    "fCine": "مشاهد سينمائية",
+    "fBrand": "جرافيك وهويات",
+    "f2d": "رسم وموشن 2D",
+    "fAi": "تصاميم AI"
+  },
+  "en": {
+    "workHeading": "Selected Portfolio",
+    "workSub": "Curated showcase starting with 3D works followed by branding & 2D art — click any project to view full-screen details.",
+    "fAll": "All",
+    "fChar": "3D Characters",
+    "fProd": "3D Products",
+    "fCine": "Cinematics",
+    "fBrand": "Branding",
+    "f2d": "2D & Motion",
+    "fAi": "AI Visuals"
+  },
   "projects": [
     {
       "id": "octanorm_booth",

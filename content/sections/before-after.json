@@ -1,16 +1,13 @@
 {
-  "contact": {
-    "email": "ethaar.alzahrani@gmail.com",
-    "whatsapp": "966556635884",
-    "linkedin": "https://www.linkedin.com/in/ethar-alzahrani/",
-    "instagram": "https://instagram.com/ethaarza",
-    "x": "https://x.com/etharza",
-    "behance": "https://www.behance.net/ethaar",
-    "artstation": "https://www.artstation.com/ethar",
-    "sketchfab": "https://sketchfab.com/etharza",
-    "linktree": "https://linktr.ee/etharza"
+  "ar": {
+    "bdHeading": "مراحل البناء: قبل وبعد",
+    "bdSub": "اسحب المؤشر للمقارنة بين مراحل الـ Wireframe والسكتش وبين النتيجة النهائية."
   },
-  "beforeAfter": [
+  "en": {
+    "bdHeading": "Process Breakdown: Before & After",
+    "bdSub": "Drag the slider to compare Wireframe / Sketch stages against the final polished render."
+  },
+  "slides": [
     {
       "tabAr": "FAJR 3D",
       "tabEn": "FAJR 3D",
@@ -34,32 +31,6 @@
       "captionEn": "Malicious Tree — hand drawing vs. 3D AI render",
       "beforeLabel": "BEFORE • PENCIL LINEART",
       "afterLabel": "AFTER • 3D AI RENDER"
-    }
-  ],
-  "stats": [
-    {
-      "number": 3,
-      "suffix": "x",
-      "labelAr": "شهادات Adobe Certified",
-      "labelEn": "Adobe Certified"
-    },
-    {
-      "number": 4,
-      "suffix": "+",
-      "labelAr": "تخصصات بصرية",
-      "labelEn": "Visual Disciplines"
-    },
-    {
-      "number": 5,
-      "suffix": "+",
-      "labelAr": "سنوات من الخبرة",
-      "labelEn": "Years of Experience"
-    },
-    {
-      "number": 10,
-      "suffix": "+",
-      "labelAr": "برامج وأدوات",
-      "labelEn": "Programs & Tools"
     }
   ]
 }

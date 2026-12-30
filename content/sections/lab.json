@@ -1,0 +1,10 @@
+{
+  "ar": {
+    "labHeading": "مختبر 3D التفاعلي — أعمالي الحقيقية",
+    "labSub": "حرّك شخصية المشروم (MushroomTech) أو السندباد بزاوية 360° وتفحص التفاصيل والـ Wireframe مباشرة."
+  },
+  "en": {
+    "labHeading": "Interactive 3D Lab — Real Models",
+    "labSub": "Rotate MushroomTech or Sindbad in real-time 360° and inspect topology directly."
+  }
+}
