@@ -9,30 +9,12 @@
   },
   "slides": [
     {
-      "tabAr": "FAJR 3D",
-      "tabEn": "FAJR 3D",
-      "captionAr": "FAJR — مقارنة الـ Topology والـ Clay مقابل الرندر النهائي",
-      "captionEn": "FAJR — topology and clay vs. the final render",
-      "beforeLabel": "BEFORE • WIREFRAME & CLAY",
-      "afterLabel": "AFTER • FINAL RENDER",
-      "beforeImage": "/images/Screenshot 2026-12-30 135440.png",
-      "afterImage": "/images/Screenshot 2026-12-30 162811.png"
-    },
-    {
-      "tabAr": "بوثات منشآت",
-      "tabEn": "Monsha’at Booths",
-      "captionAr": "بوثات منشآت — السكتش المعماري اليدوي مقابل الإخراج بالذكاء الاصطناعي",
-      "captionEn": "Monsha’at booths — hand sketch vs. AI visualization",
-      "beforeLabel": "BEFORE • HAND SKETCH",
-      "afterLabel": "AFTER • AI VISUALIZATION"
-    },
-    {
-      "tabAr": "Malicious Tree",
-      "tabEn": "Malicious Tree",
-      "captionAr": "Malicious Tree — الرسم اليدوي مقابل الإخراج 3D بالذكاء الاصطناعي",
-      "captionEn": "Malicious Tree — hand drawing vs. 3D AI render",
-      "beforeLabel": "BEFORE • PENCIL LINEART",
-      "afterLabel": "AFTER • 3D AI RENDER"
+      "tabAr": "تست",
+      "tabEn": "Test",
+      "captionAr": "كلام تست",
+      "captionEn": "Caption Test",
+      "beforeLabel": "BEFORE • قبل",
+      "afterLabel": "AFTER • بعد"
     }
   ]
 }
