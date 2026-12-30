@@ -358,7 +358,8 @@ f 154 139 141 156
       });
       const list = (v) => (Array.isArray(v) ? v : []);
       siteContent = {
-        projects: list(sec.portfolio.projects),
+        // Each project gets an internal key from its place in the list (there is no ID field to fill in).
+        projects: list(sec.portfolio.projects).map((p, i) => ({ ...p, key: `p${i}` })),
         filters: list(sec['portfolio-filters']).filter((f) => f && f.id),
         site: {
           available: sec.hero.available !== false,
@@ -1439,7 +1440,7 @@ f 154 139 141 156
 
     const projectTitle = (p) => (currentLang === 'ar' ? p.titleAr : p.titleEn) || p.titleAr || p.titleEn || '';
     const projectDesc = (p) => (currentLang === 'ar' ? p.descriptionAr : p.descriptionEn) || p.descriptionAr || p.descriptionEn || '';
-    const projectImage = (p) => assetUrl(p.image) || sketchfabThumbs[p.id] || '';
+    const projectImage = (p) => assetUrl(p.image) || sketchfabThumbs[p.key] || '';
     // A category's button text in the current language (falls back to its ID).
     const categoryLabel = (id) => {
       const f = (siteContent.filters || []).find((x) => x.id === id);
@@ -1478,11 +1479,11 @@ f 154 139 141 156
         const tools = Array.isArray(p.tools) ? p.tools : [];
 
         return `
-          <article data-project-id="${escapeHtml(p.id)}" class="project-card group relative glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-skybrand/60 transition-all duration-300 flex flex-col">
-            <div class="relative aspect-[16/11] bg-[#141418] overflow-hidden cursor-pointer" data-open-project="${escapeHtml(p.id)}">
+          <article data-project-id="${escapeHtml(p.key)}" class="project-card group relative glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-skybrand/60 transition-all duration-300 flex flex-col">
+            <div class="relative aspect-[16/11] bg-[#141418] overflow-hidden cursor-pointer" data-open-project="${escapeHtml(p.key)}">
               ${imgSrc
                 ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />`
-                : `<div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative" style="background: radial-gradient(circle at 80% 20%, ${safeAccent(p.accentColor)}28, #141418 70%);">
+                : `<div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative" style="background: radial-gradient(circle at 80% 20%, ${safeAccent()}28, #141418 70%);">
                     <div class="text-white font-black text-lg leading-snug keep-white-text">${escapeHtml(title)}</div>
                    </div>`
               }
@@ -1491,14 +1492,14 @@ f 154 139 141 156
 
             <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
               <div class="space-y-2">
-                <h3 class="text-lg font-bold text-white group-hover:text-skybrand transition-colors cursor-pointer" data-open-project="${escapeHtml(p.id)}">${escapeHtml(title)}</h3>
+                <h3 class="text-lg font-bold text-white group-hover:text-skybrand transition-colors cursor-pointer" data-open-project="${escapeHtml(p.key)}">${escapeHtml(title)}</h3>
                 <p class="text-xs text-zinc-400 leading-relaxed line-clamp-2">${escapeHtml(projectDesc(p))}</p>
               </div>
               <div class="flex items-center justify-between pt-3 border-t border-white/10">
                 <div class="flex flex-wrap gap-1.5">
                   ${tools.slice(0, 3).map((tool) => `<span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">${escapeHtml(tool)}</span>`).join('')}
                 </div>
-                <button data-open-project="${escapeHtml(p.id)}" class="text-xs font-bold text-crimson hover:text-skybrand transition-colors cursor-pointer shrink-0">
+                <button data-open-project="${escapeHtml(p.key)}" class="text-xs font-bold text-crimson hover:text-skybrand transition-colors cursor-pointer shrink-0">
                   ${escapeHtml(p.sketchfabId ? t('rotate3d') : t('viewFull'))}
                 </button>
               </div>
@@ -1524,8 +1525,8 @@ f 154 139 141 156
       return '';
     }
 
-    function openProjectModal(id) {
-      const p = siteContent.projects.find((x) => x.id === id);
+    function openProjectModal(key) {
+      const p = siteContent.projects.find((x) => x.key === key);
       if (!p) return;
       const imgSrc = projectImage(p);
       const tools = Array.isArray(p.tools) ? p.tools : [];
@@ -2182,13 +2183,13 @@ f 154 139 141 156
     async function fetchSketchfabThumbs() {
       for (const p of siteContent.projects) {
         const id = String(p.sketchfabId || '').replace(/[^a-zA-Z0-9]/g, '');
-        if (!id || p.image || sketchfabThumbs[p.id]) continue;
+        if (!id || p.image || sketchfabThumbs[p.key]) continue;
         try {
           const res = await fetch(`https://sketchfab.com/oembed?url=https://sketchfab.com/models/${id}`);
           if (res.ok) {
             const data = await res.json();
             if (data.thumbnail_url) {
-              sketchfabThumbs[p.id] = data.thumbnail_url;
+              sketchfabThumbs[p.key] = data.thumbnail_url;
               renderProjects();
             }
           }
@@ -2342,7 +2343,6 @@ f 154 139 141 156
             const id = btn.dataset.sfId;
             document.getElementById('sketchfabLabIframe').src = `https://sketchfab.com/models/${id}/embed?autospin=0.2&ui_theme=dark&dnt=1`;
             document.getElementById('sfLabTitle').textContent = btn.dataset.sfTitle;
-            document.getElementById('sfLabExternalLink').href = btn.dataset.sfUrl;
             document.querySelectorAll('.sf-model-btn').forEach((b) => {
               const act = b === btn;
               b.classList.toggle('bg-crimson', act);

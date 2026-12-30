@@ -168,11 +168,6 @@ content:
         type: object
         list: true
         fields:
-          - name: id
-            label: ID
-            description: A short unique name with no spaces, for example my_project.
-            type: string
-            required: true
           - name: category
             label: Category (filter)
             description: Choose from the list in 4. Portfolio filters.
@@ -198,19 +193,15 @@ content:
             list: true
           - name: link
             label: Original work link
-            description: Behance, ArtStation or Sketchfab page.
+            description: Behance, ArtStation or Fab page.
             type: string
           - name: videoUrl
             label: Video link (optional)
             description: YouTube, Vimeo or an .mp4 link. Plays in the full-screen view.
             type: string
           - name: sketchfabId
-            label: Sketchfab model ID (optional)
-            description: The code at the end of a Sketchfab model link. Shows the model in 3D.
-            type: string
-          - name: accentColor
-            label: Placeholder color
-            description: Background tint used while a project has no image, for example #80CCFF.
+            label: Fab 3D model ID (optional)
+            description: The code at the end of the 3D model link. Shows the model in 3D.
             type: string
 
   - name: before_after
