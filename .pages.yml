@@ -126,8 +126,24 @@ content:
           - { name: reelHeading, label: Heading, type: string }
           - { name: reelSub, label: Subtitle, type: string }
 
+  - name: filters
+    label: 4. Portfolio filters
+    description: The filter buttons above the projects (after "All"). Drag to reorder. Each project picks one of these in 5. Portfolio.
+    type: file
+    path: content/sections/portfolio-filters.json
+    format: json
+    list: true
+    fields:
+      - name: id
+        label: ID
+        description: Short and unique, no spaces, for example 3d. Do not change it once projects use it.
+        type: string
+        required: true
+      - { name: labelAr, label: Button text (Arabic), type: string, required: true }
+      - { name: labelEn, label: Button text (English), type: string, required: true }
+
   - name: portfolio
-    label: 4. Portfolio (projects)
+    label: 5. Portfolio (projects)
     type: file
     path: content/sections/portfolio.json
     format: json
@@ -138,26 +154,14 @@ content:
         fields:
           - { name: workHeading, label: Heading, type: string }
           - { name: workSub, label: Subtitle, type: text }
-          - { name: fAll, label: All, type: string }
-          - { name: fChar, label: 3D Characters, type: string }
-          - { name: fProd, label: 3D Products, type: string }
-          - { name: fCine, label: Cinematics, type: string }
-          - { name: fBrand, label: Branding, type: string }
-          - { name: f2d, label: 2D & Motion, type: string }
-          - { name: fAi, label: AI Visuals, type: string }
+          - { name: fAll, label: All (first filter button), type: string }
       - name: en
         label: English texts
         type: object
         fields:
           - { name: workHeading, label: Heading, type: string }
           - { name: workSub, label: Subtitle, type: text }
-          - { name: fAll, label: All, type: string }
-          - { name: fChar, label: 3D Characters, type: string }
-          - { name: fProd, label: 3D Products, type: string }
-          - { name: fCine, label: Cinematics, type: string }
-          - { name: fBrand, label: Branding, type: string }
-          - { name: f2d, label: 2D & Motion, type: string }
-          - { name: fAi, label: AI Visuals, type: string }
+          - { name: fAll, label: All (first filter button), type: string }
       - name: projects
         label: Projects
         description: Drag to reorder. The first projects show first on the site.
@@ -171,16 +175,14 @@ content:
             required: true
           - name: category
             label: Category (filter)
-            type: select
+            description: Choose from the list in 4. Portfolio filters.
+            type: reference
             required: true
             options:
-              values:
-                - { value: characters, label: 3D Characters }
-                - { value: products, label: 3D Products }
-                - { value: cinematic, label: Cinematics }
-                - { value: branding, label: Branding }
-                - { value: art2d, label: 2D & Motion }
-                - { value: ai, label: AI Visuals }
+              collection: filters
+              value: '{id}'
+              label: '{labelEn}'
+              search: labelEn,labelAr
           - { name: titleAr, label: Title (Arabic), type: string, required: true }
           - { name: titleEn, label: Title (English), type: string, required: true }
           - { name: descriptionAr, label: Description (Arabic), type: text }
@@ -212,7 +214,7 @@ content:
             type: string
 
   - name: before_after
-    label: 5. Before & After
+    label: 6. Before & After
     type: file
     path: content/sections/before-after.json
     format: json
@@ -244,7 +246,7 @@ content:
           - { name: afterImage, label: After image, type: image }
 
   - name: lab
-    label: 6. 3D Lab
+    label: 7. 3D Lab
     type: file
     path: content/sections/lab.json
     format: json
@@ -263,7 +265,7 @@ content:
           - { name: labSub, label: Subtitle, type: text }
 
   - name: skills
-    label: 7. Skills
+    label: 8. Skills
     type: file
     path: content/sections/skills.json
     format: json
@@ -282,7 +284,7 @@ content:
           - { name: skillsCertifiedHint, label: Red dot hint, type: string }
 
   - name: contact
-    label: 8. Contact
+    label: 9. Contact
     type: file
     path: content/sections/contact.json
     format: json

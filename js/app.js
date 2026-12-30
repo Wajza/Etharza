@@ -318,7 +318,7 @@ f 154 139 141 156
     // plus that section's own data (projects, slides, links...). Pages CMS edits
     // those files on GitHub, and GitHub Pages republishes the site, so every
     // change reaches every visitor.
-    const CONTENT_SECTIONS = ['menu', 'hero', 'showreel', 'portfolio', 'before-after', 'lab', 'skills', 'contact'];
+    const CONTENT_SECTIONS = ['menu', 'hero', 'showreel', 'portfolio-filters', 'portfolio', 'before-after', 'lab', 'skills', 'contact'];
     let siteContent = { projects: [], site: { available: true, contact: {}, beforeAfter: [], showreelUrl: '', stats: [] } };
 
     function safeJsonParse(raw, fallback) {
@@ -359,6 +359,7 @@ f 154 139 141 156
       const list = (v) => (Array.isArray(v) ? v : []);
       siteContent = {
         projects: list(sec.portfolio.projects),
+        filters: list(sec['portfolio-filters']).filter((f) => f && f.id),
         site: {
           available: sec.hero.available !== false,
           showreelUrl: sec.showreel.videoFile || sec.showreel.videoUrl || '', // an uploaded file wins over the link
@@ -1437,7 +1438,25 @@ f 154 139 141 156
     const projectTitle = (p) => (currentLang === 'ar' ? p.titleAr : p.titleEn) || p.titleAr || p.titleEn || '';
     const projectDesc = (p) => (currentLang === 'ar' ? p.descriptionAr : p.descriptionEn) || p.descriptionAr || p.descriptionEn || '';
     const projectImage = (p) => assetUrl(p.image) || sketchfabThumbs[p.id] || '';
-    const projectBadge = (p) => (p.sketchfabId ? '3D 360°' : (p.videoUrl ? 'VIDEO' : String(p.category || '').toUpperCase()));
+    // A category's button text in the current language (falls back to its ID).
+    const categoryLabel = (id) => {
+      const f = (siteContent.filters || []).find((x) => x.id === id);
+      return f ? (currentLang === 'ar' ? f.labelAr || f.labelEn : f.labelEn || f.labelAr) || id : String(id || '');
+    };
+    const projectBadge = (p) => (p.sketchfabId ? '3D 360°' : (p.videoUrl ? 'VIDEO' : categoryLabel(p.category).toUpperCase()));
+
+    // Filter buttons: "All" plus one per item in 4. Portfolio filters.
+    function renderFilters() {
+      const bar = document.getElementById('filterBar');
+      if (!bar) return;
+      const ids = (siteContent.filters || []).map((f) => f.id);
+      if (activeFilter !== 'all' && !ids.includes(activeFilter)) activeFilter = 'all';
+      const btn = (id, label) => {
+        const act = id === activeFilter;
+        return `<button type="button" data-filter="${escapeHtml(id)}" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer transition-all ${act ? 'active bg-crimson text-white font-bold' : 'bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 font-semibold'}">${escapeHtml(label)}</button>`;
+      };
+      bar.innerHTML = btn('all', t('fAll')) + ids.map((id) => btn(id, categoryLabel(id))).join('');
+    }
     // Only allow plain hex colors from the CMS into the card's inline style
     const safeAccent = (c) => (/^#[0-9a-f]{3,8}$/i.test(c || '') ? c : '#80CCFF');
 
@@ -1505,7 +1524,7 @@ f 154 139 141 156
       const imgSrc = projectImage(p);
       const tools = Array.isArray(p.tools) ? p.tools : [];
 
-      document.getElementById('pmCategory').textContent = String(p.category || '').toUpperCase();
+      document.getElementById('pmCategory').textContent = categoryLabel(p.category).toUpperCase();
       document.getElementById('pmTitle').textContent = projectTitle(p);
       document.getElementById('pmDesc').textContent = projectDesc(p);
       const link = document.getElementById('pmExternalLink');
@@ -2109,6 +2128,7 @@ f 154 139 141 156
       });
       updateFrameVisibility();
       syncHeroNameSvg();
+      renderFilters();
       renderProjects();
       renderBreakdownTabs();
       renderBreakdown();
@@ -2282,18 +2302,13 @@ f 154 139 141 156
         }));
 
         // Portfolio Filters
-        document.querySelectorAll('.filter-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            activeFilter = btn.dataset.filter;
-            document.querySelectorAll('.filter-btn').forEach((b) => {
-              const act = b === btn;
-              b.classList.toggle('bg-crimson', act);
-              b.classList.toggle('text-white', act);
-              b.classList.toggle('bg-white/5', !act);
-              b.classList.toggle('text-zinc-300', !act);
-            });
-            renderProjects();
-          });
+        // (buttons are re-rendered, so listen on the bar)
+        document.getElementById('filterBar')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('.filter-btn');
+          if (!btn) return;
+          activeFilter = btn.dataset.filter;
+          renderFilters();
+          renderProjects();
         });
 
         // Open a project (cards are re-rendered, so listen on the grid)

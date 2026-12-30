@@ -1,0 +1,17 @@
+[
+  {
+    "id": "3d",
+    "labelAr": "3D",
+    "labelEn": "3D"
+  },
+  {
+    "id": "2d",
+    "labelAr": "2D",
+    "labelEn": "2D"
+  },
+  {
+    "id": "ai",
+    "labelAr": "AI",
+    "labelEn": "AI"
+  }
+]

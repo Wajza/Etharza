@@ -2,29 +2,17 @@
   "ar": {
     "workHeading": "معرض الأعمال المختارة",
     "workSub": "مجموعة منتقاة تبدأ بأعمالي ثلاثية الأبعاد ثم التصميم والهويات — اضغطي على أي عمل لعرضه بملء الشاشة وبكامل تفاصيله.",
-    "fAll": "الكل",
-    "fChar": "شخصيات 3D",
-    "fProd": "منتجات 3D",
-    "fCine": "مشاهد سينمائية",
-    "fBrand": "جرافيك وهويات",
-    "f2d": "رسم وموشن 2D",
-    "fAi": "تصاميم AI"
+    "fAll": "الكل"
   },
   "en": {
     "workHeading": "Selected Portfolio",
     "workSub": "Curated showcase starting with 3D works followed by branding & 2D art — click any project to view full-screen details.",
-    "fAll": "All",
-    "fChar": "3D Characters",
-    "fProd": "3D Products",
-    "fCine": "Cinematics",
-    "fBrand": "Branding",
-    "f2d": "2D & Motion",
-    "fAi": "AI Visuals"
+    "fAll": "All"
   },
   "projects": [
     {
       "id": "octanorm_booth",
-      "category": "products",
+      "category": "3d",
       "titleAr": "بوث معرض OCTANORM 2×2m — تفاعلي 3D",
       "titleEn": "Exhibition Stand OCTANORM 2×2m — Interactive 3D",
       "descriptionAr": "تصميم وتنفيذ بوث معرض ثلاثي الأبعاد بنظام OCTANORM مقاس 2×2 متر مع تفاصيل الإضاءة والواجهات.",
@@ -42,7 +30,7 @@
     },
     {
       "id": "mushrotech",
-      "category": "characters",
+      "category": "3d",
       "titleAr": "شخصية MushroomTech (المشروم)",
       "titleEn": "MushroomTech — 3D Model",
       "descriptionAr": "شخصية روبوتية مستلهمة من الفطر تجمع بين الطبيعة والميكانيكا، مهيأة للعرض التفاعلي 360°.",
@@ -60,7 +48,7 @@
     },
     {
       "id": "sindbad",
-      "category": "characters",
+      "category": "3d",
       "titleAr": "Sindbad & Imp — السندباد والجني",
       "titleEn": "Sindbad & Imp — 3D Character",
       "descriptionAr": "مجسم ثلاثي الأبعاد لشخصية السندباد والجني مهيأ للعرض التفاعلي بزاوية 360° مع تفاصيل الخامات والإضاءة.",
@@ -78,7 +66,7 @@
     },
     {
       "id": "fajr",
-      "category": "characters",
+      "category": "3d",
       "titleAr": "شخصية FAJR الواقعية",
       "titleEn": "FAJR — Realistic 3D Character",
       "descriptionAr": "نمذجة ونحت وتوبولوجي دقيق لوجه شخصية واقعية مع تفاصيل البشرة والشعر والإضاءة.",
@@ -96,7 +84,7 @@
     },
     {
       "id": "chessmonster",
-      "category": "characters",
+      "category": "3d",
       "titleAr": "تمثال Chess Monster",
       "titleEn": "Chess Monster — Dark Sculpt",
       "descriptionAr": "نحت داكن بتفاصيل تشريحية وإضاءة حمراء حادة تبرز خامات القماش والسلاسل المعدنية.",
@@ -113,7 +101,7 @@
     },
     {
       "id": "inbetween",
-      "category": "cinematic",
+      "category": "3d",
       "titleAr": "فيلم \"بين البين\" — مرشحة لجائزة وعي",
       "titleEn": "In Between — Wa'ai Award Nominee",
       "descriptionAr": "مشهد سينمائي توعوي قصير مرشح لجائزة وعي من وزارة الصحة يتناول اضطراب ثنائي القطب بأسلوب إضاءة درامي عبر Unreal Engine.",
@@ -130,7 +118,7 @@
     },
     {
       "id": "artstation_vjdnvx",
-      "category": "cinematic",
+      "category": "3d",
       "titleAr": "عمل فني مميز — ArtStation Showcase",
       "titleEn": "Featured 3D Artwork — ArtStation",
       "descriptionAr": "مشروع فني ثلاثي الأبعاد يستعرض الإخراج البصري، الإضاءة السينمائية، وتفاصيل الخامات.",
@@ -148,7 +136,7 @@
     },
     {
       "id": "nobodywins",
-      "category": "cinematic",
+      "category": "3d",
       "titleAr": "مشهد Nobody Wins In War",
       "titleEn": "Nobody Wins In War — UE5 Scene",
       "descriptionAr": "بيئة سينمائية درامية وسط الضباب الناري والشرر المتطاير بتكوين بصري يروي قصة ما بعد المعركة.",
@@ -165,7 +153,7 @@
     },
     {
       "id": "safehouse",
-      "category": "cinematic",
+      "category": "3d",
       "titleAr": "مشهد Safe House",
       "titleEn": "Safe House — Cinematic Shot",
       "descriptionAr": "لقطة مقربة لجهاز لاسلكي بإضاءة حمراء وعمق ميدان سينمائي عبر Unreal Engine.",
@@ -181,7 +169,7 @@
     },
     {
       "id": "instax",
-      "category": "products",
+      "category": "3d",
       "titleAr": "كاميرا Fujifilm Instax SQ1",
       "titleEn": "Fujifilm Instax Square SQ1",
       "descriptionAr": "نمذجة دقيقة لمنتج كاميرا Instax SQ1 بجميع زواياها وتفاصيل الملمس البلاستيكي والعدسة الزجاجية.",
@@ -199,7 +187,7 @@
     },
     {
       "id": "xppen",
-      "category": "products",
+      "category": "3d",
       "titleAr": "شاشة وقلم XP-Pen Artist 22",
       "titleEn": "XP-Pen Artist 22 — 3D Product",
       "descriptionAr": "تصميم ثلاثي الأبعاد لشاشة الرسم وقلم XP-Pen بإضاءة استوديو احترافية تبرز الانعكاسات.",
@@ -217,7 +205,7 @@
     },
     {
       "id": "nd93",
-      "category": "products",
+      "category": "3d",
       "titleAr": "ملابس اليوم الوطني السعودي 93",
       "titleEn": "Saudi National Day 93 Apparel",
       "descriptionAr": "تصميم وعرض ثلاثي الأبعاد لتيشيرتات مستوحاة من رؤية 2030 ومشروع ذا لاين.",
@@ -233,7 +221,7 @@
     },
     {
       "id": "raya",
-      "category": "branding",
+      "category": "2d",
       "titleAr": "هوية وتغليف Ice Tea RAYA",
       "titleEn": "Ice Tea RAYA — Brand Identity",
       "descriptionAr": "هوية بصرية متكاملة وتصميم عبوات ومنصات عرض ثلاثية الأبعاد لمشروب شاي مثلج.",
@@ -250,7 +238,7 @@
     },
     {
       "id": "awali",
-      "category": "branding",
+      "category": "2d",
       "titleAr": "هوية عوالي المتحدة",
       "titleEn": "Awali United — Brand Identity",
       "descriptionAr": "تصميم الهوية المؤسسية والمطبوعات والبروشورات لشركة عوالي المتحدة لخدمات السيارات.",
@@ -267,7 +255,7 @@
     },
     {
       "id": "mustqr",
-      "category": "branding",
+      "category": "2d",
       "titleAr": "سوشال ميديا — مستقر (Mustqr)",
       "titleEn": "Mustqr — Social Media Design",
       "descriptionAr": "تصميم شبكة منشورات متناسقة لـ \"مستقر\" مساحة العمل الإبداعية بروح عصرية.",
@@ -284,7 +272,7 @@
     },
     {
       "id": "ssc",
-      "category": "branding",
+      "category": "2d",
       "titleAr": "مركز خدمات الابتعاث — وزارة التعليم",
       "titleEn": "Scholarship Services Center — Infographic",
       "descriptionAr": "تصميم إنفوجرافيك وهيدر رسمي لملتقى تأهيل المبتعثين لوزارة التعليم.",
@@ -301,7 +289,7 @@
     },
     {
       "id": "portraits",
-      "category": "art2d",
+      "category": "2d",
       "titleAr": "رسم بورتريه رقمي واقعي",
       "titleEn": "Realistic Digital Portraits",
       "descriptionAr": "سلسلة رسومات رقمية واقعية تبرز التحكم في الإضاءة والظلال وملامح الوجه.",
