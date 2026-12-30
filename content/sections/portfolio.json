@@ -10,24 +10,5 @@
     "workHeading": "Selected Portfolio",
     "workSub": "Curated showcase starting with 3D works followed by branding & 2D art — click any project to view full-screen details.",
     "fAll": "All"
-  },
-  "projects": [
-    {
-      "category": "3d",
-      "titleAr": "test",
-      "titleEn": "test",
-      "descriptionAr": "test",
-      "descriptionEn": "test",
-      "link": "testtest",
-      "sketchfabId": "test"
-    },
-    {
-      "category": "2d",
-      "titleAr": "test",
-      "titleEn": "test",
-      "descriptionAr": "test",
-      "descriptionEn": "test",
-      "link": "test"
-    }
-  ]
+  }
 }
