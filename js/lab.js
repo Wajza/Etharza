@@ -31,8 +31,6 @@ function renderLab() {
   }
   const titleEl = document.getElementById('sfLabTitle');
   if (titleEl) titleEl.textContent = title;
-  const counter = document.getElementById('labCounter');
-  if (counter) counter.textContent = models.length > 1 ? `${activeLabIndex + 1} / ${models.length}` : '';
 
   // One model: nothing to move to.
   ['labPrev', 'labNext'].forEach((id) => {
