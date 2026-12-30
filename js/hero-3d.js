@@ -21,7 +21,7 @@ let heroLightingState = {
 
 /**
  * Converts an sRGB hex color to linear space so Three.js r128 with sRGBEncoding
- * renders exact Brand Identity colors (#D90429 true deep red, #80CCFF sky blue, #E3E2DE off-white)
+ * renders exact Brand Identity colors (#E51A1A true deep red, #80CCFF sky blue, #E3E2DE off-white)
  * without washing red out into pink!
  */
 function brandColor(hex) {
@@ -71,7 +71,7 @@ function applyLightPreset(name) {
   const presets = {
     brand: { preset: 'brand', keyIntensity: 1.15, ambIntensity: 0.60, angleDeg: 45, rimHex: '#80CCFF' },
     studio: { preset: 'studio', keyIntensity: 1.45, ambIntensity: 0.85, angleDeg: 65, rimHex: '#E3E2DE' },
-    crimson: { preset: 'crimson', keyIntensity: 0.95, ambIntensity: 0.42, angleDeg: 135, rimHex: '#D90429' },
+    crimson: { preset: 'crimson', keyIntensity: 0.95, ambIntensity: 0.42, angleDeg: 135, rimHex: '#E51A1A' },
     contrast: { preset: 'contrast', keyIntensity: 2.05, ambIntensity: 0.28, angleDeg: 25, rimHex: '#80CCFF' }
   };
   if (presets[name]) applyHeroLighting(presets[name]);
@@ -102,10 +102,10 @@ function logoMaterials() {
       triClay: logoMaterial('#222222', 0.82, 0.14, 1.8)
     },
     Z: {
-      face: logoMaterial('#D90429', 0.38, 0.10, 1.5, { emissive: brandColor('#760216'), emissiveIntensity: 0.28 }),
-      side: logoMaterial('#8A031A', 0.52, 0.16, 1.5),
-      clay: logoMaterial('#A0031E', 0.68, 0.14, 1.8),
-      triClay: logoMaterial('#6A0214', 0.82, 0.14, 1.8)
+      face: logoMaterial('#E51A1A', 0.38, 0.10, 1.5, { emissive: brandColor('#7C0E0E'), emissiveIntensity: 0.28 }),
+      side: logoMaterial('#911111', 0.52, 0.16, 1.5),
+      clay: logoMaterial('#A91313', 0.68, 0.14, 1.8),
+      triClay: logoMaterial('#700D0D', 0.82, 0.14, 1.8)
     }
   };
 }
@@ -344,7 +344,7 @@ function initHero3D() {
   container.innerHTML = '';
   container.appendChild(heroRenderer.domElement);
 
-  // Studio Lighting tuned for Exact Brand Red (#D90429) & Sky Blue (#80CCFF)
+  // Studio Lighting tuned for Exact Brand Red (#E51A1A) & Sky Blue (#80CCFF)
   heroAmbLight = new THREE.AmbientLight(0xffffff, heroLightingState.ambIntensity);
   heroScene.add(heroAmbLight);
 

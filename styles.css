@@ -1,4 +1,4 @@
-    /* Base Styling & Architectural Blueprint Grid (Brand Identity: #222222 / #E3E2DE / #D90429 / #80CCFF) */
+    /* Base Styling & Architectural Blueprint Grid (Brand Identity: #222222 / #E3E2DE / #E51A1A / #80CCFF) */
     body {
       background-color: #222222;
       color: #E3E2DE;
@@ -22,7 +22,7 @@
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #222222; }
     ::-webkit-scrollbar-thumb { background: #444444; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #D90429; }
+    ::-webkit-scrollbar-thumb:hover { background: #E51A1A; }
 
     /* Glassmorphism & Glow */
     .glass-panel {
@@ -32,10 +32,10 @@
       border: 1px solid rgba(227, 226, 222, 0.09);
     }
 
-    /* Clean Brand Red Stroke SVG Icon Standard (#D90429) */
+    /* Clean Brand Red Stroke SVG Icon Standard (#E51A1A) */
     .icon-red {
-      color: #D90429;
-      stroke: #D90429;
+      color: #E51A1A;
+      stroke: #E51A1A;
       fill: none;
       stroke-width: 1.85;
       stroke-linecap: round;
@@ -71,7 +71,7 @@
       right: 0;
       width: 0%;
       height: 1px;
-      background-color: #D90429;
+      background-color: #E51A1A;
       transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .rp-link:hover::after {
@@ -231,7 +231,7 @@
       letter-spacing: 0.03em;
     }
     .hero-name-solid-fill {
-      fill: #D90429;
+      fill: #E51A1A;
       transition: fill 0.3s ease;
     }
     
@@ -250,7 +250,7 @@
     }
     .contact-tile:hover,
     .contact-tile:focus-visible {
-      color: #D90429;
+      color: #E51A1A;
       transform: translateY(-3px);
       outline: none;
     }
@@ -400,7 +400,7 @@
   right: 0;
   bottom: 0;
   height: var(--vol, 0%);
-  background: #D90429;
+  background: #E51A1A;
 }
 .reel-vslider-thumb {
   position: absolute;
@@ -410,7 +410,7 @@
   height: 14px;
   transform: translate(-50%, 50%);
   background: #E3E2DE;
-  border: 2px solid #D90429;
+  border: 2px solid #E51A1A;
   transition: transform 0.15s;
 }
 .reel-vslider:hover .reel-vslider-thumb,
@@ -445,7 +445,7 @@
   color: #E3E2DE;
 }
 .reel-sound-btn[aria-pressed="true"] {
-  color: #D90429;
+  color: #E51A1A;
 }
 .reel-sound-btn svg {
   width: 20px;
@@ -488,7 +488,7 @@
 .reel-progress-fill {
   height: 100%;
   width: calc(var(--p, 0) * 100%);
-  background: #D90429;
+  background: #E51A1A;
 }
 .reel-progress:hover .reel-progress-track,
 .reel-progress.is-dragging .reel-progress-track,
@@ -573,7 +573,7 @@
   left: 50%;
   width: var(--slot);
   transform: translateX(-50%);
-  background: #D90429;
+  background: #E51A1A;
   pointer-events: none;
 }
 .bd-wheel-row {
@@ -646,7 +646,7 @@
   display: flex;
 }
 .bd-arrow:hover:not(:disabled) {
-  background: #D90429;
+  background: #E51A1A;
   color: #E3E2DE;
 }
 .bd-arrow:disabled {
@@ -677,8 +677,8 @@ html[dir="rtl"] .bd-arrow svg {
   height: 0.5rem;
   border-radius: 9999px;
   flex-shrink: 0;
-  background: #D90429;
-  box-shadow: 0 0 8px #D90429;
+  background: #E51A1A;
+  box-shadow: 0 0 8px #E51A1A;
 }
 
 /* Phones: the 3D controls fit on one row above the model. The lighting and
@@ -752,8 +752,8 @@ section p:not(.keep-leading) {
 .lab-arrow--prev { inset-inline-start: 12px; }
 .lab-arrow--next { inset-inline-end: 12px; }
 .lab-arrow:hover {
-  background: #D90429;
-  border-color: #D90429;
+  background: #E51A1A;
+  border-color: #E51A1A;
 }
 .lab-arrow:focus-visible {
   outline: 2px solid #80CCFF;
@@ -824,6 +824,6 @@ html[dir="rtl"] .card-link::after {
   width: 0.56em;
   height: 0.56em;
   fill: none;
-  stroke: #D90429;
+  stroke: #E51A1A;
   stroke-width: 2.6;
 }

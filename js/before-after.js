@@ -217,7 +217,7 @@ function renderBreakdown() {
   beforeLayer.innerHTML = bdLayerHtml(assetUrl(item.beforeImage), beforeLabel, 'Before',
     'bg-[#2A2A2A] text-zinc-400', SVG_ICONS.gridPlaceholder);
   afterLayer.innerHTML = bdLayerHtml(assetUrl(item.afterImage), afterLabel, 'After',
-    'bg-gradient-to-br from-[#3A141A] to-[#1A1A1A] text-zinc-300', SVG_ICONS.sparkPlaceholder);
+    'bg-gradient-to-br from-[#3A1414] to-[#1A1A1A] text-zinc-300', SVG_ICONS.sparkPlaceholder);
 }
 
 function initCompareSlider() {
