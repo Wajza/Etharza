@@ -708,3 +708,8 @@
 html[dir="rtl"] .bd-arrow svg {
   transform: scaleX(-1);
 }
+
+/* Portfolio card without an image: soft sky-blue glow behind the title. */
+.project-cover-empty {
+  background: radial-gradient(circle at 80% 20%, rgba(128, 204, 255, 0.16), #141418 70%);
+}

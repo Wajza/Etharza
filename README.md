@@ -59,7 +59,17 @@ connection is needed for those resources.
 - `videos/` holds the Showreel video uploaded through Pages CMS.
 - `index.html` contains the page structure and external library setup.
 - `styles.css` contains the site's styling.
-- `js/app.js` loads the content and contains the site's behavior, including
-  the 3D logo and the labels for the site's controls.
+- `js/` holds the site's behavior, one file per part. `index.html` loads them in this order:
+  - `ez-logo-data.js`: the EZ logo 3D model (OBJ text).
+  - `core.js`: content loading, the labels in both languages, icons, toast and clipboard helpers.
+  - `hero-3d.js`: the spinning 3D logo, its lighting panel and buttons.
+  - `hero.js`: the outlined hero name, the hero numbers and the availability badge.
+  - `effects.js`: cursor sparks, the moving background grid, the tools ribbon and scroll-in reveal.
+  - `portfolio.js`: filters, project cards, the project window and the 3D Lab switcher.
+  - `before-after.js`: the Before & After slide wheel and compare slider.
+  - `showreel.js`: the Showreel video and its controls.
+  - `app.js`: starts everything and handles the language switch, header and contact links.
+- When `styles.css` or any `js/` file changes, bump the `?v=` value on its link in `index.html`
+  (it is the same on every link) so browsers fetch the new file.
 - `favicon.svg` is the site icon. `favicon-32.png` and `apple-touch-icon.png`
   are PNG versions generated from it for older browsers and iPhone home screens.
