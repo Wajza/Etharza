@@ -43,7 +43,7 @@
   </script>
 
   <!-- ?v= makes browsers fetch the new file after a change: bump it (on the stylesheet and every script) whenever styles.css or any js/ file changes -->
-  <link rel="stylesheet" href="styles.css?v=20261230p">
+  <link rel="stylesheet" href="styles.css?v=20261230q">
 </head>
 <body class="bg-arch-grid antialiased selection:bg-crimson selection:text-white">
 
@@ -190,7 +190,7 @@
               </text>
             </svg>
 
-            <!-- The page's h1: hidden (the SVG above draws the name); js/app.js reads the name from it -->
+            <!-- The page's h1: hidden (the SVG above draws the name); js/hero.js reads the name from it -->
             <h1 id="heroNameEditable" class="flex-wrap gap-x-3 text-4xl sm:text-5xl lg:text-[62px] font-black tracking-tight leading-[1.16] text-paper">
               <span id="heroFirstSpan" data-i18n="heroFirst">إيثار</span>
               <span id="heroLastSpan" data-i18n="heroLast">الزهراني</span>
@@ -305,7 +305,7 @@
   <!-- ==================== SHOWREEL ====================
        The video link and texts come from content/sections/showreel.json (Pages CMS → 3. Showreel).
        On wide screens the video grows from a card to full size as you scroll down to it,
-       and shrinks again as you scroll away (js/app.js → initShowreel). -->
+       and shrinks again as you scroll away (js/showreel.js → initShowreel). -->
   <section id="showreel" class="reel-section" aria-labelledby="reelHeading">
     <div class="reel-stage">
       <div class="reel-head" id="reelHead">
@@ -491,14 +491,14 @@
       <!-- Filter Pills -->
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div id="filterBar" class="flex flex-wrap gap-2">
-          <!-- Built by js/app.js (renderFilters) from content/sections/portfolio-filters.json -->
+          <!-- Built by js/portfolio.js (renderFilters) from content/sections/portfolio-filters.json -->
         </div>
 
       </div>
 
       <!-- Dynamic Projects Grid -->
       <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Project cards are rendered by renderProjects() in js/app.js from content/sections/portfolio.json -->
+          <!-- Project cards are rendered by renderProjects() in js/portfolio.js from content/sections/portfolio.json -->
         </div>
 
     </div>
@@ -517,7 +517,7 @@
 
       <!-- Tabs wheel: the names slide under the fixed red box; the one in the box is
            the selected slide. Up to 5 names show (3 on phones); with more, arrows
-           appear. Filled by renderBreakdownTabs() in js/app.js from
+           appear. Filled by renderBreakdownTabs() in js/before-after.js from
            content/sections/before-after.json -->
       <div id="bdStrip" class="bd-wheel">
         <button type="button" id="bdPrev" class="bd-arrow" data-i18n-title="bdPrevTitle" title="السابق" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
@@ -614,36 +614,8 @@
         <h2 class="text-3xl sm:text-5xl font-black text-white" data-i18n="contactHeading">عندك فكرة مشروع؟ خلينا نحولها لواقع بصري</h2>
       </div>
 
-      <!-- Contact Icons (links come from content/sections/contact.json) -->
-      <div class="flex flex-wrap items-center justify-start gap-6 sm:gap-8">
-        <a id="contactEmailLink" href="mailto:ethaar.alzahrani@gmail.com" data-contact="email" class="contact-tile" aria-label="Email ethaar.alzahrani@gmail.com" title="ethaar.alzahrani@gmail.com">
-          <span class="contact-icon"><svg class="contact-svg" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"></rect><polyline points="22 6 12 13 2 6"></polyline></svg></span>
-        </a>
-        <a href="https://wa.me/966556635884" data-contact="whatsapp" target="_blank" rel="noopener noreferrer" class="contact-tile" aria-label="WhatsApp" title="WhatsApp">
-          <span class="contact-icon"><span class="brand-icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13/icons/whatsapp.svg')"></span></span>
-        </a>
-        <a href="https://www.linkedin.com" data-contact="linkedin" target="_blank" rel="noopener noreferrer" class="contact-tile" aria-label="LinkedIn" title="LinkedIn">
-          <span class="contact-icon"><span class="brand-icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@10/icons/linkedin.svg')"></span></span>
-        </a>
-        <a href="https://instagram.com/ethaarza" data-contact="instagram" target="_blank" rel="noopener noreferrer" class="contact-tile" aria-label="Instagram" title="Instagram">
-          <span class="contact-icon"><span class="brand-icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13/icons/instagram.svg')"></span></span>
-        </a>
-        <a href="https://x.com/etharza" data-contact="x" target="_blank" rel="noopener noreferrer" class="contact-tile" aria-label="X" title="X">
-          <span class="contact-icon"><span class="brand-icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13/icons/x.svg')"></span></span>
-        </a>
-        <a href="https://www.behance.net/ethaar" data-contact="behance" target="_blank" rel="noopener noreferrer" class="contact-tile" aria-label="Behance" title="Behance">
-          <span class="contact-icon"><span class="brand-icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13/icons/behance.svg')"></span></span>
-        </a>
-        <a href="https://www.artstation.com/ethar" data-contact="artstation" target="_blank" rel="noopener noreferrer" class="contact-tile" aria-label="ArtStation" title="ArtStation">
-          <span class="contact-icon"><span class="brand-icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13/icons/artstation.svg')"></span></span>
-        </a>
-        <a href="https://www.fab.com/sellers/Etharza" data-contact="fab" target="_blank" rel="noopener noreferrer" class="contact-tile" aria-label="Fab" title="Fab">
-          <span class="contact-icon"><span class="brand-icon" style="--icon: url('images/fab.svg'); width: 2.4rem;"></span></span>
-        </a>
-        <a href="https://linktr.ee/etharza" data-contact="linktree" target="_blank" rel="noopener noreferrer" class="contact-tile" aria-label="Linktree" title="Linktree">
-          <span class="contact-icon"><span class="brand-icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13/icons/linktree.svg')"></span></span>
-        </a>
-      </div>
+      <!-- Contact icons: built from content/sections/contact.json → links -->
+      <div id="contactLinks" class="flex flex-wrap items-center justify-start gap-6 sm:gap-8"></div>
     </div>
   </section>
 
@@ -689,16 +661,17 @@
   </div>
 
   <!-- Application behavior -->
-  <script src="js/ez-logo-data.js?v=20261230p"></script>
-  <script src="js/core.js?v=20261230p"></script>
-  <script src="js/hero-3d.js?v=20261230p"></script>
-  <script src="js/hero.js?v=20261230p"></script>
-  <script src="js/effects.js?v=20261230p"></script>
-  <script src="js/portfolio.js?v=20261230p"></script>
-  <script src="js/skills.js?v=20261230p"></script>
-  <script src="js/lab.js?v=20261230p"></script>
-  <script src="js/before-after.js?v=20261230p"></script>
-  <script src="js/showreel.js?v=20261230p"></script>
-  <script src="js/app.js?v=20261230p"></script>
+  <script src="js/ez-logo-data.js?v=20261230q"></script>
+  <script src="js/core.js?v=20261230q"></script>
+  <script src="js/hero-3d.js?v=20261230q"></script>
+  <script src="js/hero.js?v=20261230q"></script>
+  <script src="js/effects.js?v=20261230q"></script>
+  <script src="js/portfolio.js?v=20261230q"></script>
+  <script src="js/skills.js?v=20261230q"></script>
+  <script src="js/lab.js?v=20261230q"></script>
+  <script src="js/before-after.js?v=20261230q"></script>
+  <script src="js/showreel.js?v=20261230q"></script>
+  <script src="js/contact.js?v=20261230q"></script>
+  <script src="js/app.js?v=20261230q"></script>
 
 </body></html>

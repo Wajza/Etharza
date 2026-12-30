@@ -54,7 +54,7 @@ connection is needed for those resources.
   - `before-after.json`: the before/after heading and slides.
   - `lab.json`: the 3D lab heading and its 3D models (title and model link).
   - `skills.json`: the skills heading and the tools in the moving ribbon (tick a tool's certificate for a red dot).
-  - `contact.json`: the contact heading and links.
+  - `contact.json`: the contact heading and the contact links (platform + link, in order).
 - `images/` holds images uploaded through Pages CMS, plus the Fab logo (`fab.svg`).
 - `videos/` holds the Showreel video uploaded through Pages CMS.
 - `index.html` contains the page structure and external library setup.
@@ -70,7 +70,8 @@ connection is needed for those resources.
   - `skills.js`: the tools ribbon.
   - `before-after.js`: the Before & After slide wheel and compare slider.
   - `showreel.js`: the Showreel video and its controls.
-  - `app.js`: starts everything and handles the language switch, header and contact links.
+  - `contact.js`: the contact icons and the email copy.
+  - `app.js`: starts everything and handles the language switch and header.
 - When `styles.css` or any `js/` file changes, bump the `?v=` value on its link in `index.html`
   (it is the same on every link) so browsers fetch the new file.
 - `favicon.svg` is the site icon. `favicon-32.png` and `apple-touch-icon.png`

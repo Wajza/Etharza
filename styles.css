@@ -121,7 +121,7 @@
       -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
       mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
     }
-    /* The ribbon is moved by initToolsRibbon() in js/app.js: it scrolls on its own,
+    /* The ribbon is moved by initToolsRibbon() in js/effects.js: it scrolls on its own,
        pauses on hover, and can be moved with the mouse wheel or by dragging */
     .tools-marquee-wrap {
       touch-action: pan-y; /* horizontal swipes move the ribbon, vertical swipes still scroll the page */
@@ -312,6 +312,9 @@
       -webkit-mask: var(--icon) center / contain no-repeat;
       mask: var(--icon) center / contain no-repeat;
     }
+    .brand-icon--wide {
+      width: 2.4rem;
+    }
     .contact-svg {
       width: 1.75rem;
       height: 1.75rem;
@@ -342,7 +345,7 @@
 
 /* ==================== SHOWREEL (SCROLL-GROW VIDEO) ====================
    Wide screens: the section is taller than the window and its stage sticks, so
-   js/app.js (initShowreel) can grow the video from a card to full size while
+   js/showreel.js (initShowreel) can grow the video from a card to full size while
    you scroll through it. .reel-section--static is the plain layout used on
    phones and with "reduce motion". */
 .reel-section {
@@ -503,7 +506,7 @@
 }
 
 /* Progress line on the video's bottom edge: a thin line, no handle. It thickens
-   on hover; click or drag anywhere on it to jump. --p (0..1) is set by js/app.js. */
+   on hover; click or drag anywhere on it to jump. --p (0..1) is set by js/showreel.js. */
 .reel-progress {
   position: absolute;
   z-index: 5;
@@ -593,7 +596,7 @@
 /* ==================== BEFORE / AFTER TABS WHEEL ====================
    The names slide under a fixed red box in the middle (.bd-wheel-mark); the
    one in the box is selected. --slot (width of one name) and --visible (how
-   many names show) are set by js/app.js (bdLayout). */
+   many names show) are set by js/before-after.js (bdLayout). */
 .bd-wheel {
   --slot: 150px;
   --visible: 5;

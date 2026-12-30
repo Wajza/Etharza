@@ -9,7 +9,7 @@
 // those files on GitHub, and GitHub Pages republishes the site, so every
 // change reaches every visitor.
 const CONTENT_SECTIONS = ['menu', 'hero', 'showreel', 'portfolio-filters', 'portfolio', 'before-after', 'lab', 'skills', 'contact'];
-let siteContent = { projects: [], filters: [], tools: [], labModels: [], site: { available: true, contact: {}, beforeAfter: [], showreelUrl: '', stats: [] } };
+let siteContent = { projects: [], filters: [], tools: [], labModels: [], contactLinks: [], site: { available: true, beforeAfter: [], showreelUrl: '', stats: [] } };
 
 function safeJsonParse(raw, fallback) {
   if (!raw || typeof raw !== 'string') return fallback;
@@ -53,12 +53,12 @@ async function loadSiteContent() {
     filters: list(sec['portfolio-filters']).filter((f) => f && f.id),
     tools: list(sec.skills.tools).filter((x) => x && x.name),
     labModels: list(sec.lab.models).filter((x) => x && x.model),
+    contactLinks: list(sec.contact.links).filter((x) => x && x.platform),
     site: {
       available: sec.hero.available !== false,
       showreelUrl: sec.showreel.videoFile || sec.showreel.videoUrl || '', // an uploaded file wins over the link
       stats: list(sec.hero.stats),
-      beforeAfter: list(sec['before-after'].slides),
-      contact: sec.contact.links || {}
+      beforeAfter: list(sec['before-after'].slides)
     }
   };
   if (failed.length) throw new Error(`Failed sections: ${failed.join(', ')}`);

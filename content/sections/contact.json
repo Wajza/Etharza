@@ -5,15 +5,42 @@
   "en": {
     "contactHeading": "Have a project in mind? Let’s visualize it."
   },
-  "links": {
-    "email": "ethaar.alzahrani@gmail.com",
-    "whatsapp": "966556635884",
-    "linkedin": "https://www.linkedin.com/in/ethar-alzahrani/",
-    "instagram": "https://instagram.com/ethaarza",
-    "x": "https://x.com/etharza",
-    "behance": "https://www.behance.net/ethaar",
-    "artstation": "https://www.artstation.com/ethar",
-    "fab": "https://www.fab.com/sellers/Etharza",
-    "linktree": "https://linktr.ee/etharza"
-  }
+  "links": [
+    {
+      "platform": "email",
+      "value": "ethaar.alzahrani@gmail.com"
+    },
+    {
+      "platform": "whatsapp",
+      "value": "966556635884"
+    },
+    {
+      "platform": "linkedin",
+      "value": "https://www.linkedin.com/in/ethar-alzahrani/"
+    },
+    {
+      "platform": "instagram",
+      "value": "https://instagram.com/ethaarza"
+    },
+    {
+      "platform": "x",
+      "value": "https://x.com/etharza"
+    },
+    {
+      "platform": "behance",
+      "value": "https://www.behance.net/ethaar"
+    },
+    {
+      "platform": "artstation",
+      "value": "https://www.artstation.com/ethar"
+    },
+    {
+      "platform": "fab",
+      "value": "https://www.fab.com/sellers/Etharza"
+    },
+    {
+      "platform": "linktree",
+      "value": "https://linktr.ee/etharza"
+    }
+  ]
 }

@@ -1,33 +1,5 @@
 // Starts the site: loads the content, switches the language, and wires up the
-// header and contact links. Loaded last; the other js/ files hold each section.
-
-// ==================== CONTACT LINKS ====================
-// From content/sections/contact.json. A link with no value is hidden.
-function applyContactLinks() {
-  const contact = siteContent.site.contact || {};
-  document.querySelectorAll('[data-contact]').forEach((a) => {
-    const key = a.dataset.contact;
-    let value = String(contact[key] || '').trim();
-    if (value && key === 'email') value = `mailto:${value.replace(/^mailto:/i, '')}`;
-    if (value && key === 'whatsapp' && !/^https?:/i.test(value)) value = `https://wa.me/${value.replace(/\D/g, '')}`;
-    if (value && !/^(https?:|mailto:)/i.test(value)) value = ''; // only real web or email links
-    a.classList.toggle('hidden', !value);
-    if (value) a.href = value;
-    if (key === 'email' && value) a.title = value.replace(/^mailto:/i, '');
-  });
-}
-
-// The email icon opens the email app and also copies the address, so visitors
-// without a default email app still get it.
-function initEmailCopy() {
-  document.getElementById('contactEmailLink')?.addEventListener('click', (e) => {
-    const address = e.currentTarget.getAttribute('href').replace(/^mailto:/i, '');
-    copyTextToClipboard(address).then(
-      () => showToast(t('emailCopied').replace('{email}', address)),
-      () => showToast(t('emailShown').replace('{email}', address))
-    );
-  });
-}
+// header. Loaded last; the other js/ files hold each section.
 
 // ==================== LANGUAGE ====================
 function applyLanguage(lang) {
@@ -104,7 +76,7 @@ async function initSite() {
     bdStartInMiddle();
     initShowreel();
     applyLanguage('ar');
-    applyContactLinks();
+    renderContactLinks();
     fetchSketchfabThumbs();
   } catch (err) {
     console.error('Site init error:', err);

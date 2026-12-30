@@ -313,15 +313,40 @@ content:
           - { name: contactHeading, label: Heading, type: string }
       - name: links
         label: Contact links
-        description: Leave a link empty to hide its icon.
+        description: One icon per link, in this order. Drag to reorder.
         type: object
+        list: true
         fields:
-          - { name: email, label: Email address, type: string }
-          - { name: whatsapp, label: WhatsApp number (with country code, digits only), type: string }
-          - { name: linkedin, label: LinkedIn link, type: string }
-          - { name: instagram, label: Instagram link, type: string }
-          - { name: x, label: X link, type: string }
-          - { name: behance, label: Behance link, type: string }
-          - { name: artstation, label: ArtStation link, type: string }
-          - { name: fab, label: Fab link, type: string }
-          - { name: linktree, label: Linktree link, type: string }
+          - name: platform
+            label: Platform
+            type: select
+            required: true
+            options:
+              values:
+                - { value: email, label: "Email (address)" }
+                - { value: whatsapp, label: "WhatsApp (number with country code, or link)" }
+                - { value: linkedin, label: "LinkedIn" }
+                - { value: instagram, label: "Instagram" }
+                - { value: x, label: "X" }
+                - { value: behance, label: "Behance" }
+                - { value: artstation, label: "ArtStation" }
+                - { value: fab, label: "Fab" }
+                - { value: linktree, label: "Linktree" }
+                - { value: youtube, label: "YouTube" }
+                - { value: tiktok, label: "TikTok" }
+                - { value: threads, label: "Threads" }
+                - { value: facebook, label: "Facebook" }
+                - { value: pinterest, label: "Pinterest" }
+                - { value: dribbble, label: "Dribbble" }
+                - { value: vimeo, label: "Vimeo" }
+                - { value: telegram, label: "Telegram" }
+                - { value: snapchat, label: "Snapchat" }
+                - { value: discord, label: "Discord" }
+                - { value: github, label: "GitHub" }
+                - { value: sketchfab, label: "Sketchfab" }
+                - { value: website, label: "Website (other link)" }
+          - name: value
+            label: Link
+            description: The full link (https://...). Email takes the address; WhatsApp can take the number.
+            type: string
+            required: true
