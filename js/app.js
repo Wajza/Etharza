@@ -1750,12 +1750,14 @@ f 154 139 141 156
     }
 
     // ==================== SHOWREEL (SCROLL-GROW VIDEO) ====================
-    // The video plays muted on its own while it is on screen. On wide screens the
+    // The video waits with a play button: it starts only when the visitor clicks it,
+    // plays once (no loop), and a click after it ends starts it again from the
+    // beginning. Scrolling away pauses it. On wide screens the
     // section is taller than the window and its stage sticks while you scroll
     // through it: the video grows from a card to full size as you scroll down,
     // holds, then shrinks again as you scroll away (and the reverse going up).
     // Phones and "reduce motion" get a plain 16:9 video instead.
-    const reel = { kind: '', el: null, muted: true, volume: 80, userPaused: false, inView: false };
+    const reel = { kind: '', el: null, muted: true, volume: 80, playing: false };
 
     function reelSource(url) {
       if (!url) return null;
@@ -1808,7 +1810,7 @@ f 154 139 141 156
         slider.setAttribute('aria-valuetext', `${v}%`);
         slider.setAttribute('aria-label', t('reelVolumeTitle'));
       }
-      document.getElementById('reelFrame')?.classList.toggle('is-paused', reel.userPaused && !!reel.el);
+      document.getElementById('reelFrame')?.classList.toggle('is-paused', !reel.playing && !!reel.el);
     }
 
     function initShowreel() {
@@ -1823,25 +1825,26 @@ f 154 139 141 156
       if (src) {
         reel.kind = src.kind;
         if (src.kind === 'file') {
-          media.innerHTML = `<video muted loop playsinline preload="metadata" src="${escapeHtml(src.src)}"></video>`;
+          media.innerHTML = `<video muted playsinline preload="metadata" src="${escapeHtml(src.src)}"></video>`;
         } else if (src.kind === 'youtube') {
-          const q = `autoplay=0&mute=1&loop=1&playlist=${src.id}&controls=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+          const q = `autoplay=0&mute=1&controls=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
           media.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${src.id}?${q}" title="Showreel" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1"></iframe>`;
         } else {
-          media.innerHTML = `<iframe src="https://player.vimeo.com/video/${src.id}?autoplay=0&muted=1&loop=1&controls=0&title=0&byline=0&portrait=0&dnt=1" title="Showreel" allow="autoplay; fullscreen; picture-in-picture" tabindex="-1"></iframe>`;
+          media.innerHTML = `<iframe src="https://player.vimeo.com/video/${src.id}?autoplay=0&muted=1&loop=0&controls=0&title=0&byline=0&portrait=0&dnt=1" title="Showreel" allow="autoplay; fullscreen; picture-in-picture" tabindex="-1"></iframe>`;
         }
         reel.el = media.firstElementChild;
         // Embedded players need a moment before they accept commands.
-        if (reel.kind !== 'file') reel.el.addEventListener('load', () => setTimeout(() => {
-          reelCommand('mute');
-          if (reel.inView && !reel.userPaused) reelCommand('play');
-        }, 400));
+        if (reel.kind !== 'file') reel.el.addEventListener('load', () => setTimeout(() => reelCommand('mute'), 400));
+        // Played to the end: show the play button again (the next click starts over).
+        if (reel.kind === 'file') reel.el.addEventListener('ended', () => { reel.playing = false; updateReelLabels(); });
 
-        // Play only while the section is on screen.
+        // Scrolling away pauses it; it does not start again on its own.
         new IntersectionObserver(([entry]) => {
-          reel.inView = entry.isIntersecting;
-          if (reel.inView && !reel.userPaused) reelCommand('play');
-          else reelCommand('pause');
+          if (!entry.isIntersecting && reel.playing) {
+            reel.playing = false;
+            reelCommand('pause');
+            updateReelLabels();
+          }
         }, { threshold: 0.15 }).observe(frame);
       }
 
@@ -1849,13 +1852,13 @@ f 154 139 141 156
       const toggleSound = () => {
         reel.muted = !reel.muted;
         reelCommand(reel.muted ? 'mute' : 'unmute');
-        if (!reel.muted && reel.userPaused) { reel.userPaused = false; reelCommand('play'); }
         updateReelLabels();
       };
       document.getElementById('reelSoundBtn')?.addEventListener('click', toggleSound);
 
       // The sound panel sits on the video. Mouse: it shows on hover (CSS).
-      // Touch: the first tap shows it for a few seconds; a tap while it shows pauses/plays.
+      // Touch: a tap on a stopped video plays it; while it plays, the first tap shows
+      // the panel for a few seconds and a tap while it shows pauses it.
       const volUi = document.getElementById('reelVolUi');
       let uiTimer = 0;
       const showUi = () => {
@@ -1866,16 +1869,17 @@ f 154 139 141 156
       let lastPointer = 'mouse';
       frame.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType; });
       volUi?.addEventListener('click', (e) => e.stopPropagation());
-      // Clicking the video pauses it; clicking again plays it.
+      // Clicking the video plays it; clicking again pauses it. After the end,
+      // play() on a finished video starts it from the beginning.
       frame.addEventListener('click', () => {
         if (lastPointer === 'touch') {
           const wasShown = frame.classList.contains('ui-on');
           showUi();
-          if (!wasShown) return;
+          if (reel.playing && !wasShown) return;
         }
         if (!reel.el) return;
-        reel.userPaused = !reel.userPaused;
-        reelCommand(reel.userPaused ? 'pause' : 'play');
+        reel.playing = !reel.playing;
+        reelCommand(reel.playing ? 'play' : 'pause');
         updateReelLabels();
       });
 
@@ -1889,7 +1893,6 @@ f 154 139 141 156
           reel.volume = v;
           reel.muted = false;
           reelCommand('volume');
-          if (reel.userPaused) { reel.userPaused = false; reelCommand('play'); }
         }
         updateReelLabels();
       };
