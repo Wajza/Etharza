@@ -305,7 +305,8 @@ function updateFrameVisibility() {
   const mode = FRAME_MODES[currentFrameMode];
   outerWireCube.visible = mode.cube;
   outerRingGroup.visible = mode.ring;
-  btn.innerHTML = `${SVG_ICONS[mode.key]}<span>${escapeHtml(t(mode.key))}</span>`;
+  btn.innerHTML = `${SVG_ICONS[mode.key]}<span class="hud-label">${escapeHtml(t(mode.key))}</span>`;
+  btn.setAttribute('aria-label', t(mode.key));
 }
 
 function initHero3D() {

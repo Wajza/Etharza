@@ -723,3 +723,38 @@ html[dir="rtl"] .bd-arrow svg {
   background: var(--dot);
   box-shadow: 0 0 8px var(--dot);
 }
+
+/* Phones: the 3D controls fit on one row above the model. The lighting and
+   frame buttons show only their icons (the name is in their tooltip). */
+@media (max-width: 639px) {
+  #hero3dHud {
+    flex-wrap: nowrap;
+  }
+  #hero3dHud .hud-label {
+    display: none;
+  }
+  #hero3dHud .wf-mode-btn {
+    padding-left: 0.45rem;
+    padding-right: 0.45rem;
+  }
+}
+/* Very narrow phones (under 380px): use the full width and tighter buttons. */
+@media (max-width: 379px) {
+  #hero3dHud {
+    left: 0;
+    right: 0;
+    gap: 0.25rem;
+  }
+  #hero3dHud > div {
+    gap: 0.25rem;
+  }
+  #hero3dHud .wf-mode-btn {
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+  }
+  #heroLightPanelBtn,
+  #heroFrameToggle {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}
