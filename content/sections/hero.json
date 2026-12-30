@@ -1,5 +1,5 @@
 {
-  "available": true,
+  "available": false,
   "ar": {
     "heroBadge": "متاحة",
     "heroBadgeBusy": "غير متاحة",
@@ -48,12 +48,6 @@
       "suffix": "+",
       "labelAr": "برامج وأدوات",
       "labelEn": "Programs & Tools"
-    },
-    {
-      "number": 4,
-      "suffix": "ل",
-      "labelAr": "ث",
-      "labelEn": "d"
     }
   ]
 }
