@@ -628,42 +628,96 @@
   z-index: 2;
   pointer-events: none;
 }
-.reel-controls {
+/* Sound panel on the video: a see-through column with a vertical volume bar
+   (top = loudest, bottom = mute) and the speaker button under it. It shows on
+   hover, on keyboard focus, or after a tap on touch screens (.ui-on). --ix/--iy
+   come from the scroll animation so it stays inside the visible part of the card. */
+.reel-vol-ui {
   position: absolute;
-  z-index: 3;
+  z-index: 4;
+  bottom: calc(var(--iy, 0px) + 14px);
+  inset-inline-end: calc(var(--ix, 0px) + 14px);
   display: flex;
-  gap: 8px;
-}
-.reel-pill {
-  display: inline-flex;
+  flex-direction: column;
   align-items: center;
   gap: 8px;
-  height: 38px;
-  padding: 0 16px 0 13px;
-  background: #1c1c20;
+  padding: 14px 6px 6px;
+  background: rgba(10, 10, 12, 0.38);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #e4e4e7;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
-}
-.reel-pill:hover {
-  background: #2a2a30;
-}
-.reel-pill svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
-}
-/* Sound: speaker icon (mute / unmute) with the volume slider beside it */
-.reel-sound {
-  gap: 10px;
-  padding: 0 14px 0 6px;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   cursor: default;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.25s, transform 0.25s, visibility 0s 0.25s;
 }
-.reel-sound:hover {
-  background: #1c1c20;
+.reel-frame.ui-on .reel-vol-ui,
+.reel-vol-ui:focus-within {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.25s, transform 0.25s, visibility 0s;
+}
+@media (hover: hover) {
+  .reel-frame:hover .reel-vol-ui {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.25s, transform 0.25s, visibility 0s;
+  }
+}
+.reel-vslider {
+  position: relative;
+  width: 30px;
+  height: 120px;
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+}
+.reel-vslider-track {
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  bottom: 7px;
+  width: 4px;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.22);
+}
+.reel-vslider-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--vol, 0%);
+  background: #C00000;
+}
+.reel-vslider-thumb {
+  position: absolute;
+  left: 50%;
+  bottom: calc(7px + (100% - 14px) * var(--v, 0));
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%, 50%);
+  background: #fff;
+  border: 2px solid #C00000;
+  transition: transform 0.15s;
+}
+.reel-vslider:hover .reel-vslider-thumb,
+.reel-vslider:active .reel-vslider-thumb {
+  transform: translate(-50%, 50%) scale(1.15);
+}
+.reel-section--static .reel-vol-ui {
+  bottom: 10px;
+  inset-inline-end: 10px;
+  padding-top: 10px;
+}
+.reel-section--static .reel-vslider {
+  height: 80px;
+}
+.reel-vslider:focus-visible {
+  outline: 2px solid #80CCFF;
+  outline-offset: 2px;
 }
 .reel-sound-btn {
   display: inline-flex;
@@ -730,8 +784,7 @@
   max-width: 64rem;
   margin: 0 auto;
 }
-.reel-section--static .reel-head,
-.reel-section--static .reel-controls {
+.reel-section--static .reel-head {
   position: static;
 }
 .reel-section--static .reel-head {
@@ -742,39 +795,4 @@
   width: 100%;
   aspect-ratio: 16 / 9;
 }
-.reel-section--static .reel-controls {
-  justify-content: flex-end;
-  margin-top: 0.75rem;
-}
 
-/* Volume slider (fills crimson up to the volume) */
-#reelVolume {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 110px;
-  height: 4px;
-  margin: 0;
-  background: linear-gradient(to right, #C00000 var(--fill, 0%), rgba(255, 255, 255, 0.2) var(--fill, 0%));
-  outline: none;
-  cursor: pointer;
-}
-#reelVolume::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 14px;
-  height: 14px;
-  background: #fff;
-  border: 2px solid #C00000;
-  cursor: pointer;
-}
-#reelVolume::-moz-range-thumb {
-  width: 12px;
-  height: 12px;
-  background: #fff;
-  border: 2px solid #C00000;
-  cursor: pointer;
-}
-#reelVolume:focus-visible {
-  outline: 2px solid #80CCFF;
-  outline-offset: 4px;
-}

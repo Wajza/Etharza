@@ -291,5 +291,5 @@ content:
           - { name: x, label: X link, type: string }
           - { name: behance, label: Behance link, type: string }
           - { name: artstation, label: ArtStation link, type: string }
-          - { name: sketchfab, label: Sketchfab link, type: string }
+          - { name: fab, label: Fab link, type: string }
           - { name: linktree, label: Linktree link, type: string }

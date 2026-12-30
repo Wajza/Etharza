@@ -1801,8 +1801,12 @@ f 154 139 141 156
       }
       const slider = document.getElementById('reelVolume');
       if (slider) {
-        slider.value = reel.muted ? 0 : reel.volume;
-        slider.style.setProperty('--fill', `${slider.value}%`);
+        const v = reel.muted ? 0 : reel.volume;
+        slider.style.setProperty('--vol', `${v}%`);
+        slider.style.setProperty('--v', String(v / 100));
+        slider.setAttribute('aria-valuenow', String(v));
+        slider.setAttribute('aria-valuetext', `${v}%`);
+        slider.setAttribute('aria-label', t('reelVolumeTitle'));
       }
       document.getElementById('reelFrame')?.classList.toggle('is-paused', reel.userPaused && !!reel.el);
     }
@@ -1812,7 +1816,6 @@ f 154 139 141 156
       const frame = document.getElementById('reelFrame');
       const media = document.getElementById('reelMedia');
       const head = document.getElementById('reelHead');
-      const controls = document.getElementById('reelControls');
       if (!section || !frame || !media) return;
 
       // ---- video ----
@@ -1842,7 +1845,7 @@ f 154 139 141 156
         }, { threshold: 0.15 }).observe(frame);
       }
 
-      // ---- sound & pause controls (under the video) ----
+      // ---- sound & pause controls (on the video) ----
       const toggleSound = () => {
         reel.muted = !reel.muted;
         reelCommand(reel.muted ? 'mute' : 'unmute');
@@ -1850,16 +1853,35 @@ f 154 139 141 156
         updateReelLabels();
       };
       document.getElementById('reelSoundBtn')?.addEventListener('click', toggleSound);
+
+      // The sound panel sits on the video. Mouse: it shows on hover (CSS).
+      // Touch: the first tap shows it for a few seconds; a tap while it shows pauses/plays.
+      const volUi = document.getElementById('reelVolUi');
+      let uiTimer = 0;
+      const showUi = () => {
+        frame.classList.add('ui-on');
+        clearTimeout(uiTimer);
+        uiTimer = setTimeout(() => frame.classList.remove('ui-on'), 3000);
+      };
+      let lastPointer = 'mouse';
+      frame.addEventListener('pointerdown', (e) => { lastPointer = e.pointerType; });
+      volUi?.addEventListener('click', (e) => e.stopPropagation());
       // Clicking the video pauses it; clicking again plays it.
       frame.addEventListener('click', () => {
+        if (lastPointer === 'touch') {
+          const wasShown = frame.classList.contains('ui-on');
+          showUi();
+          if (!wasShown) return;
+        }
         if (!reel.el) return;
         reel.userPaused = !reel.userPaused;
         reelCommand(reel.userPaused ? 'pause' : 'play');
         updateReelLabels();
       });
-      // Volume slider: 0 mutes; any other value unmutes at that volume.
-      document.getElementById('reelVolume')?.addEventListener('input', (e) => {
-        const v = Number(e.target.value);
+
+      // Vertical volume bar: top = 100, bottom = mute. 0 mutes; any other value unmutes.
+      const setVolume = (v) => {
+        v = Math.round(Math.min(100, Math.max(0, v)));
         if (v === 0) {
           reel.muted = true;
           reelCommand('mute');
@@ -1870,7 +1892,34 @@ f 154 139 141 156
           if (reel.userPaused) { reel.userPaused = false; reelCommand('play'); }
         }
         updateReelLabels();
-      });
+      };
+      const slider = document.getElementById('reelVolume');
+      if (slider) {
+        const fromPointer = (e) => {
+          // The ends are 7px in (half the thumb), so the very bottom is a clean mute and the top is 100.
+          const r = slider.getBoundingClientRect();
+          setVolume((r.bottom - 7 - e.clientY) / (r.height - 14) * 100);
+        };
+        slider.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          slider.setPointerCapture(e.pointerId);
+          slider.focus({ preventScroll: true });
+          fromPointer(e);
+          showUi();
+        });
+        slider.addEventListener('pointermove', (e) => {
+          if (slider.hasPointerCapture(e.pointerId)) { fromPointer(e); showUi(); }
+        });
+        slider.addEventListener('keydown', (e) => {
+          const cur = reel.muted ? 0 : reel.volume;
+          const steps = { ArrowUp: 10, ArrowRight: 10, PageUp: 10, ArrowDown: -10, ArrowLeft: -10, PageDown: -10 };
+          if (e.key in steps) setVolume(cur + steps[e.key]);
+          else if (e.key === 'Home') setVolume(0);
+          else if (e.key === 'End') setVolume(100);
+          else return;
+          e.preventDefault();
+        });
+      }
       updateReelLabels();
 
       // ---- scroll-grow animation ----
@@ -1880,7 +1929,7 @@ f 154 139 141 156
       const ease = (v) => v * v * (3 - 2 * v); // smoothstep
       const CARD = 0.62;      // card size at the start, as a share of full size
       const TOP_SPACE = 104;  // keep the full-size video below the floating top menu
-      const RESERVE = 72;     // room under the video for the buttons
+      const RESERVE = 40;     // space kept under the full-size video
       const GUTTER = 32;      // space at the screen sides when full size
       let frameReq = 0;
 
@@ -1889,7 +1938,7 @@ f 154 139 141 156
         const animated = wide.matches && !reduce.matches;
         section.classList.toggle('reel-section--static', !animated);
         if (!animated) {
-          [frame, media, head, controls].forEach((el) => el && el.removeAttribute('style'));
+          [frame, media, head].forEach((el) => el && el.removeAttribute('style'));
           return;
         }
         const vw = document.documentElement.clientWidth;
@@ -1909,7 +1958,7 @@ f 154 139 141 156
         const scale = CARD + (1 - CARD) * p;
         const ix = fw * (1 - scale) / 2;
         const iy = fh * (1 - scale) / 2;
-        frame.style.cssText = `top:${top}px;left:${left}px;width:${fw}px;height:${fh}px;clip-path:inset(${iy}px ${ix}px ${iy}px ${ix}px);`;
+        frame.style.cssText = `top:${top}px;left:${left}px;width:${fw}px;height:${fh}px;clip-path:inset(${iy}px ${ix}px ${iy}px ${ix}px);--ix:${ix}px;--iy:${iy}px;`;
         media.style.transform = `scale(${0.74 + 0.26 * p})`;
 
         // Heading sits above the card's start corner and fades as the video fills the frame.
@@ -1917,11 +1966,6 @@ f 154 139 141 156
         if (head) {
           const hx = rtl ? (vw - (left + fw - ix)) : (left + ix);
           head.style.cssText = `top:${Math.max(16, top + iy - head.offsetHeight - 14)}px;${rtl ? 'right' : 'left'}:${hx}px;opacity:${clamp01(1 - p * 1.6)};`;
-        }
-        // Buttons sit under the card's end corner.
-        if (controls) {
-          const cx = rtl ? (left + ix) : (vw - (left + fw - ix));
-          controls.style.cssText = `top:${top + fh - iy + 14}px;${rtl ? 'left' : 'right'}:${cx}px;`;
         }
       };
       const schedule = () => { if (!frameReq) frameReq = requestAnimationFrame(layout); };

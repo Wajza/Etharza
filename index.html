@@ -314,15 +314,16 @@
         <div class="reel-paused-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"></path></svg>
         </div>
-      </div>
-
-      <div class="reel-controls" id="reelControls">
-        <div class="reel-pill reel-sound">
+        <!-- Sound: shows on hover (or a tap on phones). Top of the bar = loudest, bottom = mute. -->
+        <div class="reel-vol-ui" id="reelVolUi">
+          <div class="reel-vslider" id="reelVolume" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i18n-title="reelVolumeTitle" title="Volume" aria-label="Volume">
+            <div class="reel-vslider-track"><div class="reel-vslider-fill"></div></div>
+            <div class="reel-vslider-thumb"></div>
+          </div>
           <button type="button" id="reelSoundBtn" class="reel-sound-btn" aria-pressed="false" title="Sound off" aria-label="Sound off">
             <svg class="reel-ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"></path><path d="M16 9.5l5 5M21 9.5l-5 5"></path></svg>
             <svg class="reel-ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"></path><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"></path></svg>
           </button>
-          <input type="range" id="reelVolume" min="0" max="100" step="1" value="0" dir="ltr" data-i18n-title="reelVolumeTitle" title="Volume" aria-label="Volume">
         </div>
       </div>
     </div>
@@ -699,8 +700,8 @@
         <a href="https://www.artstation.com/ethar" data-contact="artstation" target="_blank" rel="noopener noreferrer" class="contact-tile" aria-label="ArtStation" title="ArtStation">
           <span class="contact-icon"><span class="brand-icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13/icons/artstation.svg')"></span></span>
         </a>
-        <a href="https://sketchfab.com/etharza" data-contact="sketchfab" target="_blank" rel="noopener noreferrer" class="contact-tile" aria-label="Sketchfab" title="Sketchfab">
-          <span class="contact-icon"><span class="brand-icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13/icons/sketchfab.svg')"></span></span>
+        <a href="https://www.fab.com/sellers/Etharza" data-contact="fab" target="_blank" rel="noopener noreferrer" class="contact-tile" aria-label="Fab" title="Fab">
+          <span class="contact-icon"><span class="brand-icon" style="--icon: url('images/fab.svg'); width: 2.4rem;"></span></span>
         </a>
         <a href="https://linktr.ee/etharza" data-contact="linktree" target="_blank" rel="noopener noreferrer" class="contact-tile" aria-label="Linktree" title="Linktree">
           <span class="contact-icon"><span class="brand-icon" style="--icon: url('https://cdn.jsdelivr.net/npm/simple-icons@13/icons/linktree.svg')"></span></span>
