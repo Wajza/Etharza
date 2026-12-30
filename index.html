@@ -44,12 +44,12 @@
 
   <link rel="stylesheet" href="styles.css" data-export-inline="styles">
 </head>
-<body class="bg-arch-grid antialiased selection:bg-crimson selection:text-white text-edit-mode">
+<body class="bg-arch-grid antialiased selection:bg-crimson selection:text-white">
 
   <!-- Interactive Zero-Lag Cursor Ambient Glow / Shadow -->
   <div id="cursorGlow" aria-hidden="true" style="transform: translate3d(961px, 373px, 0px); opacity: 1;"></div>
   <!-- Subtle Sky-Blue (#80CCFF) Mouse Sparks Canvas -->
-  <canvas id="cursorSparksCanvas" aria-hidden="true" width="1832" height="934"></canvas>
+  <canvas id="cursorSparksCanvas" aria-hidden="true"></canvas>
 
   <!-- ==================== TOP FLOATING HEADER NAVIGATION (SHARP EDGES) ==================== -->
   <header class="fixed top-4 inset-x-4 sm:inset-x-6 z-50 hidden lg:block">
@@ -76,26 +76,26 @@
 
       <!-- Horizontal Navigation Links (Sharp & Kinetic Hover) -->
       <nav class="flex items-center gap-6 text-sm font-medium">
-        <a href="#home" class="rp-link py-1" data-i18n="navHome" data-edit-id="navHome" data-editable-text="true" contenteditable="true" data-bound-edit="1">الرئيسية</a>
-        <a href="#work" class="rp-link py-1" data-i18n="navWork" data-edit-id="navWork" data-editable-text="true" contenteditable="true" data-bound-edit="1">معرض الأعمال</a>
-        <a href="#breakdown" class="rp-link py-1" data-i18n="navBreakdown" data-edit-id="navBreakdown" data-editable-text="true" contenteditable="true" data-bound-edit="1">قبل وبعد</a>
+        <a href="#home" class="rp-link py-1" data-i18n="navHome" data-edit-id="navHome" data-editable-text="true">الرئيسية</a>
+        <a href="#work" class="rp-link py-1" data-i18n="navWork" data-edit-id="navWork" data-editable-text="true">معرض الأعمال</a>
+        <a href="#breakdown" class="rp-link py-1" data-i18n="navBreakdown" data-edit-id="navBreakdown" data-editable-text="true">قبل وبعد</a>
         <a href="#lab3d" class="rp-link py-1 flex items-center gap-2">
           <span class="w-1.5 h-1.5 bg-crimson"></span>
-          <span data-i18n="navLab" data-edit-id="navLab" data-editable-text="true" contenteditable="true" data-bound-edit="1">مختبر 3D</span>
+          <span data-i18n="navLab" data-edit-id="navLab" data-editable-text="true">مختبر 3D</span>
         </a>
-        <a href="#skills" class="rp-link py-1" data-i18n="navSkills" data-edit-id="navSkills" data-editable-text="true" contenteditable="true" data-bound-edit="1">المهارات</a>
-        <a href="#contact" class="rp-link py-1" data-i18n="navContact" data-edit-id="navContact" data-editable-text="true" contenteditable="true" data-bound-edit="1">تواصل معي</a>
+        <a href="#skills" class="rp-link py-1" data-i18n="navSkills" data-edit-id="navSkills" data-editable-text="true">المهارات</a>
+        <a href="#contact" class="rp-link py-1" data-i18n="navContact" data-edit-id="navContact" data-editable-text="true">تواصل معي</a>
       </nav>
 
       <!-- Header Tools (Dark Mode Only) -->
       <div class="flex items-center gap-2 shrink-0">
         <button id="navShowreelBtn" class="flex items-center justify-center gap-1.5 px-3.5 py-2 btn-red-outline text-white text-xs font-bold transition-all cursor-pointer">
           <svg class="w-3.5 h-3.5 icon-red" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-          <span data-i18n="btnShowreel" data-edit-id="btnShowreel" data-editable-text="true" contenteditable="true" data-bound-edit="1">Showreel</span>
+          <span data-i18n="btnShowreel" data-edit-id="btnShowreel" data-editable-text="true">Showreel</span>
         </button>
         <button id="langToggleBtn" class="flex items-center justify-center px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-display font-semibold text-zinc-200 cursor-pointer">EN</button>
         <button id="navTypoBtn" class="owner-edit-control flex items-center justify-center px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-display font-bold text-crimson cursor-pointer" title="التباعد">Aa</button>
-        <button id="navTextEditBtn" class="owner-edit-control flex items-center justify-center px-3 py-2 btn-red-outline text-xs font-bold text-white cursor-pointer bg-crimson" title="تعديل النصوص والألوان">
+        <button id="navTextEditBtn" class="owner-edit-control flex items-center justify-center px-3 py-2 btn-red-outline text-xs font-bold text-white cursor-pointer" title="تعديل النصوص والألوان">
           <svg class="w-3.5 h-3.5 icon-red" viewBox="0 0 24 24"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"></path></svg>
         </button>
       </div>
@@ -121,11 +121,11 @@
 
   <!-- Mobile Dropdown -->
   <div id="mobileMenu" class="hidden lg:hidden fixed top-14 inset-x-0 z-50 bg-[#141416] border-b border-white/10 p-4 space-y-2 shadow-2xl">
-    <a href="#work" class="mobile-nav-link block px-4 py-2.5 hover:bg-white/5 text-zinc-200 font-medium" data-i18n="navWork" data-edit-id="navWork" data-editable-text="true" contenteditable="true" data-bound-edit="1">معرض الأعمال</a>
-    <a href="#breakdown" class="mobile-nav-link block px-4 py-2.5 hover:bg-white/5 text-zinc-200 font-medium" data-i18n="navBreakdown" data-edit-id="navBreakdown" data-editable-text="true" contenteditable="true" data-bound-edit="1">قبل وبعد</a>
-    <a href="#lab3d" class="mobile-nav-link block px-4 py-2.5 hover:bg-white/5 text-zinc-200 font-medium" data-i18n="navLab" data-edit-id="navLab" data-editable-text="true" contenteditable="true" data-bound-edit="1">مختبر 3D</a>
-    <a href="#skills" class="mobile-nav-link block px-4 py-2.5 hover:bg-white/5 text-zinc-200 font-medium" data-i18n="navSkills" data-edit-id="navSkills" data-editable-text="true" contenteditable="true" data-bound-edit="1">المهارات</a>
-    <a href="#contact" class="mobile-nav-link block px-4 py-2.5 hover:bg-white/5 text-zinc-200 font-medium" data-i18n="navContact" data-edit-id="navContact" data-editable-text="true" contenteditable="true" data-bound-edit="1">تواصل معي</a>
+    <a href="#work" class="mobile-nav-link block px-4 py-2.5 hover:bg-white/5 text-zinc-200 font-medium" data-i18n="navWork" data-edit-id="navWork" data-editable-text="true">معرض الأعمال</a>
+    <a href="#breakdown" class="mobile-nav-link block px-4 py-2.5 hover:bg-white/5 text-zinc-200 font-medium" data-i18n="navBreakdown" data-edit-id="navBreakdown" data-editable-text="true">قبل وبعد</a>
+    <a href="#lab3d" class="mobile-nav-link block px-4 py-2.5 hover:bg-white/5 text-zinc-200 font-medium" data-i18n="navLab" data-edit-id="navLab" data-editable-text="true">مختبر 3D</a>
+    <a href="#skills" class="mobile-nav-link block px-4 py-2.5 hover:bg-white/5 text-zinc-200 font-medium" data-i18n="navSkills" data-edit-id="navSkills" data-editable-text="true">المهارات</a>
+    <a href="#contact" class="mobile-nav-link block px-4 py-2.5 hover:bg-white/5 text-zinc-200 font-medium" data-i18n="navContact" data-edit-id="navContact" data-editable-text="true">تواصل معي</a>
   </div>
 
   <!-- ==================== HERO SECTION ==================== -->
@@ -141,11 +141,11 @@
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
           </span>
-          <span data-i18n="heroBadge" data-edit-id="heroBadge" data-editable-text="true" contenteditable="true" data-bound-edit="1" class="active-color-target">متاحة لمشاريع التصميم 2D &amp; 3D وتصميم المنتجات والبوثات والهويات — الدمام</span>
+          <span data-i18n="heroBadge" data-edit-id="heroBadge" data-editable-text="true">متاحة لمشاريع التصميم 2D &amp; 3D وتصميم المنتجات والبوثات والهويات — الدمام</span>
         </div>
 
         <div class="space-y-2">
-          <p class="font-display text-crimson font-bold tracking-[0.22em] text-xs sm:text-sm uppercase" data-i18n="heroSubtitle" data-edit-id="heroSubtitle" data-editable-text="true" contenteditable="true" data-bound-edit="1">PORTFOLIO • 2D &amp; 3D VISUAL ARTIST</p>
+          <p class="font-display text-crimson font-bold tracking-[0.22em] text-xs sm:text-sm uppercase" data-i18n="heroSubtitle" data-edit-id="heroSubtitle" data-editable-text="true">PORTFOLIO • 2D &amp; 3D VISUAL ARTIST</p>
 
           <!-- Medium-Weight Hero Name with Moving Thin Outer Sky-Blue Stroke Only (Zero Inner Intersections) -->
           <div id="heroNameStage" class="hero-name-stage">
@@ -187,25 +187,25 @@
             </svg>
 
             <!-- Direct Editable H1 (Shown Automatically in Text-Edit Mode, Bold Weight) -->
-            <h1 id="heroNameEditable" class="flex-wrap gap-x-3 text-4xl sm:text-5xl lg:text-[62px] font-black tracking-tight leading-[1.16] text-paper" data-edit-id="txt_14" data-editable-text="true" contenteditable="true" data-bound-edit="1">
-              <span id="heroFirstSpan" data-i18n="heroFirst" data-edit-id="heroFirst" data-editable-text="true" contenteditable="true" data-bound-edit="1">إيثار</span>
-              <span id="heroLastSpan" data-i18n="heroLast" data-edit-id="heroLast" data-editable-text="true" contenteditable="true" data-bound-edit="1">الزهراني</span>
+            <h1 id="heroNameEditable" class="flex-wrap gap-x-3 text-4xl sm:text-5xl lg:text-[62px] font-black tracking-tight leading-[1.16] text-paper" data-edit-id="txt_14" data-editable-text="true">
+              <span id="heroFirstSpan" data-i18n="heroFirst" data-edit-id="heroFirst" data-editable-text="true">إيثار</span>
+              <span id="heroLastSpan" data-i18n="heroLast" data-edit-id="heroLast" data-editable-text="true">الزهراني</span>
             </h1>
           </div>
         </div>
 
-        <p class="text-base sm:text-lg text-zinc-300/90 leading-relaxed max-w-xl" data-i18n="heroBio" data-edit-id="heroBio" data-editable-text="true" contenteditable="true" data-bound-edit="1">متخصصة في تصميم الأعمال ثنائية وثلاثية الأبعاد ومتمكنة في مجال الذكاء الاصطناعي، أعمل على تحويل الأفكار إلى تجربة بصرية مدروسة</p>
+        <p class="text-base sm:text-lg text-zinc-300/90 leading-relaxed max-w-xl" data-i18n="heroBio" data-edit-id="heroBio" data-editable-text="true">متخصصة في تصميم الأعمال ثنائية وثلاثية الأبعاد ومتمكنة في مجال الذكاء الاصطناعي، أعمل على تحويل الأفكار إلى تجربة بصرية مدروسة</p>
 
         <div class="flex flex-wrap items-center gap-3.5 pt-2">
           <a href="#work" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-crimson hover:bg-crimsonGlow text-white font-bold text-sm sm:text-base transition-all crimson-shadow hover:-translate-y-0.5">
-            <span data-i18n="ctaExplore" data-edit-id="ctaExplore" data-editable-text="true" contenteditable="true" data-bound-edit="1">استكشف أعمالي</span>
+            <span data-i18n="ctaExplore" data-edit-id="ctaExplore" data-editable-text="true">استكشف أعمالي</span>
             <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
           </a>
           <button id="heroShowreelBtn" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl btn-red-outline text-white font-semibold text-sm sm:text-base transition-all hover:-translate-y-0.5 cursor-pointer">
             <span class="w-7 h-7 rounded-full bg-crimson/20 flex items-center justify-center">
               <svg class="w-3.5 h-3.5 icon-red" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
             </span>
-            <span data-i18n="ctaReel" data-edit-id="ctaReel" data-editable-text="true" contenteditable="true" data-bound-edit="1">&nbsp;Showreel</span>
+            <span data-i18n="ctaReel" data-edit-id="ctaReel" data-editable-text="true">&nbsp;Showreel</span>
           </button>
         </div>
 
@@ -213,19 +213,19 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/10">
           <div>
             <div class="font-display text-2xl sm:text-3xl font-black text-white"><span>6</span><span class="text-crimson">+</span></div>
-            <div class="text-xs text-zinc-400 mt-0.5" data-i18n="statDomains" data-edit-id="statDomains" data-editable-text="true" contenteditable="true" data-bound-edit="1">تخصصات بصرية</div>
+            <div class="text-xs text-zinc-400 mt-0.5" data-i18n="statDomains" data-edit-id="statDomains" data-editable-text="true">تخصصات بصرية</div>
           </div>
           <div>
             <div class="font-display text-2xl sm:text-3xl font-black text-white"><span>14</span><span class="text-crimson">+</span></div>
-            <div class="text-xs text-zinc-400 mt-0.5" data-i18n="statTools" data-edit-id="statTools" data-editable-text="true" contenteditable="true" data-bound-edit="1">برامج</div>
+            <div class="text-xs text-zinc-400 mt-0.5" data-i18n="statTools" data-edit-id="statTools" data-editable-text="true">برامج</div>
           </div>
           <div>
             <div class="font-display text-2xl sm:text-3xl font-black text-white"><span>3</span><span class="text-crimson">x</span></div>
-            <div class="text-xs text-zinc-400 mt-0.5" data-i18n="statAdobe" data-edit-id="statAdobe" data-editable-text="true" contenteditable="true" data-bound-edit="1">شهادات Adobe Certified</div>
+            <div class="text-xs text-zinc-400 mt-0.5" data-i18n="statAdobe" data-edit-id="statAdobe" data-editable-text="true">شهادات Adobe Certified</div>
           </div>
           <div>
             <div class="font-display text-2xl sm:text-3xl font-black text-white"><span>5</span><span class="text-crimson">+</span></div>
-            <div class="text-xs text-zinc-400 mt-0.5" data-i18n="statExperience" data-edit-id="statExperience" data-editable-text="true" contenteditable="true" data-bound-edit="1">سنوات من الخبرة</div>
+            <div class="text-xs text-zinc-400 mt-0.5" data-i18n="statExperience" data-edit-id="statExperience" data-editable-text="true">سنوات من الخبرة</div>
           </div>
         </div>
       </div>
@@ -248,7 +248,7 @@
                   <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
                   <line x1="12" y1="22.08" x2="12" y2="12"></line>
                 </svg>
-                <span data-i18n="uploadGlbBtn" data-edit-id="uploadGlbBtn" data-editable-text="true" contenteditable="true" data-bound-edit="1">إضافة مجسم GLB</span>
+                <span data-i18n="uploadGlbBtn" data-edit-id="uploadGlbBtn" data-editable-text="true">إضافة مجسم GLB</span>
                 <input id="heroGlbInput" type="file" accept=".glb,.gltf" class="hidden">
               </label>
               <!-- Reset to Real EZ Logo -->
@@ -347,17 +347,17 @@
               <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
               <line x1="12" y1="22.08" x2="12" y2="12"></line>
             </svg>
-            <p class="text-white font-bold text-lg keep-white-text" data-edit-id="txt_25" data-editable-text="true" contenteditable="true" data-bound-edit="1">أفلتي ملف المجسم (.GLB / .GLTF) هنا</p>
-            <p class="text-xs text-zinc-300 mt-1 keep-white-text" data-edit-id="txt_26" data-editable-text="true" contenteditable="true" data-bound-edit="1">سيدور تلقائياً داخل المكعب والحلقة السماوية مع دعم الكواد والتراينقلز</p>
+            <p class="text-white font-bold text-lg keep-white-text" data-edit-id="txt_25" data-editable-text="true">أفلتي ملف المجسم (.GLB / .GLTF) هنا</p>
+            <p class="text-xs text-zinc-300 mt-1 keep-white-text" data-edit-id="txt_26" data-editable-text="true">سيدور تلقائياً داخل المكعب والحلقة السماوية مع دعم الكواد والتراينقلز</p>
           </div>
 
           <!-- Three.js Canvas Container -->
-          <div id="heroCanvasContainer" class="w-full h-full cursor-grab active:cursor-grabbing"><canvas width="744" height="744" style="display: block; width: 558px; height: 558px;"></canvas></div>
+          <div id="heroCanvasContainer" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
 
           <!-- Bottom Telemetry Bar -->
           <div class="absolute bottom-3.5 inset-x-3.5 z-20 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] pointer-events-none">
-            <span class="px-2.5 py-1 rounded-lg bg-black/75 border border-white/10 text-zinc-300 keep-white-text" data-i18n="dragHint" data-edit-id="dragHint" data-editable-text="true" contenteditable="true" data-bound-edit="1">اسحب 360° • عجلة الماوس للتكبير • أو اسحب ملف GLB وأفلته هنا</span>
-            <span id="heroPolyStats" class="font-display text-skybrand font-semibold px-2.5 py-1 rounded-lg bg-black/75 border border-skybrand/30" data-edit-id="txt_28" data-editable-text="true" contenteditable="true" data-bound-edit="1">QUADS: 152 • TRIS: 304</span>
+            <span class="px-2.5 py-1 rounded-lg bg-black/75 border border-white/10 text-zinc-300 keep-white-text" data-i18n="dragHint" data-edit-id="dragHint" data-editable-text="true">اسحب 360° • عجلة الماوس للتكبير • أو اسحب ملف GLB وأفلته هنا</span>
+            <span id="heroPolyStats" class="font-display text-skybrand font-semibold px-2.5 py-1 rounded-lg bg-black/75 border border-skybrand/30" data-edit-id="txt_28" data-editable-text="true">QUADS: 152 • TRIS: 304</span>
           </div>
         </div>
       </div>
@@ -369,7 +369,7 @@
     <div class="max-w-7xl mx-auto space-y-6">
       <div class="text-center space-y-1">
         <span class="font-display text-skybrand text-[11px] font-bold tracking-[0.25em] uppercase block">CREDENTIALS &amp; ACCREDITATIONS</span>
-        <span class="text-sm sm:text-base font-bold text-white" data-i18n="certifiedLabel" data-edit-id="certifiedLabel" data-editable-text="true" contenteditable="true" data-bound-edit="1">شهادات واعتمادات رسمية:</span>
+        <span class="text-sm sm:text-base font-bold text-white" data-i18n="certifiedLabel" data-edit-id="certifiedLabel" data-editable-text="true">شهادات واعتمادات رسمية:</span>
       </div>
 
       <!-- Row 1: Prominent Ministry & Government Accreditations (HRSD + Freelance | MCIT + SDA) -->
@@ -378,8 +378,8 @@
         <div class="accred-card rounded-2xl p-5 flex flex-col justify-between gap-4">
           <div class="flex items-start justify-between gap-3">
             <div class="leading-tight">
-              <div class="text-xs font-medium text-skybrand" data-i18n="hrsdOrg" data-edit-id="hrsdOrg" data-editable-text="true" contenteditable="true" data-bound-edit="1">وثيقة العمل الحر المعتمدة</div>
-              <div class="text-base sm:text-lg font-extrabold text-white mt-1" data-i18n="hrsdRole" data-edit-id="hrsdRole" data-editable-text="true" contenteditable="true" data-bound-edit="1">مصممة جرافيك معتمدة</div>
+              <div class="text-xs font-medium text-skybrand" data-i18n="hrsdOrg" data-edit-id="hrsdOrg" data-editable-text="true">وثيقة العمل الحر المعتمدة</div>
+              <div class="text-base sm:text-lg font-extrabold text-white mt-1" data-i18n="hrsdRole" data-edit-id="hrsdRole" data-editable-text="true">مصممة جرافيك معتمدة</div>
             </div>
             <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-[10px] font-display font-bold text-white uppercase tracking-wider shrink-0">HRSD • KSA</span>
           </div>
@@ -416,7 +416,7 @@
           <div class="flex items-start justify-between gap-3">
             <div class="leading-tight">
               <div class="text-xs font-display text-skybrand uppercase tracking-wider">Unreal Engine • CG Spectrum</div>
-              <div class="text-base sm:text-lg font-extrabold text-white mt-1" data-i18n="badgeBootcamp" data-edit-id="badgeBootcamp" data-editable-text="true" contenteditable="true" data-bound-edit="1">معسكرات همة الرقمية</div>
+              <div class="text-base sm:text-lg font-extrabold text-white mt-1" data-i18n="badgeBootcamp" data-edit-id="badgeBootcamp" data-editable-text="true">معسكرات همة الرقمية</div>
             </div>
             <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-[10px] font-display font-bold text-white uppercase tracking-wider shrink-0">UE5</span>
           </div>
@@ -510,13 +510,13 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal visible">
         <div class="space-y-2">
           <span class="font-display text-crimson text-xs font-bold tracking-[0.25em] uppercase">SELECTED WORKS</span>
-          <h2 class="text-3xl sm:text-4xl font-black text-white" data-i18n="workHeading" data-edit-id="workHeading" data-editable-text="true" contenteditable="true" data-bound-edit="1">معرض الأعمال المختارة</h2>
-          <p class="text-zinc-400 max-w-xl text-sm sm:text-base" data-i18n="workSub" data-edit-id="workSub" data-editable-text="true" contenteditable="true" data-bound-edit="1">مجموعة منتقاة تبدأ بأعمالي ثلاثية الأبعاد ثم التصميم والهويات — اضغطي على أي عمل لعرضه بملء الشاشة وبكامل تفاصيله.</p>
+          <h2 class="text-3xl sm:text-4xl font-black text-white" data-i18n="workHeading" data-edit-id="workHeading" data-editable-text="true">معرض الأعمال المختارة</h2>
+          <p class="text-zinc-400 max-w-xl text-sm sm:text-base" data-i18n="workSub" data-edit-id="workSub" data-editable-text="true">مجموعة منتقاة تبدأ بأعمالي ثلاثية الأبعاد ثم التصميم والهويات — اضغطي على أي عمل لعرضه بملء الشاشة وبكامل تفاصيله.</p>
         </div>
         <div class="owner-edit-control flex flex-wrap gap-2">
           <label class="px-4 py-2.5 rounded-xl bg-crimson hover:bg-crimsonGlow text-white text-xs sm:text-sm font-bold cursor-pointer shadow-lg inline-flex items-center gap-2 transition-all">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-            <span data-i18n="pdfBtn" data-edit-id="pdfBtn" data-editable-text="true" contenteditable="true" data-bound-edit="1">استخراج صور أعمالي من PDF</span>
+            <span data-i18n="pdfBtn" data-edit-id="pdfBtn" data-editable-text="true">استخراج صور أعمالي من PDF</span>
             <input id="pdfFileInput" type="file" accept=".pdf" class="hidden">
           </label>
           <button id="openManageModalBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 hover:border-crimson/50 text-zinc-200 text-xs sm:text-sm font-semibold cursor-pointer transition-all">
@@ -540,13 +540,13 @@
       <!-- Filter Pills + Owner Quick Actions (Reorder + Delete) -->
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div id="filterBar" class="flex flex-wrap gap-2">
-          <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl bg-crimson text-white text-xs sm:text-sm font-bold cursor-pointer transition-all" data-i18n="fAll" data-edit-id="fAll" data-editable-text="true" contenteditable="true" data-bound-edit="1">الكل</button>
-          <button data-filter="characters" class="filter-btn px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 text-xs sm:text-sm font-semibold cursor-pointer transition-all" data-i18n="fChar" data-edit-id="fChar" data-editable-text="true" contenteditable="true" data-bound-edit="1">شخصيات 3D</button>
-          <button data-filter="products" class="filter-btn px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 text-xs sm:text-sm font-semibold cursor-pointer transition-all" data-i18n="fProd" data-edit-id="fProd" data-editable-text="true" contenteditable="true" data-bound-edit="1">منتجات 3D</button>
-          <button data-filter="cinematic" class="filter-btn px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 text-xs sm:text-sm font-semibold cursor-pointer transition-all" data-i18n="fCine" data-edit-id="fCine" data-editable-text="true" contenteditable="true" data-bound-edit="1">مشاهد سينمائية</button>
-          <button data-filter="branding" class="filter-btn px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 text-xs sm:text-sm font-semibold cursor-pointer transition-all" data-i18n="fBrand" data-edit-id="fBrand" data-editable-text="true" contenteditable="true" data-bound-edit="1">جرافيك وهويات</button>
-          <button data-filter="art2d" class="filter-btn px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 text-xs sm:text-sm font-semibold cursor-pointer transition-all" data-i18n="f2d" data-edit-id="f2d" data-editable-text="true" contenteditable="true" data-bound-edit="1">رسم وموشن 2D</button>
-          <button data-filter="ai" class="filter-btn px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 text-xs sm:text-sm font-semibold cursor-pointer transition-all" data-i18n="fAi" data-edit-id="fAi" data-editable-text="true" contenteditable="true" data-bound-edit="1">تصاميم AI</button>
+          <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl bg-crimson text-white text-xs sm:text-sm font-bold cursor-pointer transition-all" data-i18n="fAll" data-edit-id="fAll" data-editable-text="true">الكل</button>
+          <button data-filter="characters" class="filter-btn px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 text-xs sm:text-sm font-semibold cursor-pointer transition-all" data-i18n="fChar" data-edit-id="fChar" data-editable-text="true">شخصيات 3D</button>
+          <button data-filter="products" class="filter-btn px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 text-xs sm:text-sm font-semibold cursor-pointer transition-all" data-i18n="fProd" data-edit-id="fProd" data-editable-text="true">منتجات 3D</button>
+          <button data-filter="cinematic" class="filter-btn px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 text-xs sm:text-sm font-semibold cursor-pointer transition-all" data-i18n="fCine" data-edit-id="fCine" data-editable-text="true">مشاهد سينمائية</button>
+          <button data-filter="branding" class="filter-btn px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 text-xs sm:text-sm font-semibold cursor-pointer transition-all" data-i18n="fBrand" data-edit-id="fBrand" data-editable-text="true">جرافيك وهويات</button>
+          <button data-filter="art2d" class="filter-btn px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 text-xs sm:text-sm font-semibold cursor-pointer transition-all" data-i18n="f2d" data-edit-id="f2d" data-editable-text="true">رسم وموشن 2D</button>
+          <button data-filter="ai" class="filter-btn px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 text-xs sm:text-sm font-semibold cursor-pointer transition-all" data-i18n="fAi" data-edit-id="fAi" data-editable-text="true">تصاميم AI</button>
         </div>
 
         <div class="owner-edit-control flex flex-wrap items-center gap-2">
@@ -580,577 +580,17 @@
 
       <!-- Dynamic Projects Grid -->
       <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <article data-project-id="octanorm_booth" class="project-card group relative glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-skybrand/60 transition-all duration-300 flex flex-col">
-            
-
-            <div class="relative aspect-[16/11] bg-[#141418] overflow-hidden cursor-pointer" onclick="openProjectModal('octanorm_booth')">
-              <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative" style="background: radial-gradient(circle at 80% 20%, #026AA228, #141418 70%);">
-                    <span class="font-display text-[11px] tracking-widest uppercase px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300 mb-3">INTERACTIVE GLB</span>
-                    <div class="text-white font-black text-lg leading-snug keep-white-text">بوث معرض OCTANORM 2×2m — تفاعلي 3D</div>
-                    <span class="text-[11px] text-zinc-400 mt-2">ارفعي ملف PDF بالأعلى أو صورة للعمل</span>
-                   </div>
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 border border-white/15 text-[10px] font-display font-bold text-white keep-white-text">INTERACTIVE GLB</span>
-
-              
-            </div>
-
-            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-              <div class="space-y-2">
-                <h3 class="text-lg font-bold text-white group-hover:text-skybrand transition-colors cursor-pointer" onclick="openProjectModal('octanorm_booth')" data-edit-id="txt_43" data-editable-text="true" contenteditable="true" data-bound-edit="1">بوث معرض OCTANORM 2×2m — تفاعلي 3D</h3>
-                <p class="text-xs text-zinc-400 leading-relaxed line-clamp-2" data-edit-id="txt_44" data-editable-text="true" contenteditable="true" data-bound-edit="1">تصميم وتنفيذ بوث معرض ثلاثي الأبعاد بنظام OCTANORM مقاس 2×2 متر مع تفاصيل الإضاءة والواجهات. اضغطي لتفحصه ورفع ملف الـ GLB الأصلي مباشرة للعرض التفاعلي 360°.</p>
-              </div>
-              <div class="flex items-center justify-between pt-3 border-t border-white/10">
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Blender</span><span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Maya</span><span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Substance Painter</span>
-                </div>
-                <button onclick="openProjectModal('octanorm_booth')" class="text-xs font-bold text-crimson hover:text-skybrand transition-colors cursor-pointer shrink-0">
-                  عرض كامل ←
-                </button>
-              </div>
-            </div>
-          </article>
-        
-          <article data-project-id="mushrotech" class="project-card group relative glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-skybrand/60 transition-all duration-300 flex flex-col">
-            
-
-            <div class="relative aspect-[16/11] bg-[#141418] overflow-hidden cursor-pointer" onclick="openProjectModal('mushrotech')">
-              <img src="https://media.sketchfab.com/models/7e84293498a246ed901fd2ee76937a10/thumbnails/479d5d4fc0324e64ab901276ecd22d9d/f0a63704f54d4f6d911cdca7d2bf0828.jpeg" alt="شخصية MushroomTech (المشروم)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 border border-white/15 text-[10px] font-display font-bold text-white keep-white-text">3D 360°</span>
-
-              
-            </div>
-
-            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-              <div class="space-y-2">
-                <h3 class="text-lg font-bold text-white group-hover:text-skybrand transition-colors cursor-pointer" onclick="openProjectModal('mushrotech')" data-edit-id="txt_45" data-editable-text="true" contenteditable="true" data-bound-edit="1">شخصية MushroomTech (المشروم)</h3>
-                <p class="text-xs text-zinc-400 leading-relaxed line-clamp-2" data-edit-id="txt_46" data-editable-text="true" contenteditable="true" data-bound-edit="1">شخصية روبوتية مستلهمة من الفطر تجمع بين الطبيعة والميكانيكا، مهيأة للعرض التفاعلي 360°.</p>
-              </div>
-              <div class="flex items-center justify-between pt-3 border-t border-white/10">
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Maya</span><span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Substance Painter</span><span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Photoshop</span>
-                </div>
-                <button onclick="openProjectModal('mushrotech')" class="text-xs font-bold text-crimson hover:text-skybrand transition-colors cursor-pointer shrink-0">
-                  حرّك 3D ←
-                </button>
-              </div>
-            </div>
-          </article>
-        
-          <article data-project-id="sindbad" class="project-card group relative glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-skybrand/60 transition-all duration-300 flex flex-col">
-            
-
-            <div class="relative aspect-[16/11] bg-[#141418] overflow-hidden cursor-pointer" onclick="openProjectModal('sindbad')">
-              <img src="https://media.sketchfab.com/models/c6af19dc9d6a492cb5339c8e16e32ac0/thumbnails/7b2faf888c4a46dcad94b743f7cbbfe9/7ebe428535864a71880e7c2c9740e627.jpeg" alt="Sindbad &amp; Imp — السندباد والجني" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 border border-white/15 text-[10px] font-display font-bold text-white keep-white-text">3D 360°</span>
-
-              
-            </div>
-
-            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-              <div class="space-y-2">
-                <h3 class="text-lg font-bold text-white group-hover:text-skybrand transition-colors cursor-pointer" onclick="openProjectModal('sindbad')" data-edit-id="txt_47" data-editable-text="true" contenteditable="true" data-bound-edit="1">Sindbad &amp; Imp — السندباد والجني</h3>
-                <p class="text-xs text-zinc-400 leading-relaxed line-clamp-2" data-edit-id="txt_48" data-editable-text="true" contenteditable="true" data-bound-edit="1">مجسم ثلاثي الأبعاد لشخصية السندباد والجني مهيأ للعرض التفاعلي بزاوية 360° مع تفاصيل الخامات والإضاءة.</p>
-              </div>
-              <div class="flex items-center justify-between pt-3 border-t border-white/10">
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Maya</span><span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">ZBrush</span><span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Substance Painter</span>
-                </div>
-                <button onclick="openProjectModal('sindbad')" class="text-xs font-bold text-crimson hover:text-skybrand transition-colors cursor-pointer shrink-0">
-                  حرّك 3D ←
-                </button>
-              </div>
-            </div>
-          </article>
-        
-          <article data-project-id="fajr" class="project-card group relative glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-skybrand/60 transition-all duration-300 flex flex-col">
-            
-
-            <div class="relative aspect-[16/11] bg-[#141418] overflow-hidden cursor-pointer" onclick="openProjectModal('fajr')">
-              <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative" style="background: radial-gradient(circle at 80% 20%, #C0000028, #141418 70%);">
-                    <span class="font-display text-[11px] tracking-widest uppercase px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300 mb-3">CHARACTERS</span>
-                    <div class="text-white font-black text-lg leading-snug keep-white-text">شخصية FAJR الواقعية</div>
-                    <span class="text-[11px] text-zinc-400 mt-2">ارفعي ملف PDF بالأعلى أو صورة للعمل</span>
-                   </div>
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 border border-white/15 text-[10px] font-display font-bold text-white keep-white-text">CHARACTERS</span>
-
-              
-            </div>
-
-            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-              <div class="space-y-2">
-                <h3 class="text-lg font-bold text-white group-hover:text-skybrand transition-colors cursor-pointer" onclick="openProjectModal('fajr')" data-edit-id="txt_49" data-editable-text="true" contenteditable="true" data-bound-edit="1">شخصية FAJR الواقعية</h3>
-                <p class="text-xs text-zinc-400 leading-relaxed line-clamp-2" data-edit-id="txt_50" data-editable-text="true" contenteditable="true" data-bound-edit="1">نمذجة ونحت وتوبولوجي دقيق لوجه شخصية واقعية مع تفاصيل البشرة والشعر والإضاءة.</p>
-              </div>
-              <div class="flex items-center justify-between pt-3 border-t border-white/10">
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Maya</span><span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">ZBrush</span><span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Substance Painter</span>
-                </div>
-                <button onclick="openProjectModal('fajr')" class="text-xs font-bold text-crimson hover:text-skybrand transition-colors cursor-pointer shrink-0">
-                  عرض كامل ←
-                </button>
-              </div>
-            </div>
-          </article>
-        
-          <article data-project-id="chessmonster" class="project-card group relative glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-skybrand/60 transition-all duration-300 flex flex-col">
-            
-
-            <div class="relative aspect-[16/11] bg-[#141418] overflow-hidden cursor-pointer" onclick="openProjectModal('chessmonster')">
-              <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative" style="background: radial-gradient(circle at 80% 20%, #C0000028, #141418 70%);">
-                    <span class="font-display text-[11px] tracking-widest uppercase px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300 mb-3">CHARACTERS</span>
-                    <div class="text-white font-black text-lg leading-snug keep-white-text">تمثال Chess Monster</div>
-                    <span class="text-[11px] text-zinc-400 mt-2">ارفعي ملف PDF بالأعلى أو صورة للعمل</span>
-                   </div>
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 border border-white/15 text-[10px] font-display font-bold text-white keep-white-text">CHARACTERS</span>
-
-              
-            </div>
-
-            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-              <div class="space-y-2">
-                <h3 class="text-lg font-bold text-white group-hover:text-skybrand transition-colors cursor-pointer" onclick="openProjectModal('chessmonster')" data-edit-id="txt_51" data-editable-text="true" contenteditable="true" data-bound-edit="1">تمثال Chess Monster</h3>
-                <p class="text-xs text-zinc-400 leading-relaxed line-clamp-2" data-edit-id="txt_52" data-editable-text="true" contenteditable="true" data-bound-edit="1">نحت داكن بتفاصيل تشريحية وإضاءة حمراء حادة تبرز خامات القماش والسلاسل المعدنية.</p>
-              </div>
-              <div class="flex items-center justify-between pt-3 border-t border-white/10">
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">ZBrush</span><span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Photoshop</span>
-                </div>
-                <button onclick="openProjectModal('chessmonster')" class="text-xs font-bold text-crimson hover:text-skybrand transition-colors cursor-pointer shrink-0">
-                  عرض كامل ←
-                </button>
-              </div>
-            </div>
-          </article>
-        
-          <article data-project-id="inbetween" class="project-card group relative glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-skybrand/60 transition-all duration-300 flex flex-col">
-            
-
-            <div class="relative aspect-[16/11] bg-[#141418] overflow-hidden cursor-pointer" onclick="openProjectModal('inbetween')">
-              <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative" style="background: radial-gradient(circle at 80% 20%, #80CCFF28, #141418 70%);">
-                    <span class="font-display text-[11px] tracking-widest uppercase px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300 mb-3">VIDEO &amp; GALLERY</span>
-                    <div class="text-white font-black text-lg leading-snug keep-white-text">فيلم "بين البين" — مرشحة لجائزة وعي</div>
-                    <span class="text-[11px] text-zinc-400 mt-2">ارفعي ملف PDF بالأعلى أو صورة للعمل</span>
-                   </div>
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 border border-white/15 text-[10px] font-display font-bold text-white keep-white-text">VIDEO &amp; GALLERY</span>
-
-              
-            </div>
-
-            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-              <div class="space-y-2">
-                <h3 class="text-lg font-bold text-white group-hover:text-skybrand transition-colors cursor-pointer" onclick="openProjectModal('inbetween')" data-edit-id="txt_53" data-editable-text="true" contenteditable="true" data-bound-edit="1">فيلم "بين البين" — مرشحة لجائزة وعي</h3>
-                <p class="text-xs text-zinc-400 leading-relaxed line-clamp-2" data-edit-id="txt_54" data-editable-text="true" contenteditable="true" data-bound-edit="1">مشهد سينمائي توعوي قصير مرشح لجائزة وعي من وزارة الصحة يتناول اضطراب ثنائي القطب بأسلوب إضاءة درامي عبر Unreal Engine.</p>
-              </div>
-              <div class="flex items-center justify-between pt-3 border-t border-white/10">
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Unreal Engine 5</span><span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">DaVinci Resolve</span>
-                </div>
-                <button onclick="openProjectModal('inbetween')" class="text-xs font-bold text-crimson hover:text-skybrand transition-colors cursor-pointer shrink-0">
-                  عرض كامل ←
-                </button>
-              </div>
-            </div>
-          </article>
-        
-          <article data-project-id="artstation_vjdnvx" class="project-card group relative glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-skybrand/60 transition-all duration-300 flex flex-col">
-            
-
-            <div class="relative aspect-[16/11] bg-[#141418] overflow-hidden cursor-pointer" onclick="openProjectModal('artstation_vjdnvx')">
-              <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative" style="background: radial-gradient(circle at 80% 20%, #C0000028, #141418 70%);">
-                    <span class="font-display text-[11px] tracking-widest uppercase px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300 mb-3">VIDEO &amp; GALLERY</span>
-                    <div class="text-white font-black text-lg leading-snug keep-white-text">عمل فني مميز — ArtStation Showcase</div>
-                    <span class="text-[11px] text-zinc-400 mt-2">ارفعي ملف PDF بالأعلى أو صورة للعمل</span>
-                   </div>
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 border border-white/15 text-[10px] font-display font-bold text-white keep-white-text">VIDEO &amp; GALLERY</span>
-
-              
-            </div>
-
-            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-              <div class="space-y-2">
-                <h3 class="text-lg font-bold text-white group-hover:text-skybrand transition-colors cursor-pointer" onclick="openProjectModal('artstation_vjdnvx')" data-edit-id="txt_55" data-editable-text="true" contenteditable="true" data-bound-edit="1">عمل فني مميز — ArtStation Showcase</h3>
-                <p class="text-xs text-zinc-400 leading-relaxed line-clamp-2" data-edit-id="txt_56" data-editable-text="true" contenteditable="true" data-bound-edit="1">مشروع فني ثلاثي الأبعاد يستعرض الإخراج البصري، الإضاءة السينمائية، وتفاصيل الخامات.</p>
-              </div>
-              <div class="flex items-center justify-between pt-3 border-t border-white/10">
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Unreal Engine 5</span><span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Maya</span><span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Photoshop</span>
-                </div>
-                <button onclick="openProjectModal('artstation_vjdnvx')" class="text-xs font-bold text-crimson hover:text-skybrand transition-colors cursor-pointer shrink-0">
-                  عرض كامل ←
-                </button>
-              </div>
-            </div>
-          </article>
-        
-          <article data-project-id="nobodywins" class="project-card group relative glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-skybrand/60 transition-all duration-300 flex flex-col">
-            
-
-            <div class="relative aspect-[16/11] bg-[#141418] overflow-hidden cursor-pointer" onclick="openProjectModal('nobodywins')">
-              <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative" style="background: radial-gradient(circle at 80% 20%, #C0000028, #141418 70%);">
-                    <span class="font-display text-[11px] tracking-widest uppercase px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300 mb-3">CINEMATIC</span>
-                    <div class="text-white font-black text-lg leading-snug keep-white-text">مشهد Nobody Wins In War</div>
-                    <span class="text-[11px] text-zinc-400 mt-2">ارفعي ملف PDF بالأعلى أو صورة للعمل</span>
-                   </div>
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 border border-white/15 text-[10px] font-display font-bold text-white keep-white-text">CINEMATIC</span>
-
-              
-            </div>
-
-            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-              <div class="space-y-2">
-                <h3 class="text-lg font-bold text-white group-hover:text-skybrand transition-colors cursor-pointer" onclick="openProjectModal('nobodywins')" data-edit-id="txt_57" data-editable-text="true" contenteditable="true" data-bound-edit="1">مشهد Nobody Wins In War</h3>
-                <p class="text-xs text-zinc-400 leading-relaxed line-clamp-2" data-edit-id="txt_58" data-editable-text="true" contenteditable="true" data-bound-edit="1">بيئة سينمائية درامية وسط الضباب الناري والشرر المتطاير بتكوين بصري يروي قصة ما بعد المعركة.</p>
-              </div>
-              <div class="flex items-center justify-between pt-3 border-t border-white/10">
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Unreal Engine 5</span><span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Photoshop</span>
-                </div>
-                <button onclick="openProjectModal('nobodywins')" class="text-xs font-bold text-crimson hover:text-skybrand transition-colors cursor-pointer shrink-0">
-                  عرض كامل ←
-                </button>
-              </div>
-            </div>
-          </article>
-        
-          <article data-project-id="safehouse" class="project-card group relative glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-skybrand/60 transition-all duration-300 flex flex-col">
-            
-
-            <div class="relative aspect-[16/11] bg-[#141418] overflow-hidden cursor-pointer" onclick="openProjectModal('safehouse')">
-              <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative" style="background: radial-gradient(circle at 80% 20%, #C0000028, #141418 70%);">
-                    <span class="font-display text-[11px] tracking-widest uppercase px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300 mb-3">CINEMATIC</span>
-                    <div class="text-white font-black text-lg leading-snug keep-white-text">مشهد Safe House</div>
-                    <span class="text-[11px] text-zinc-400 mt-2">ارفعي ملف PDF بالأعلى أو صورة للعمل</span>
-                   </div>
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 border border-white/15 text-[10px] font-display font-bold text-white keep-white-text">CINEMATIC</span>
-
-              
-            </div>
-
-            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-              <div class="space-y-2">
-                <h3 class="text-lg font-bold text-white group-hover:text-skybrand transition-colors cursor-pointer" onclick="openProjectModal('safehouse')" data-edit-id="txt_59" data-editable-text="true" contenteditable="true" data-bound-edit="1">مشهد Safe House</h3>
-                <p class="text-xs text-zinc-400 leading-relaxed line-clamp-2" data-edit-id="txt_60" data-editable-text="true" contenteditable="true" data-bound-edit="1">لقطة مقربة لجهاز لاسلكي بإضاءة حمراء وعمق ميدان سينمائي عبر Unreal Engine.</p>
-              </div>
-              <div class="flex items-center justify-between pt-3 border-t border-white/10">
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Unreal Engine 5</span>
-                </div>
-                <button onclick="openProjectModal('safehouse')" class="text-xs font-bold text-crimson hover:text-skybrand transition-colors cursor-pointer shrink-0">
-                  عرض كامل ←
-                </button>
-              </div>
-            </div>
-          </article>
-        
-          <article data-project-id="instax" class="project-card group relative glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-skybrand/60 transition-all duration-300 flex flex-col">
-            
-
-            <div class="relative aspect-[16/11] bg-[#141418] overflow-hidden cursor-pointer" onclick="openProjectModal('instax')">
-              <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative" style="background: radial-gradient(circle at 80% 20%, #80CCFF28, #141418 70%);">
-                    <span class="font-display text-[11px] tracking-widest uppercase px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300 mb-3">PRODUCTS</span>
-                    <div class="text-white font-black text-lg leading-snug keep-white-text">كاميرا Fujifilm Instax SQ1</div>
-                    <span class="text-[11px] text-zinc-400 mt-2">ارفعي ملف PDF بالأعلى أو صورة للعمل</span>
-                   </div>
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 border border-white/15 text-[10px] font-display font-bold text-white keep-white-text">PRODUCTS</span>
-
-              
-            </div>
-
-            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-              <div class="space-y-2">
-                <h3 class="text-lg font-bold text-white group-hover:text-skybrand transition-colors cursor-pointer" onclick="openProjectModal('instax')" data-edit-id="txt_61" data-editable-text="true" contenteditable="true" data-bound-edit="1">كاميرا Fujifilm Instax SQ1</h3>
-                <p class="text-xs text-zinc-400 leading-relaxed line-clamp-2" data-edit-id="txt_62" data-editable-text="true" contenteditable="true" data-bound-edit="1">نمذجة دقيقة لمنتج كاميرا Instax SQ1 بجميع زواياها وتفاصيل الملمس البلاستيكي والعدسة الزجاجية.</p>
-              </div>
-              <div class="flex items-center justify-between pt-3 border-t border-white/10">
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Maya</span><span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Substance Painter</span><span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Photoshop</span>
-                </div>
-                <button onclick="openProjectModal('instax')" class="text-xs font-bold text-crimson hover:text-skybrand transition-colors cursor-pointer shrink-0">
-                  عرض كامل ←
-                </button>
-              </div>
-            </div>
-          </article>
-        
-          <article data-project-id="xppen" class="project-card group relative glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-skybrand/60 transition-all duration-300 flex flex-col">
-            
-
-            <div class="relative aspect-[16/11] bg-[#141418] overflow-hidden cursor-pointer" onclick="openProjectModal('xppen')">
-              <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative" style="background: radial-gradient(circle at 80% 20%, #80CCFF28, #141418 70%);">
-                    <span class="font-display text-[11px] tracking-widest uppercase px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300 mb-3">PRODUCTS</span>
-                    <div class="text-white font-black text-lg leading-snug keep-white-text">شاشة وقلم XP-Pen Artist 22</div>
-                    <span class="text-[11px] text-zinc-400 mt-2">ارفعي ملف PDF بالأعلى أو صورة للعمل</span>
-                   </div>
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 border border-white/15 text-[10px] font-display font-bold text-white keep-white-text">PRODUCTS</span>
-
-              
-            </div>
-
-            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-              <div class="space-y-2">
-                <h3 class="text-lg font-bold text-white group-hover:text-skybrand transition-colors cursor-pointer" onclick="openProjectModal('xppen')" data-edit-id="txt_63" data-editable-text="true" contenteditable="true" data-bound-edit="1">شاشة وقلم XP-Pen Artist 22</h3>
-                <p class="text-xs text-zinc-400 leading-relaxed line-clamp-2" data-edit-id="txt_64" data-editable-text="true" contenteditable="true" data-bound-edit="1">تصميم ثلاثي الأبعاد لشاشة الرسم وقلم XP-Pen بإضاءة استوديو احترافية تبرز الانعكاسات.</p>
-              </div>
-              <div class="flex items-center justify-between pt-3 border-t border-white/10">
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Maya</span><span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Substance Painter</span><span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Photoshop</span>
-                </div>
-                <button onclick="openProjectModal('xppen')" class="text-xs font-bold text-crimson hover:text-skybrand transition-colors cursor-pointer shrink-0">
-                  عرض كامل ←
-                </button>
-              </div>
-            </div>
-          </article>
-        
-          <article data-project-id="nd93" class="project-card group relative glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-skybrand/60 transition-all duration-300 flex flex-col">
-            
-
-            <div class="relative aspect-[16/11] bg-[#141418] overflow-hidden cursor-pointer" onclick="openProjectModal('nd93')">
-              <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative" style="background: radial-gradient(circle at 80% 20%, #10B98128, #141418 70%);">
-                    <span class="font-display text-[11px] tracking-widest uppercase px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300 mb-3">PRODUCTS</span>
-                    <div class="text-white font-black text-lg leading-snug keep-white-text">ملابس اليوم الوطني السعودي 93</div>
-                    <span class="text-[11px] text-zinc-400 mt-2">ارفعي ملف PDF بالأعلى أو صورة للعمل</span>
-                   </div>
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 border border-white/15 text-[10px] font-display font-bold text-white keep-white-text">PRODUCTS</span>
-
-              
-            </div>
-
-            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-              <div class="space-y-2">
-                <h3 class="text-lg font-bold text-white group-hover:text-skybrand transition-colors cursor-pointer" onclick="openProjectModal('nd93')" data-edit-id="txt_65" data-editable-text="true" contenteditable="true" data-bound-edit="1">ملابس اليوم الوطني السعودي 93</h3>
-                <p class="text-xs text-zinc-400 leading-relaxed line-clamp-2" data-edit-id="txt_66" data-editable-text="true" contenteditable="true" data-bound-edit="1">تصميم وعرض ثلاثي الأبعاد لتيشيرتات مستوحاة من رؤية 2030 ومشروع ذا لاين.</p>
-              </div>
-              <div class="flex items-center justify-between pt-3 border-t border-white/10">
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Photoshop</span>
-                </div>
-                <button onclick="openProjectModal('nd93')" class="text-xs font-bold text-crimson hover:text-skybrand transition-colors cursor-pointer shrink-0">
-                  عرض كامل ←
-                </button>
-              </div>
-            </div>
-          </article>
-        
-          <article data-project-id="raya" class="project-card group relative glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-skybrand/60 transition-all duration-300 flex flex-col">
-            
-
-            <div class="relative aspect-[16/11] bg-[#141418] overflow-hidden cursor-pointer" onclick="openProjectModal('raya')">
-              <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative" style="background: radial-gradient(circle at 80% 20%, #80CCFF28, #141418 70%);">
-                    <span class="font-display text-[11px] tracking-widest uppercase px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300 mb-3">BRANDING</span>
-                    <div class="text-white font-black text-lg leading-snug keep-white-text">هوية وتغليف Ice Tea RAYA</div>
-                    <span class="text-[11px] text-zinc-400 mt-2">ارفعي ملف PDF بالأعلى أو صورة للعمل</span>
-                   </div>
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 border border-white/15 text-[10px] font-display font-bold text-white keep-white-text">BRANDING</span>
-
-              
-            </div>
-
-            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-              <div class="space-y-2">
-                <h3 class="text-lg font-bold text-white group-hover:text-skybrand transition-colors cursor-pointer" onclick="openProjectModal('raya')" data-edit-id="txt_67" data-editable-text="true" contenteditable="true" data-bound-edit="1">هوية وتغليف Ice Tea RAYA</h3>
-                <p class="text-xs text-zinc-400 leading-relaxed line-clamp-2" data-edit-id="txt_68" data-editable-text="true" contenteditable="true" data-bound-edit="1">هوية بصرية متكاملة وتصميم عبوات ومنصات عرض ثلاثية الأبعاد لمشروب شاي مثلج.</p>
-              </div>
-              <div class="flex items-center justify-between pt-3 border-t border-white/10">
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Illustrator</span><span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Photoshop</span>
-                </div>
-                <button onclick="openProjectModal('raya')" class="text-xs font-bold text-crimson hover:text-skybrand transition-colors cursor-pointer shrink-0">
-                  عرض كامل ←
-                </button>
-              </div>
-            </div>
-          </article>
-        
-          <article data-project-id="awali" class="project-card group relative glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-skybrand/60 transition-all duration-300 flex flex-col">
-            
-
-            <div class="relative aspect-[16/11] bg-[#141418] overflow-hidden cursor-pointer" onclick="openProjectModal('awali')">
-              <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative" style="background: radial-gradient(circle at 80% 20%, #80CCFF28, #141418 70%);">
-                    <span class="font-display text-[11px] tracking-widest uppercase px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300 mb-3">BRANDING</span>
-                    <div class="text-white font-black text-lg leading-snug keep-white-text">هوية عوالي المتحدة</div>
-                    <span class="text-[11px] text-zinc-400 mt-2">ارفعي ملف PDF بالأعلى أو صورة للعمل</span>
-                   </div>
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 border border-white/15 text-[10px] font-display font-bold text-white keep-white-text">BRANDING</span>
-
-              
-            </div>
-
-            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-              <div class="space-y-2">
-                <h3 class="text-lg font-bold text-white group-hover:text-skybrand transition-colors cursor-pointer" onclick="openProjectModal('awali')" data-edit-id="txt_69" data-editable-text="true" contenteditable="true" data-bound-edit="1">هوية عوالي المتحدة</h3>
-                <p class="text-xs text-zinc-400 leading-relaxed line-clamp-2" data-edit-id="txt_70" data-editable-text="true" contenteditable="true" data-bound-edit="1">تصميم الهوية المؤسسية والمطبوعات والبروشورات لشركة عوالي المتحدة لخدمات السيارات.</p>
-              </div>
-              <div class="flex items-center justify-between pt-3 border-t border-white/10">
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Illustrator</span><span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Photoshop</span>
-                </div>
-                <button onclick="openProjectModal('awali')" class="text-xs font-bold text-crimson hover:text-skybrand transition-colors cursor-pointer shrink-0">
-                  عرض كامل ←
-                </button>
-              </div>
-            </div>
-          </article>
-        
-          <article data-project-id="mustqr" class="project-card group relative glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-skybrand/60 transition-all duration-300 flex flex-col">
-            
-
-            <div class="relative aspect-[16/11] bg-[#141418] overflow-hidden cursor-pointer" onclick="openProjectModal('mustqr')">
-              <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative" style="background: radial-gradient(circle at 80% 20%, #C0000028, #141418 70%);">
-                    <span class="font-display text-[11px] tracking-widest uppercase px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300 mb-3">BRANDING</span>
-                    <div class="text-white font-black text-lg leading-snug keep-white-text">سوشال ميديا — مستقر (Mustqr)</div>
-                    <span class="text-[11px] text-zinc-400 mt-2">ارفعي ملف PDF بالأعلى أو صورة للعمل</span>
-                   </div>
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 border border-white/15 text-[10px] font-display font-bold text-white keep-white-text">BRANDING</span>
-
-              
-            </div>
-
-            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-              <div class="space-y-2">
-                <h3 class="text-lg font-bold text-white group-hover:text-skybrand transition-colors cursor-pointer" onclick="openProjectModal('mustqr')" data-edit-id="txt_71" data-editable-text="true" contenteditable="true" data-bound-edit="1">سوشال ميديا — مستقر (Mustqr)</h3>
-                <p class="text-xs text-zinc-400 leading-relaxed line-clamp-2" data-edit-id="txt_72" data-editable-text="true" contenteditable="true" data-bound-edit="1">تصميم شبكة منشورات متناسقة لـ "مستقر" مساحة العمل الإبداعية بروح عصرية.</p>
-              </div>
-              <div class="flex items-center justify-between pt-3 border-t border-white/10">
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Photoshop</span><span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Illustrator</span>
-                </div>
-                <button onclick="openProjectModal('mustqr')" class="text-xs font-bold text-crimson hover:text-skybrand transition-colors cursor-pointer shrink-0">
-                  عرض كامل ←
-                </button>
-              </div>
-            </div>
-          </article>
-        
-          <article data-project-id="ssc" class="project-card group relative glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-skybrand/60 transition-all duration-300 flex flex-col">
-            
-
-            <div class="relative aspect-[16/11] bg-[#141418] overflow-hidden cursor-pointer" onclick="openProjectModal('ssc')">
-              <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative" style="background: radial-gradient(circle at 80% 20%, #80CCFF28, #141418 70%);">
-                    <span class="font-display text-[11px] tracking-widest uppercase px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300 mb-3">BRANDING</span>
-                    <div class="text-white font-black text-lg leading-snug keep-white-text">مركز خدمات الابتعاث — وزارة التعليم</div>
-                    <span class="text-[11px] text-zinc-400 mt-2">ارفعي ملف PDF بالأعلى أو صورة للعمل</span>
-                   </div>
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 border border-white/15 text-[10px] font-display font-bold text-white keep-white-text">BRANDING</span>
-
-              
-            </div>
-
-            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-              <div class="space-y-2">
-                <h3 class="text-lg font-bold text-white group-hover:text-skybrand transition-colors cursor-pointer" onclick="openProjectModal('ssc')" data-edit-id="txt_73" data-editable-text="true" contenteditable="true" data-bound-edit="1">مركز خدمات الابتعاث — وزارة التعليم</h3>
-                <p class="text-xs text-zinc-400 leading-relaxed line-clamp-2" data-edit-id="txt_74" data-editable-text="true" contenteditable="true" data-bound-edit="1">تصميم إنفوجرافيك وهيدر رسمي لملتقى تأهيل المبتعثين لوزارة التعليم.</p>
-              </div>
-              <div class="flex items-center justify-between pt-3 border-t border-white/10">
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Illustrator</span><span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Photoshop</span>
-                </div>
-                <button onclick="openProjectModal('ssc')" class="text-xs font-bold text-crimson hover:text-skybrand transition-colors cursor-pointer shrink-0">
-                  عرض كامل ←
-                </button>
-              </div>
-            </div>
-          </article>
-        
-          <article data-project-id="portraits" class="project-card group relative glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-skybrand/60 transition-all duration-300 flex flex-col">
-            
-
-            <div class="relative aspect-[16/11] bg-[#141418] overflow-hidden cursor-pointer" onclick="openProjectModal('portraits')">
-              <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative" style="background: radial-gradient(circle at 80% 20%, #C0000028, #141418 70%);">
-                    <span class="font-display text-[11px] tracking-widest uppercase px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300 mb-3">ART2D</span>
-                    <div class="text-white font-black text-lg leading-snug keep-white-text">رسم بورتريه رقمي واقعي</div>
-                    <span class="text-[11px] text-zinc-400 mt-2">ارفعي ملف PDF بالأعلى أو صورة للعمل</span>
-                   </div>
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 border border-white/15 text-[10px] font-display font-bold text-white keep-white-text">ART2D</span>
-
-              
-            </div>
-
-            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-              <div class="space-y-2">
-                <h3 class="text-lg font-bold text-white group-hover:text-skybrand transition-colors cursor-pointer" onclick="openProjectModal('portraits')" data-edit-id="txt_75" data-editable-text="true" contenteditable="true" data-bound-edit="1">رسم بورتريه رقمي واقعي</h3>
-                <p class="text-xs text-zinc-400 leading-relaxed line-clamp-2" data-edit-id="txt_76" data-editable-text="true" contenteditable="true" data-bound-edit="1">سلسلة رسومات رقمية واقعية تبرز التحكم في الإضاءة والظلال وملامح الوجه.</p>
-              </div>
-              <div class="flex items-center justify-between pt-3 border-t border-white/10">
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Photoshop</span>
-                </div>
-                <button onclick="openProjectModal('portraits')" class="text-xs font-bold text-crimson hover:text-skybrand transition-colors cursor-pointer shrink-0">
-                  عرض كامل ←
-                </button>
-              </div>
-            </div>
-          </article>
-        
-          <article data-project-id="monshaat_ai" class="project-card group relative glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-skybrand/60 transition-all duration-300 flex flex-col">
-            
-
-            <div class="relative aspect-[16/11] bg-[#141418] overflow-hidden cursor-pointer" onclick="openProjectModal('monshaat_ai')">
-              <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative" style="background: radial-gradient(circle at 80% 20%, #80CCFF28, #141418 70%);">
-                    <span class="font-display text-[11px] tracking-widest uppercase px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300 mb-3">AI</span>
-                    <div class="text-white font-black text-lg leading-snug keep-white-text">بوثات معارض منشآت — AI</div>
-                    <span class="text-[11px] text-zinc-400 mt-2">ارفعي ملف PDF بالأعلى أو صورة للعمل</span>
-                   </div>
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 border border-white/15 text-[10px] font-display font-bold text-white keep-white-text">AI</span>
-
-              
-            </div>
-
-            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-              <div class="space-y-2">
-                <h3 class="text-lg font-bold text-white group-hover:text-skybrand transition-colors cursor-pointer" onclick="openProjectModal('monshaat_ai')" data-edit-id="txt_77" data-editable-text="true" contenteditable="true" data-bound-edit="1">بوثات معارض منشآت — AI</h3>
-                <p class="text-xs text-zinc-400 leading-relaxed line-clamp-2" data-edit-id="txt_78" data-editable-text="true" contenteditable="true" data-bound-edit="1">رسم الفكرة المعمارية يدوياً وإعادة إخراجها بالذكاء الاصطناعي وفق هوية هيئة منشآت.</p>
-              </div>
-              <div class="flex items-center justify-between pt-3 border-t border-white/10">
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Procreate</span><span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Leonardo.ai</span><span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Photoshop</span>
-                </div>
-                <button onclick="openProjectModal('monshaat_ai')" class="text-xs font-bold text-crimson hover:text-skybrand transition-colors cursor-pointer shrink-0">
-                  عرض كامل ←
-                </button>
-              </div>
-            </div>
-          </article>
-        
-          <article data-project-id="malicioustree" class="project-card group relative glass-panel rounded-3xl overflow-hidden border border-white/10 hover:border-skybrand/60 transition-all duration-300 flex flex-col">
-            
-
-            <div class="relative aspect-[16/11] bg-[#141418] overflow-hidden cursor-pointer" onclick="openProjectModal('malicioustree')">
-              <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative" style="background: radial-gradient(circle at 80% 20%, #80CCFF28, #141418 70%);">
-                    <span class="font-display text-[11px] tracking-widest uppercase px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300 mb-3">AI</span>
-                    <div class="text-white font-black text-lg leading-snug keep-white-text">الشجرة الشريرة — Malicious Tree</div>
-                    <span class="text-[11px] text-zinc-400 mt-2">ارفعي ملف PDF بالأعلى أو صورة للعمل</span>
-                   </div>
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 border border-white/15 text-[10px] font-display font-bold text-white keep-white-text">AI</span>
-
-              
-            </div>
-
-            <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-              <div class="space-y-2">
-                <h3 class="text-lg font-bold text-white group-hover:text-skybrand transition-colors cursor-pointer" onclick="openProjectModal('malicioustree')" data-edit-id="txt_79" data-editable-text="true" contenteditable="true" data-bound-edit="1">الشجرة الشريرة — Malicious Tree</h3>
-                <p class="text-xs text-zinc-400 leading-relaxed line-clamp-2" data-edit-id="txt_80" data-editable-text="true" contenteditable="true" data-bound-edit="1">تحويل سكتش يدوي مرسوم بالقلم إلى مجسم كرتوني ثلاثي الأبعاد حيوي بالذكاء الاصطناعي.</p>
-              </div>
-              <div class="flex items-center justify-between pt-3 border-t border-white/10">
-                <div class="flex flex-wrap gap-1.5">
-                  <span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Procreate</span><span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-zinc-300">Leonardo.ai</span>
-                </div>
-                <button onclick="openProjectModal('malicioustree')" class="text-xs font-bold text-crimson hover:text-skybrand transition-colors cursor-pointer shrink-0">
-                  عرض كامل ←
-                </button>
-              </div>
-            </div>
-          </article>
+          <!-- Project cards are rendered by renderProjects() in js/app.js -->
         </div>
 
       <!-- Export & Online Publishing Bar -->
       <div class="owner-edit-control glass-panel rounded-2xl p-5 border border-white/10 flex flex-col lg:flex-row items-center justify-between gap-4">
         <div class="space-y-1 text-center lg:text-start">
-          <h3 class="text-white font-bold text-sm sm:text-base flex items-center justify-center lg:justify-start gap-2" data-edit-id="txt_81" data-editable-text="true" contenteditable="true" data-bound-edit="1">
+          <h3 class="text-white font-bold text-sm sm:text-base flex items-center justify-center lg:justify-start gap-2" data-edit-id="txt_81" data-editable-text="true">
             <svg class="w-4 h-4 icon-sky" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
             <span>حفظ ونشر موقعك أونلاين للـ HR والعملاء</span>
           </h3>
-          <p class="text-xs text-zinc-400" data-edit-id="txt_82" data-editable-text="true" contenteditable="true" data-bound-edit="1">يشمل الحفظ والنشر كل صورك، مجسمك الـ 3D، ترتيب أعمالك، ألوان النصوص، وتعديلات الإضاءة.</p>
+          <p class="text-xs text-zinc-400" data-edit-id="txt_82" data-editable-text="true">يشمل الحفظ والنشر كل صورك، مجسمك الـ 3D، ترتيب أعمالك، ألوان النصوص، وتعديلات الإضاءة.</p>
         </div>
         <div class="flex flex-wrap items-center justify-center gap-2.5">
           <button id="exportEditableBtn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl btn-sky-outline text-white text-xs sm:text-sm font-bold cursor-pointer transition-all">
@@ -1172,8 +612,8 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div class="space-y-2">
           <span class="font-display text-crimson text-xs font-bold tracking-[0.25em] uppercase">PROCESS BREAKDOWN</span>
-          <h2 class="text-3xl sm:text-4xl font-black text-white" data-i18n="bdHeading" data-edit-id="bdHeading" data-editable-text="true" contenteditable="true" data-bound-edit="1">مراحل البناء: قبل وبعد</h2>
-          <p class="text-zinc-400 text-sm sm:text-base" data-i18n="bdSub" data-edit-id="bdSub" data-editable-text="true" contenteditable="true" data-bound-edit="1">اسحب المؤشر للمقارنة بين مراحل الـ Wireframe والسكتش وبين النتيجة النهائية.</p>
+          <h2 class="text-3xl sm:text-4xl font-black text-white" data-i18n="bdHeading" data-edit-id="bdHeading" data-editable-text="true">مراحل البناء: قبل وبعد</h2>
+          <p class="text-zinc-400 text-sm sm:text-base" data-i18n="bdSub" data-edit-id="bdSub" data-editable-text="true">اسحب المؤشر للمقارنة بين مراحل الـ Wireframe والسكتش وبين النتيجة النهائية.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <div class="inline-flex p-1 rounded-xl bg-white/5 border border-white/10 gap-1">
@@ -1191,7 +631,7 @@
       <!-- Inline Before/After Editor Panel -->
       <div id="bdEditorPanel" class="hidden owner-edit-control glass-panel rounded-2xl p-5 border border-crimson/40 space-y-4">
         <div class="flex items-center justify-between">
-          <h3 class="text-white font-bold text-sm" data-edit-id="txt_85" data-editable-text="true" contenteditable="true" data-bound-edit="1">تعديل شريحة المقارنة الحالية (<span id="bdEditorName" class="text-crimson">FAJR</span>)</h3>
+          <h3 class="text-white font-bold text-sm" data-edit-id="txt_85" data-editable-text="true">تعديل شريحة المقارنة الحالية (<span id="bdEditorName" class="text-crimson">FAJR</span>)</h3>
           <button id="closeBdEditorBtn" class="text-xs px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer">إغلاق ✕</button>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1265,8 +705,8 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div class="space-y-2">
           <span class="font-display text-crimson text-xs font-bold tracking-[0.25em] uppercase">LIVE 360° 3D INSPECTOR</span>
-          <h2 class="text-3xl sm:text-4xl font-black text-white" data-i18n="labHeading" data-edit-id="labHeading" data-editable-text="true" contenteditable="true" data-bound-edit="1">مختبر 3D التفاعلي — أعمالي الحقيقية</h2>
-          <p class="text-zinc-400 text-sm sm:text-base" data-i18n="labSub" data-edit-id="labSub" data-editable-text="true" contenteditable="true" data-bound-edit="1">حرّك شخصية المشروم (MushroomTech) أو السندباد بزاوية 360° وتفحص التفاصيل والـ Wireframe مباشرة.</p>
+          <h2 class="text-3xl sm:text-4xl font-black text-white" data-i18n="labHeading" data-edit-id="labHeading" data-editable-text="true">مختبر 3D التفاعلي — أعمالي الحقيقية</h2>
+          <p class="text-zinc-400 text-sm sm:text-base" data-i18n="labSub" data-edit-id="labSub" data-editable-text="true">حرّك شخصية المشروم (MushroomTech) أو السندباد بزاوية 360° وتفحص التفاصيل والـ Wireframe مباشرة.</p>
         </div>
         <div class="flex flex-wrap gap-2">
           <button data-sf-id="7e84293498a246ed901fd2ee76937a10" data-sf-title="MushroomTech — شخصية المشروم" data-sf-url="https://sketchfab.com/3d-models/mushroomtech-7e84293498a246ed901fd2ee76937a10" class="sf-model-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-crimson text-white text-xs sm:text-sm font-bold cursor-pointer transition-all shadow-lg">
@@ -1309,11 +749,11 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div class="space-y-2">
           <span class="font-display text-skybrand text-xs font-bold tracking-[0.25em] uppercase">CREATIVE TOOLKIT</span>
-          <h2 class="text-3xl sm:text-4xl font-black text-white" data-i18n="skillsHeading" data-edit-id="skillsHeading" data-editable-text="true" contenteditable="true" data-bound-edit="1">البرامج والأدوات الإبداعية</h2>
+          <h2 class="text-3xl sm:text-4xl font-black text-white" data-i18n="skillsHeading" data-edit-id="skillsHeading" data-editable-text="true">البرامج والأدوات الإبداعية</h2>
         </div>
         <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/5 border border-skybrand/25 text-xs text-zinc-300 w-fit">
           <span class="w-2 h-2 rounded-full bg-crimson shadow-[0_0_8px_#C00000]"></span>
-          <span data-i18n="skillsCertifiedHint" data-edit-id="skillsCertifiedHint" data-editable-text="true" contenteditable="true" data-bound-edit="1">نقطة حمراء = شهادة Adobe معتمدة</span>
+          <span data-i18n="skillsCertifiedHint" data-edit-id="skillsCertifiedHint" data-editable-text="true">نقطة حمراء = شهادة Adobe معتمدة</span>
         </div>
       </div>
 
@@ -1389,8 +829,8 @@
     <div class="max-w-6xl mx-auto space-y-10 reveal visible">
       <div class="space-y-3">
         <span class="font-display text-crimson text-xs font-bold tracking-[0.25em] uppercase">LET’S COLLABORATE</span>
-        <h2 class="text-3xl sm:text-5xl font-black text-white" data-i18n="contactHeading" data-edit-id="contactHeading" data-editable-text="true" contenteditable="true" data-bound-edit="1">عندك فكرة مشروع؟ خلينا نحولها لواقع بصري</h2>
-        <p class="text-zinc-400 max-w-2xl text-sm sm:text-base" data-i18n="contactSub" data-edit-id="contactSub" data-editable-text="true" contenteditable="true" data-bound-edit="1">سواء كنت تبحث عن تصميم منتج ثلاثي الأبعاد، بوث معرض احترافي، هوية بصرية متكاملة، أو عمل فني رقمي — يسعدني تواصلك!</p>
+        <h2 class="text-3xl sm:text-5xl font-black text-white" data-i18n="contactHeading" data-edit-id="contactHeading" data-editable-text="true">عندك فكرة مشروع؟ خلينا نحولها لواقع بصري</h2>
+        <p class="text-zinc-400 max-w-2xl text-sm sm:text-base" data-i18n="contactSub" data-edit-id="contactSub" data-editable-text="true">سواء كنت تبحث عن تصميم منتج ثلاثي الأبعاد، بوث معرض احترافي، هوية بصرية متكاملة، أو عمل فني رقمي — يسعدني تواصلك!</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -1405,7 +845,7 @@
                 </svg>
                 <div>
                   <div class="text-[11px] text-zinc-400">البريد الإلكتروني</div>
-                  <div id="emailValueText" class="text-sm font-display font-bold text-white" data-edit-id="txt_92" data-editable-text="true" contenteditable="true" data-bound-edit="1">ethaar.alzahrani@gmail.com</div>
+                  <div id="emailValueText" class="text-sm font-display font-bold text-white" data-edit-id="txt_92" data-editable-text="true">ethaar.alzahrani@gmail.com</div>
                 </div>
               </div>
               <button id="copyEmailBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl btn-red-outline text-white text-xs font-bold cursor-pointer">
@@ -1424,7 +864,7 @@
                 </svg>
                 <div>
                   <div class="text-[11px] text-zinc-400">الجوال / واتساب</div>
-                  <div id="phoneValueText" data-edit-id="phoneVal" data-editable-text="true" class="text-sm font-display font-bold text-white" contenteditable="true" data-bound-edit="1">0535527687</div>
+                  <div id="phoneValueText" data-edit-id="phoneVal" data-editable-text="true" class="text-sm font-display font-bold text-white">0535527687</div>
                 </div>
               </div>
             </div>
@@ -1435,7 +875,7 @@
               </svg>
               <div>
                 <div class="text-[11px] text-zinc-400">الموقع</div>
-                <div class="text-sm font-bold text-white" data-i18n="locationVal" data-edit-id="locationVal" data-editable-text="true" contenteditable="true" data-bound-edit="1">الدمام، المملكة العربية السعودية</div>
+                <div class="text-sm font-bold text-white" data-i18n="locationVal" data-edit-id="locationVal" data-editable-text="true">الدمام، المملكة العربية السعودية</div>
               </div>
             </div>
           </div>
@@ -1487,12 +927,12 @@
     <div class="max-w-7xl mx-auto">
       <div class="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 text-xs text-zinc-400">
         <div>
-          <p class="font-display text-white font-semibold" data-edit-id="txt_95" data-editable-text="true" contenteditable="true" data-bound-edit="1">Dammam, Saudi Arabia</p>
-          <p class="text-zinc-500 mt-0.5" data-edit-id="txt_96" data-editable-text="true" contenteditable="true" data-bound-edit="1">2D &amp; 3D Design • Products • Booths • AI Visuals</p>
+          <p class="font-display text-white font-semibold" data-edit-id="txt_95" data-editable-text="true">Dammam, Saudi Arabia</p>
+          <p class="text-zinc-500 mt-0.5" data-edit-id="txt_96" data-editable-text="true">2D &amp; 3D Design • Products • Booths • AI Visuals</p>
         </div>
         <div class="text-start sm:text-end">
-          <p data-edit-id="txt_97" data-editable-text="true" contenteditable="true" data-bound-edit="1">© 2026 ETHAR AL ZAHRANI</p>
-          <p class="text-[11px] text-zinc-500 mt-0.5" data-edit-id="txt_98" data-editable-text="true" contenteditable="true" data-bound-edit="1">تلميح: اختصار <span class="font-display text-zinc-300">Ctrl + Shift + E</span> لإظهار/إخفاء أدوات التعديل</p>
+          <p data-edit-id="txt_97" data-editable-text="true">© 2026 ETHAR AL ZAHRANI</p>
+          <p class="text-[11px] text-zinc-500 mt-0.5" data-edit-id="txt_98" data-editable-text="true">تلميح: اختصار <span class="font-display text-zinc-300">Ctrl + Shift + E</span> لإظهار/إخفاء أدوات التعديل</p>
         </div>
       </div>
     </div>
@@ -1533,7 +973,7 @@
   </div>
 
   <!-- ==================== FLOATING TEXT & COLOR EDIT BAR ==================== -->
-  <div id="textEditFloatingBar" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 glass-panel rounded-2xl px-4 py-3 border border-skybrand/50 shadow-2xl flex flex-wrap items-center justify-center gap-3 max-w-[96vw]">
+  <div id="textEditFloatingBar" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 glass-panel rounded-2xl px-4 py-3 border border-skybrand/50 shadow-2xl flex flex-wrap items-center justify-center gap-3 max-w-[96vw]">
     <span class="text-xs font-bold text-white flex items-center gap-1.5">
       <span class="w-2 h-2 rounded-full bg-skybrand animate-ping"></span>
       انقري على أي نص لتعديله أو تغيير لونه
@@ -1586,10 +1026,10 @@
   </div>
 
   <!-- ==================== SHOWREEL MODAL ==================== -->
-  <div id="showreelModal" class="fixed inset-0 z-[60] bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="showreelModal" class="hidden fixed inset-0 z-[60] bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="glass-panel rounded-3xl max-w-4xl w-full border border-white/15 p-5 sm:p-6 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-xl font-black text-white flex items-center gap-2" data-edit-id="txt_101" data-editable-text="true" contenteditable="true" data-bound-edit="1">
+        <h3 class="text-xl font-black text-white flex items-center gap-2" data-edit-id="txt_101" data-editable-text="true">
           <svg class="w-5 h-5 icon-red" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"></rect><polygon points="10 9 15 12 10 15 10 9"></polygon></svg>
           <span>Showreel — إيثار الزهراني</span>
         </h3>
@@ -1598,8 +1038,8 @@
         </button>
       </div>
       <div id="reelViewport" class="aspect-video w-full rounded-2xl bg-black border border-white/10 flex flex-col items-center justify-center p-6 text-center space-y-3 overflow-hidden">
-        <p class="text-white font-bold text-lg keep-white-text" data-edit-id="txt_102" data-editable-text="true" contenteditable="true" data-bound-edit="1">أضيفي رابط فيديو الـ Showreel (YouTube / Vimeo / MP4)</p>
-        <p class="text-xs text-zinc-400 keep-white-text" data-edit-id="txt_103" data-editable-text="true" contenteditable="true" data-bound-edit="1">أو شاهدي فيلم "بين البين" المرشح لجائزة وعي عبر ArtStation</p>
+        <p class="text-white font-bold text-lg keep-white-text" data-edit-id="txt_102" data-editable-text="true">أضيفي رابط فيديو الـ Showreel (YouTube / Vimeo / MP4)</p>
+        <p class="text-xs text-zinc-400 keep-white-text" data-edit-id="txt_103" data-editable-text="true">أو شاهدي فيلم "بين البين" المرشح لجائزة وعي عبر ArtStation</p>
         <a href="https://www.artstation.com/artwork/WBe1ON" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-crimson text-white text-xs font-bold">مشاهدة فيلم بين البين ↗</a>
       </div>
       <div class="owner-edit-control flex flex-wrap gap-2">

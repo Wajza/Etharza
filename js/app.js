@@ -2035,8 +2035,14 @@ f 154 139 141 156
       clone.querySelector('#manageModal')?.classList.add('hidden');
       clone.querySelector('#allTextsModal')?.classList.add('hidden');
       clone.querySelector('#publishOnlineModal')?.classList.add('hidden');
+      clone.querySelector('#showreelModal')?.classList.add('hidden');
       clone.querySelector('#heroLightPanel')?.classList.add('hidden');
       clone.querySelector('#reorderHelperBanner')?.classList.add('hidden');
+      // Strip live editing state so the exported page starts clean and re-binds its edit handlers
+      clone.querySelector('body')?.classList.remove('text-edit-mode');
+      clone.querySelectorAll('[contenteditable]').forEach((el) => el.removeAttribute('contenteditable'));
+      clone.querySelectorAll('[data-bound-edit]').forEach((el) => el.removeAttribute('data-bound-edit'));
+      clone.querySelectorAll('.active-color-target').forEach((el) => el.classList.remove('active-color-target'));
       if (cleanForClients) clone.querySelector('body')?.classList.add('client-view-mode');
       else clone.querySelector('body')?.classList.remove('client-view-mode');
 
