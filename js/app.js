@@ -871,7 +871,7 @@ f 154 139 141 156
       });
     }
 
-    function setHeroModelObject(newObj, badgeLabel) {
+    function setHeroModelObject(newObj) {
       if (!heroModelPivot) return;
       while (heroModelPivot.children.length > 0) {
         heroModelPivot.remove(heroModelPivot.children[0]);
@@ -894,9 +894,6 @@ f 154 139 141 156
       currentTargetObject = newObj;
       computeGeometryStats(newObj);
       applyWireframeMode(currentWfMode);
-
-      const badge = document.getElementById('hero3dBadgeText');
-      if (badge && badgeLabel) badge.textContent = badgeLabel;
     }
 
     function updateFrameVisibility() {
@@ -923,7 +920,20 @@ f 154 139 141 156
       const h = container.clientHeight || 480;
 
       heroCamera = new THREE.PerspectiveCamera(42, w / h, 0.1, 100);
-      heroCamera.position.set(0, 0.25, 5.3);
+      // Closest camera distance at which the whole scene (outer cube corners and
+      // rings, radius about 2.75 around the centre) still fits inside the canvas.
+      // Zooming in stops there, so nothing is ever cut off at the edges.
+      const SCENE_RADIUS = 2.75;
+      const minHeroDistance = () => {
+        const halfV = THREE.MathUtils.degToRad(heroCamera.fov / 2);
+        const halfH = Math.atan(Math.tan(halfV) * heroCamera.aspect);
+        return SCENE_RADIUS / Math.sin(Math.min(halfV, halfH));
+      };
+      const MAX_HERO_DISTANCE = 13;
+      const clampHeroZoom = () => {
+        heroCamera.position.z = Math.max(minHeroDistance(), Math.min(MAX_HERO_DISTANCE, heroCamera.position.z));
+      };
+      heroCamera.position.set(0, 0, minHeroDistance() * 1.08);
 
       heroRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
       heroRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
@@ -1000,7 +1010,7 @@ f 154 139 141 156
       heroFrameGroup.add(outerRingGroup);
 
       // Load Real EZ 3D Logo from Exact OBJ Topology & Apply Saved Lighting
-      setHeroModelObject(buildRealEZLogoFromOBJ(EZ_LOGO_OBJ_DATA), 'EZ 3D LOGO • AUTO-SPIN');
+      setHeroModelObject(buildRealEZLogoFromOBJ(EZ_LOGO_OBJ_DATA));
       updateFrameVisibility();
       applyHeroLighting(heroLightingState);
 
@@ -1030,7 +1040,8 @@ f 154 139 141 156
       // Wheel Zoom
       dom.addEventListener('wheel', (e) => {
         e.preventDefault();
-        heroCamera.position.z = Math.max(2.6, Math.min(9.5, heroCamera.position.z + e.deltaY * 0.003));
+        heroCamera.position.z += e.deltaY * 0.004;
+        clampHeroZoom();
       }, { passive: false });
 
       // Responsive Resize: follow the container's real size (it can change after the styles load)
@@ -1040,6 +1051,7 @@ f 154 139 141 156
         const nh = container.clientHeight || 400;
         heroCamera.aspect = nw / nh;
         heroCamera.updateProjectionMatrix();
+        clampHeroZoom();
         heroRenderer.setSize(nw, nh);
       };
       window.addEventListener('resize', resizeHero);
@@ -1276,6 +1288,43 @@ f 154 139 141 156
 
       document.body.classList.add('grid-canvas-ready');
       requestAnimationFrame(frame);
+    }
+
+    // ==================== HERO 3D CONTROLS ALIGNMENT ====================
+    // On wide screens the two hero columns sit side by side; line the 3D controls
+    // up with the "Available for..." badge (same vertical centre). On narrow
+    // screens the stage is below the text, so the controls keep their CSS position.
+    function initHeroHudAlignment() {
+      const hud = document.getElementById('hero3dHud');
+      const stage = document.getElementById('hero3dStageCard');
+      const badge = document.querySelector('[data-i18n="heroBadge"]')?.parentElement;
+      if (!hud || !stage || !badge) return;
+      const wide = window.matchMedia('(min-width: 1024px)');
+
+      const panel = document.getElementById('heroLightPanel');
+      const align = () => {
+        if (!wide.matches) {
+          hud.style.top = '';
+          if (panel) panel.style.top = '';
+          return;
+        }
+        const stageTop = stage.getBoundingClientRect().top;
+        const b = badge.getBoundingClientRect();
+        const top = Math.max(0, Math.round(b.top + b.height / 2 - hud.offsetHeight / 2 - stageTop));
+        hud.style.top = top + 'px';
+        // Keep the lighting panel just below the controls.
+        if (panel) panel.style.top = (top + hud.offsetHeight + 8) + 'px';
+      };
+
+      align();
+      window.addEventListener('resize', align);
+      if ('ResizeObserver' in window) {
+        const ro = new ResizeObserver(align);
+        ro.observe(stage);
+        ro.observe(badge);
+        ro.observe(hud);
+      }
+      document.fonts?.ready.then(align);
     }
 
     // ==================== SOFTWARE RIBBON (AUTO-SCROLL + WHEEL + DRAG) ====================
@@ -1776,6 +1825,7 @@ f 154 139 141 156
         initBlueCursorSparks();
         initWindGrid();
         initToolsRibbon();
+        initHeroHudAlignment();
         initHero3D();
         initCompareSlider();
 
