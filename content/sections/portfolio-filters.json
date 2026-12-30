@@ -13,5 +13,10 @@
     "id": "ai",
     "labelAr": "AI",
     "labelEn": "AI"
+  },
+  {
+    "id": "hybrid",
+    "labelAr": "Hybrid",
+    "labelEn": "Hybrid"
   }
 ]

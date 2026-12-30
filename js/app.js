@@ -445,6 +445,7 @@ f 154 139 141 156
         noMedia: 'اضغط على "مشاهدة العمل الأصلي" بالأسفل لرؤية العمل كاملاً.',
         reelVolumeTitle: 'مستوى الصوت',
         reelProgressTitle: 'تقدّم المقطع',
+        noProjects: 'لا توجد أعمال في هذا القسم بعد.',
         reelSoundOff: 'الصوت مغلق',
         reelSoundOn: 'الصوت يعمل',
 
@@ -479,6 +480,7 @@ f 154 139 141 156
         noMedia: 'Click "View Original Work" below to see the full project.',
         reelVolumeTitle: 'Volume',
         reelProgressTitle: 'Video progress',
+        noProjects: 'No work in this category yet.',
         reelSoundOff: 'Sound off',
         reelSoundOn: 'Sound on',
 
@@ -1465,6 +1467,10 @@ f 154 139 141 156
       if (!grid) return;
 
       const visible = siteContent.projects.filter((p) => activeFilter === 'all' || p.category === activeFilter);
+      if (!visible.length) {
+        grid.innerHTML = `<p class="col-span-full py-16 text-center text-sm text-zinc-400">${escapeHtml(t('noProjects'))}</p>`;
+        return;
+      }
       grid.innerHTML = visible.map((p) => {
         const imgSrc = projectImage(p);
         const title = projectTitle(p);
