@@ -2,7 +2,6 @@
 // viewer's sides. Models come from content/sections/lab.json → models
 // (7. 3D Lab in Pages CMS); the arrows loop from the last model to the first.
 
-const LAB_SHOP_LINK = 'https://www.fab.com/sellers/Etharza';
 let activeLabIndex = 0;
 
 // The model's ID from its page link (the 32-character code at the end), or
@@ -34,8 +33,6 @@ function renderLab() {
   if (titleEl) titleEl.textContent = title;
   const counter = document.getElementById('labCounter');
   if (counter) counter.textContent = models.length > 1 ? `${activeLabIndex + 1} / ${models.length}` : '';
-  const link = document.getElementById('sfLabExternalLink');
-  if (link) link.href = /^https?:\/\//i.test(model.link || '') ? model.link : LAB_SHOP_LINK;
 
   // One model: nothing to move to.
   ['labPrev', 'labNext'].forEach((id) => {

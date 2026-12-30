@@ -52,7 +52,7 @@ connection is needed for those resources.
   - `portfolio-filters.json`: the portfolio filter buttons (after "All").
   - `portfolio.json`: the portfolio heading and the projects.
   - `before-after.json`: the before/after heading and slides.
-  - `lab.json`: the 3D lab heading and its 3D models (title, model link, optional Fab link).
+  - `lab.json`: the 3D lab heading and its 3D models (title and model link).
   - `skills.json`: the skills heading and the tools in the moving ribbon (tick a tool's certificate for a red dot).
   - `contact.json`: the contact heading and links.
 - `images/` holds images uploaded through Pages CMS, plus the Fab logo (`fab.svg`).

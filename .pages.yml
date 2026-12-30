@@ -267,10 +267,6 @@ content:
             description: Paste the model's page link, or the code at the end of it.
             type: string
             required: true
-          - name: link
-            label: '"Get it on FAB" link (optional)'
-            description: Leave empty to open the Fab shop page.
-            type: string
 
   - name: skills
     label: 8. Skills
