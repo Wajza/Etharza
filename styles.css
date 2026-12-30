@@ -621,3 +621,58 @@
 
     /* Clean Client Export Mode (Hides owner editing controls unless Ctrl+Shift+E is pressed) */
     body.client-view-mode .owner-edit-control { display: none !important; }
+
+    /* Contact Icon Tiles */
+    .contact-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 1.1rem 0.5rem;
+      border-radius: 1.25rem;
+      background: rgba(34, 34, 34, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #E3E2DE;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .contact-tile:hover,
+    .contact-tile:focus-visible {
+      border-color: #C00000;
+      transform: translateY(-3px);
+      outline: none;
+    }
+    .contact-icon {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.06);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .contact-tile:hover .contact-icon,
+    .contact-tile:focus-visible .contact-icon {
+      background: #C00000;
+      color: #FFFFFF;
+    }
+    .brand-icon {
+      width: 1.35rem;
+      height: 1.35rem;
+      background-color: currentColor;
+      -webkit-mask: var(--icon) center / contain no-repeat;
+      mask: var(--icon) center / contain no-repeat;
+    }
+    .contact-svg {
+      width: 1.35rem;
+      height: 1.35rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .contact-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+    }

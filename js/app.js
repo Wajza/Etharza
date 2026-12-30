@@ -1834,6 +1834,9 @@ f 154 139 141 156
         if (customVal !== undefined) el.textContent = customVal;
         else if (fallback !== undefined) el.textContent = fallback;
       });
+      document.querySelectorAll('[data-label-ar]').forEach((el) => {
+        el.textContent = lang === 'ar' ? el.dataset.labelAr : el.dataset.labelEn;
+      });
       syncHeroNameSvg();
       renderProjects();
     }
@@ -2721,18 +2724,6 @@ f 154 139 141 156
           localStorage.setItem('etharReelUrl', url);
           document.getElementById('reelViewport').innerHTML = html;
           showToast('تم تفعيل فيديو Showreel بنجاح');
-        });
-
-        // Copy Email & Contact Form
-        document.getElementById('copyEmailBtn')?.addEventListener('click', () => {
-          const emailEl = document.getElementById('emailValueText');
-          if (!emailEl) return;
-          copyTextAndNotify(emailEl.textContent.trim(), 'تم نسخ البريد الإلكتروني بنجاح');
-        });
-        document.getElementById('contactForm')?.addEventListener('submit', (e) => {
-          e.preventDefault();
-          e.target.reset();
-          showToast('شكراً لتواصلك! تم استلام رسالتك بنجاح');
         });
 
         // Export & Online HR Publishing Modal Controls
