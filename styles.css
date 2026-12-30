@@ -713,3 +713,13 @@ html[dir="rtl"] .bd-arrow svg {
 .project-cover-empty {
   background: radial-gradient(circle at 80% 20%, rgba(128, 204, 255, 0.16), #141418 70%);
 }
+
+/* Skills: a legend mark (dot) before a tool name and in the legend. */
+.skill-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  background: var(--dot);
+  box-shadow: 0 0 8px var(--dot);
+}

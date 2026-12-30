@@ -53,6 +53,8 @@ function applyLanguage(lang) {
   syncHeroNameSvg();
   renderHeroStats();
   applyAvailability();
+  renderSkillsLegend();
+  renderToolsRibbon();
   renderFilters();
   renderProjects();
   renderBreakdownTabs();
@@ -83,7 +85,6 @@ async function initSite() {
     initWindGrid();
     initToolsRibbon();
     initBreakdownStrip();
-    initHeroHudAlignment();
     initHero3D();
     initHero3DControls();
     initCompareSlider();

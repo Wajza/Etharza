@@ -6,5 +6,57 @@
   "en": {
     "skillsHeading": "Creative Software & Toolkit",
     "skillsCertifiedHint": "Red Dot = Adobe Certified"
-  }
+  },
+  "tools": [
+    {
+      "name": "Unreal Engine 5",
+      "certified": false,
+      "marks": []
+    },
+    {
+      "name": "Autodesk Maya",
+      "certified": false,
+      "marks": []
+    },
+    {
+      "name": "ZBrush",
+      "certified": false,
+      "marks": []
+    },
+    {
+      "name": "Blender",
+      "certified": false,
+      "marks": []
+    },
+    {
+      "name": "Substance 3D Painter",
+      "certified": false,
+      "marks": []
+    },
+    {
+      "name": "Photoshop",
+      "certified": true,
+      "marks": []
+    },
+    {
+      "name": "Illustrator",
+      "certified": true,
+      "marks": []
+    },
+    {
+      "name": "After Effects",
+      "certified": false,
+      "marks": []
+    },
+    {
+      "name": "DaVinci Resolve",
+      "certified": false,
+      "marks": []
+    },
+    {
+      "name": "Procreate",
+      "certified": false,
+      "marks": []
+    }
+  ]
 }

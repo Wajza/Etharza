@@ -43,7 +43,7 @@
   </script>
 
   <!-- ?v= makes browsers fetch the new file after a change: bump it (on the stylesheet and every script) whenever styles.css or any js/ file changes -->
-  <link rel="stylesheet" href="styles.css?v=20261230f">
+  <link rel="stylesheet" href="styles.css?v=20261230h">
 </head>
 <body class="bg-arch-grid antialiased selection:bg-crimson selection:text-white">
 
@@ -208,7 +208,7 @@
       <div class="lg:col-span-6 relative">
         <div id="hero3dStageCard" class="relative w-full aspect-square max-w-[640px] mx-auto lg:max-w-none">
           <!-- HUD: Wireframe Modes + Pause + Lighting Studio + Outer Frame -->
-          <div id="hero3dHud" class="absolute top-3.5 inset-x-3.5 z-20 flex flex-wrap items-center justify-between gap-1.5 pointer-events-none">
+          <div id="hero3dHud" class="absolute top-0 inset-x-3.5 z-20 flex flex-wrap items-center justify-between gap-1.5 pointer-events-none">
             <!-- Wireframe Mode Switcher: Solid | Quads | Tris | Hybrid -->
             <div class="pointer-events-auto inline-flex items-center p-1 rounded-xl bg-black/75 border border-white/15 backdrop-blur-md gap-1">
               <button data-wf-mode="solid" class="wf-mode-btn px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-display font-bold bg-crimson text-white transition-all cursor-pointer">SOLID</button>
@@ -235,7 +235,7 @@
           </div>
 
           <!-- Floating 3D Lighting Control Panel -->
-          <div id="heroLightPanel" class="hidden absolute top-14 left-3.5 z-30 w-64 rounded-2xl bg-[#141418]/95 backdrop-blur-xl border border-skybrand/40 p-3.5 shadow-2xl space-y-3 text-xs">
+          <div id="heroLightPanel" class="hidden absolute top-[46px] left-3.5 z-30 w-64 rounded-2xl bg-[#141418]/95 backdrop-blur-xl border border-skybrand/40 p-3.5 shadow-2xl space-y-3 text-xs">
             <div class="flex items-center justify-between border-b border-white/10 pb-2">
               <span class="font-bold text-white flex items-center gap-1.5">
                 <svg class="w-3.5 h-3.5 icon-sky" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"></path></svg>
@@ -607,75 +607,14 @@
           <span class="font-display text-skybrand text-xs font-bold tracking-[0.25em] uppercase">CREATIVE TOOLKIT</span>
           <h2 class="text-3xl sm:text-4xl font-black text-white" data-i18n="skillsHeading">البرامج والأدوات الإبداعية</h2>
         </div>
-        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/5 border border-skybrand/25 text-xs text-zinc-300 w-fit">
-          <span class="w-2 h-2 rounded-full bg-crimson shadow-[0_0_8px_#C00000]"></span>
-          <span data-i18n="skillsCertifiedHint">نقطة حمراء = شهادة Adobe معتمدة</span>
-        </div>
+        <!-- Legend: built from content/sections/skills.json and skills-legend.json -->
+        <div id="skillsLegend" class="flex flex-wrap gap-2 sm:justify-end"></div>
       </div>
 
-      <!-- Continuous Single-Row Scrolling Software Ribbon (Text Only, No Icons) -->
+      <!-- Tools ribbon: scrolls on its own; wheel, drag or swipe also move it -->
       <div class="tools-marquee-wrap relative overflow-hidden py-5 border-y border-white/10" dir="ltr">
-        <div id="softwareLogosMarqueeTrack" class="tools-marquee-track">
-          <!-- Set 1 -->
-          <div class="flex items-center shrink-0 gap-8 sm:gap-10 pr-8 sm:pr-10 whitespace-nowrap">
-            <span class="ribbon-tool-item font-display font-bold text-lg sm:text-2xl tracking-wider text-white">Unreal Engine 5</span>
-            <span class="text-skybrand/50 text-xs select-none">◆</span>
-            <span class="ribbon-tool-item font-display font-bold text-lg sm:text-2xl tracking-wider text-skybrand">Autodesk Maya</span>
-            <span class="text-skybrand/50 text-xs select-none">◆</span>
-            <span class="ribbon-tool-item font-display font-bold text-lg sm:text-2xl tracking-wider text-white">ZBrush</span>
-            <span class="text-skybrand/50 text-xs select-none">◆</span>
-            <span class="ribbon-tool-item font-display font-bold text-lg sm:text-2xl tracking-wider text-skybrand">Blender</span>
-            <span class="text-skybrand/50 text-xs select-none">◆</span>
-            <span class="ribbon-tool-item font-display font-bold text-lg sm:text-2xl tracking-wider text-white">Substance 3D Painter</span>
-            <span class="text-skybrand/50 text-xs select-none">◆</span>
-            <span class="ribbon-tool-item inline-flex items-center gap-2 font-display font-bold text-lg sm:text-2xl tracking-wider text-skybrand" title="Adobe Certified">
-              <span class="w-2 h-2 rounded-full bg-crimson shadow-[0_0_8px_#C00000]"></span>
-              <span>Photoshop</span>
-            </span>
-            <span class="text-skybrand/50 text-xs select-none">◆</span>
-            <span class="ribbon-tool-item inline-flex items-center gap-2 font-display font-bold text-lg sm:text-2xl tracking-wider text-white" title="Adobe Certified">
-              <span class="w-2 h-2 rounded-full bg-crimson shadow-[0_0_8px_#C00000]"></span>
-              <span>Illustrator</span>
-            </span>
-            <span class="text-skybrand/50 text-xs select-none">◆</span>
-            <span class="ribbon-tool-item font-display font-bold text-lg sm:text-2xl tracking-wider text-skybrand">After Effects</span>
-            <span class="text-skybrand/50 text-xs select-none">◆</span>
-            <span class="ribbon-tool-item font-display font-bold text-lg sm:text-2xl tracking-wider text-white">DaVinci Resolve</span>
-            <span class="text-skybrand/50 text-xs select-none">◆</span>
-            <span class="ribbon-tool-item font-display font-bold text-lg sm:text-2xl tracking-wider text-skybrand">Procreate</span>
-            <span class="text-skybrand/50 text-xs select-none">◆</span>
-          </div>
-
-          <!-- Set 2 (Seamless Infinite Loop Duplicate) -->
-          <div class="flex items-center shrink-0 gap-8 sm:gap-10 pr-8 sm:pr-10 whitespace-nowrap" aria-hidden="true">
-            <span class="ribbon-tool-item font-display font-bold text-lg sm:text-2xl tracking-wider text-white">Unreal Engine 5</span>
-            <span class="text-skybrand/50 text-xs select-none">◆</span>
-            <span class="ribbon-tool-item font-display font-bold text-lg sm:text-2xl tracking-wider text-skybrand">Autodesk Maya</span>
-            <span class="text-skybrand/50 text-xs select-none">◆</span>
-            <span class="ribbon-tool-item font-display font-bold text-lg sm:text-2xl tracking-wider text-white">ZBrush</span>
-            <span class="text-skybrand/50 text-xs select-none">◆</span>
-            <span class="ribbon-tool-item font-display font-bold text-lg sm:text-2xl tracking-wider text-skybrand">Blender</span>
-            <span class="text-skybrand/50 text-xs select-none">◆</span>
-            <span class="ribbon-tool-item font-display font-bold text-lg sm:text-2xl tracking-wider text-white">Substance 3D Painter</span>
-            <span class="text-skybrand/50 text-xs select-none">◆</span>
-            <span class="ribbon-tool-item inline-flex items-center gap-2 font-display font-bold text-lg sm:text-2xl tracking-wider text-skybrand">
-              <span class="w-2 h-2 rounded-full bg-crimson shadow-[0_0_8px_#C00000]"></span>
-              <span>Photoshop</span>
-            </span>
-            <span class="text-skybrand/50 text-xs select-none">◆</span>
-            <span class="ribbon-tool-item inline-flex items-center gap-2 font-display font-bold text-lg sm:text-2xl tracking-wider text-white">
-              <span class="w-2 h-2 rounded-full bg-crimson shadow-[0_0_8px_#C00000]"></span>
-              <span>Illustrator</span>
-            </span>
-            <span class="text-skybrand/50 text-xs select-none">◆</span>
-            <span class="ribbon-tool-item font-display font-bold text-lg sm:text-2xl tracking-wider text-skybrand">After Effects</span>
-            <span class="text-skybrand/50 text-xs select-none">◆</span>
-            <span class="ribbon-tool-item font-display font-bold text-lg sm:text-2xl tracking-wider text-white">DaVinci Resolve</span>
-            <span class="text-skybrand/50 text-xs select-none">◆</span>
-            <span class="ribbon-tool-item font-display font-bold text-lg sm:text-2xl tracking-wider text-skybrand">Procreate</span>
-            <span class="text-skybrand/50 text-xs select-none">◆</span>
-          </div>
-        </div>
+        <!-- Tools: built from content/sections/skills.json (two copies, for the loop) -->
+        <div id="softwareLogosMarqueeTrack" class="tools-marquee-track"></div>
       </div>
     </div>
   </section>
@@ -763,14 +702,15 @@
   </div>
 
   <!-- Application behavior -->
-  <script src="js/ez-logo-data.js?v=20261230f"></script>
-  <script src="js/core.js?v=20261230f"></script>
-  <script src="js/hero-3d.js?v=20261230f"></script>
-  <script src="js/hero.js?v=20261230f"></script>
-  <script src="js/effects.js?v=20261230f"></script>
-  <script src="js/portfolio.js?v=20261230f"></script>
-  <script src="js/before-after.js?v=20261230f"></script>
-  <script src="js/showreel.js?v=20261230f"></script>
-  <script src="js/app.js?v=20261230f"></script>
+  <script src="js/ez-logo-data.js?v=20261230h"></script>
+  <script src="js/core.js?v=20261230h"></script>
+  <script src="js/hero-3d.js?v=20261230h"></script>
+  <script src="js/hero.js?v=20261230h"></script>
+  <script src="js/effects.js?v=20261230h"></script>
+  <script src="js/portfolio.js?v=20261230h"></script>
+  <script src="js/skills.js?v=20261230h"></script>
+  <script src="js/before-after.js?v=20261230h"></script>
+  <script src="js/showreel.js?v=20261230h"></script>
+  <script src="js/app.js?v=20261230h"></script>
 
 </body></html>

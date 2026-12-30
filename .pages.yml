@@ -273,9 +273,55 @@ content:
         fields:
           - { name: skillsHeading, label: Heading, type: string }
           - { name: skillsCertifiedHint, label: Red dot hint, type: string }
+      - name: tools
+        label: Tools (the moving ribbon)
+        description: Drag to reorder. Tick "Has a certificate" for a red dot; pick extra marks from 9. Skills legend.
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Tool name, type: string, required: true }
+          - { name: certified, label: Has a certificate (red dot), type: boolean, default: false }
+          - name: marks
+            label: Other marks (optional)
+            description: Choose from the list in 9. Skills legend.
+            type: reference
+            options:
+              collection: skillsLegend
+              multiple: true
+              value: '{id}'
+              label: '{labelEn}'
+
+  - name: skillsLegend
+    label: 9. Skills legend
+    description: Extra marks under the Skills heading (the red certificate dot is always shown). Each tool picks its marks in 8. Skills.
+    type: file
+    path: content/sections/skills-legend.json
+    format: json
+    list: true
+    fields:
+      - name: id
+        label: ID
+        description: Short and unique, no spaces, for example daily. Do not change it once tools use it.
+        type: string
+        required: true
+      - { name: labelAr, label: Text (Arabic), type: string, required: true }
+      - { name: labelEn, label: Text (English), type: string, required: true }
+      - name: color
+        label: Dot color
+        type: select
+        required: true
+        default: sky
+        options:
+          values:
+            - { value: sky, label: Sky blue }
+            - { value: red, label: Red }
+            - { value: white, label: Off-white }
+            - { value: green, label: Green }
+            - { value: gold, label: Gold }
+            - { value: purple, label: Purple }
 
   - name: contact
-    label: 9. Contact
+    label: 10. Contact
     type: file
     path: content/sections/contact.json
     format: json

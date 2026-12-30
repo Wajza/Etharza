@@ -492,45 +492,6 @@ function initHero3D() {
   animateHero();
 }
 
-// ==================== HERO 3D CONTROLS ALIGNMENT ====================
-// On wide screens the two hero columns sit side by side; line the 3D controls
-// up with the first line of the hero text (same vertical centre). On narrow
-// screens the stage is below the text, so the controls keep their CSS position.
-function initHeroHudAlignment() {
-  const hud = document.getElementById('hero3dHud');
-  const stage = document.getElementById('hero3dStageCard');
-  const subtitle = document.querySelector('#home [data-i18n="heroSubtitle"]');
-  if (!hud || !stage || !subtitle) return;
-  const wide = window.matchMedia('(min-width: 1024px)');
-
-  const panel = document.getElementById('heroLightPanel');
-  const align = () => {
-    if (!wide.matches) {
-      hud.style.top = '';
-      if (panel) panel.style.top = '';
-      return;
-    }
-    const stageTop = stage.getBoundingClientRect().top;
-    const b = subtitle.getBoundingClientRect();
-    const top = Math.max(0, b.top + b.height / 2 - hud.offsetHeight / 2 - stageTop);
-    hud.style.top = top + 'px';
-    // Keep the lighting panel just below the controls.
-    if (panel) panel.style.top = (top + hud.offsetHeight + 8) + 'px';
-  };
-
-  align();
-  window.addEventListener('resize', align);
-  if ('ResizeObserver' in window) {
-    const ro = new ResizeObserver(align);
-    // The text moves whenever either hero column changes height (the columns
-    // are centred against each other), so watch the columns as well.
-    [stage, subtitle, hud, subtitle.parentElement, stage.parentElement, stage.closest('.grid')]
-      .filter(Boolean)
-      .forEach((el) => ro.observe(el));
-  }
-  document.fonts?.ready.then(align);
-}
-
 // ==================== HERO 3D BUTTONS ====================
 function initHero3DControls() {
   // Solid / Quads / Tris / Hybrid

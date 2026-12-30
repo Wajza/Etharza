@@ -8,8 +8,8 @@
 // plus that section's own data (projects, slides, links...). Pages CMS edits
 // those files on GitHub, and GitHub Pages republishes the site, so every
 // change reaches every visitor.
-const CONTENT_SECTIONS = ['menu', 'hero', 'showreel', 'portfolio-filters', 'portfolio', 'before-after', 'lab', 'skills', 'contact'];
-let siteContent = { projects: [], site: { available: true, contact: {}, beforeAfter: [], showreelUrl: '', stats: [] } };
+const CONTENT_SECTIONS = ['menu', 'hero', 'showreel', 'portfolio-filters', 'portfolio', 'before-after', 'lab', 'skills', 'skills-legend', 'contact'];
+let siteContent = { projects: [], filters: [], tools: [], skillsLegend: [], site: { available: true, contact: {}, beforeAfter: [], showreelUrl: '', stats: [] } };
 
 function safeJsonParse(raw, fallback) {
   if (!raw || typeof raw !== 'string') return fallback;
@@ -51,6 +51,8 @@ async function loadSiteContent() {
     // Each project gets an internal key from its place in the list (there is no ID field to fill in).
     projects: list(sec.portfolio.projects).map((p, i) => ({ ...p, key: `p${i}` })),
     filters: list(sec['portfolio-filters']).filter((f) => f && f.id),
+    tools: list(sec.skills.tools).filter((x) => x && x.name),
+    skillsLegend: list(sec['skills-legend']).filter((x) => x && x.id),
     site: {
       available: sec.hero.available !== false,
       showreelUrl: sec.showreel.videoFile || sec.showreel.videoUrl || '', // an uploaded file wins over the link
