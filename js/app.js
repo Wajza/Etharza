@@ -1319,7 +1319,7 @@ f 154 139 141 156
     function initHeroHudAlignment() {
       const hud = document.getElementById('hero3dHud');
       const stage = document.getElementById('hero3dStageCard');
-      const badge = document.querySelector('[data-i18n="heroBadge"]')?.parentElement;
+      const badge = document.getElementById('heroAvailBadge');
       if (!hud || !stage || !badge) return;
       const wide = window.matchMedia('(min-width: 1024px)');
 
@@ -1332,7 +1332,7 @@ f 154 139 141 156
         }
         const stageTop = stage.getBoundingClientRect().top;
         const b = badge.getBoundingClientRect();
-        const top = Math.max(0, Math.round(b.top + b.height / 2 - hud.offsetHeight / 2 - stageTop));
+        const top = Math.max(0, b.top + b.height / 2 - hud.offsetHeight / 2 - stageTop);
         hud.style.top = top + 'px';
         // Keep the lighting panel just below the controls.
         if (panel) panel.style.top = (top + hud.offsetHeight + 8) + 'px';
@@ -1342,9 +1342,11 @@ f 154 139 141 156
       window.addEventListener('resize', align);
       if ('ResizeObserver' in window) {
         const ro = new ResizeObserver(align);
-        ro.observe(stage);
-        ro.observe(badge);
-        ro.observe(hud);
+        // The badge moves whenever either hero column changes height (the columns
+        // are centred against each other), so watch the columns as well.
+        [stage, badge, hud, badge.parentElement, stage.parentElement, stage.closest('.grid')]
+          .filter(Boolean)
+          .forEach((el) => ro.observe(el));
       }
       document.fonts?.ready.then(align);
     }

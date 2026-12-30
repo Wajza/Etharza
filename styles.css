@@ -573,3 +573,16 @@
     input, textarea {
       cursor: text !important;
     }
+
+/* Hero: the 3D control boxes are the same height as the availability badge. */
+#heroAvailBadge {
+  min-height: 38px;
+}
+#hero3dHud > div {
+  height: 38px;
+}
+#hero3dHud .wf-mode-btn {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+}
