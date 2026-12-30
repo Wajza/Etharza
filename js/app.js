@@ -318,7 +318,7 @@ f 154 139 141 156
     // plus that section's own data (projects, slides, links...). Pages CMS edits
     // those files on GitHub, and GitHub Pages republishes the site, so every
     // change reaches every visitor.
-    const CONTENT_SECTIONS = ['menu', 'hero', 'portfolio', 'before-after', 'lab', 'skills', 'contact'];
+    const CONTENT_SECTIONS = ['menu', 'hero', 'showreel', 'portfolio', 'before-after', 'lab', 'skills', 'contact'];
     let siteContent = { projects: [], site: { available: true, contact: {}, beforeAfter: [], showreelUrl: '', stats: [] } };
 
     function safeJsonParse(raw, fallback) {
@@ -361,7 +361,7 @@ f 154 139 141 156
         projects: list(sec.portfolio.projects),
         site: {
           available: sec.hero.available !== false,
-          showreelUrl: sec.hero.showreelUrl || '',
+          showreelUrl: sec.showreel.videoUrl || '',
           stats: list(sec.hero.stats),
           beforeAfter: list(sec['before-after'].slides),
           contact: sec.contact.links || {}
@@ -445,6 +445,9 @@ f 154 139 141 156
         reelSoon: 'الـ Showreel قريباً',
         reelMeanwhile: 'وحتى ذلك الحين، شاهد فيلم "بين البين" المرشح لجائزة وعي عبر ArtStation',
         reelWatchInBetween: 'مشاهدة فيلم بين البين ↗',
+        reelSoundOff: 'الصوت مغلق',
+        reelSoundOn: 'الصوت يعمل',
+        reelPauseTitle: 'إيقاف مؤقت / تشغيل',
         contentError: 'تعذر تحميل محتوى الموقع'
       },
       en: {
@@ -477,6 +480,9 @@ f 154 139 141 156
         reelSoon: 'Showreel coming soon',
         reelMeanwhile: 'Meanwhile, watch "In Between", nominated for the Wa\'ai Award, on ArtStation',
         reelWatchInBetween: 'Watch In Between ↗',
+        reelSoundOff: 'Sound off',
+        reelSoundOn: 'Sound on',
+        reelPauseTitle: 'Pause / play',
         contentError: 'Could not load the site content'
       }
     };
@@ -1616,11 +1622,6 @@ f 154 139 141 156
       });
     }
 
-    function openShowreel() {
-      const html = buildVideoEmbedHtml(siteContent.site.showreelUrl);
-      if (html) document.getElementById('reelViewport').innerHTML = html;
-      document.getElementById('showreelModal')?.classList.remove('hidden');
-    }
 
     // ==================== 12. HERO NAME, LANGUAGE & THEME ====================
     /**
@@ -1752,6 +1753,178 @@ f 154 139 141 156
       });
     }
 
+    // ==================== SHOWREEL (SCROLL-GROW VIDEO) ====================
+    // The video plays muted on its own while it is on screen. On wide screens the
+    // section is taller than the window and its stage sticks while you scroll
+    // through it: the video grows from a card to full size as you scroll down,
+    // holds, then shrinks again as you scroll away (and the reverse going up).
+    // Phones and "reduce motion" get a plain 16:9 video instead.
+    const reel = { kind: '', el: null, muted: true, userPaused: false, inView: false };
+
+    function reelSource(url) {
+      if (!url) return null;
+      const yt = url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      if (yt) return { kind: 'youtube', id: yt[1] };
+      const vm = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+      if (vm) return { kind: 'vimeo', id: vm[1] };
+      if (/\.(mp4|webm|mov)(\?|#|$)/i.test(url)) return { kind: 'file', src: assetUrl(url) };
+      return null;
+    }
+
+    // Tell the embedded player what to do (YouTube and Vimeo listen for postMessage).
+    function reelCommand(action) {
+      const { kind, el } = reel;
+      if (!el) return;
+      if (kind === 'file') {
+        if (action === 'play') el.play().catch(() => {});
+        if (action === 'pause') el.pause();
+        if (action === 'mute') el.muted = true;
+        if (action === 'unmute') { el.muted = false; el.volume = 1; }
+        return;
+      }
+      const win = el.contentWindow;
+      if (!win) return;
+      if (kind === 'youtube') {
+        const func = { play: 'playVideo', pause: 'pauseVideo', mute: 'mute', unmute: 'unMute' }[action];
+        win.postMessage(JSON.stringify({ event: 'command', func, args: [] }), '*');
+        if (action === 'unmute') win.postMessage(JSON.stringify({ event: 'command', func: 'setVolume', args: [100] }), '*');
+      } else if (kind === 'vimeo') {
+        if (action === 'play' || action === 'pause') win.postMessage({ method: action }, '*');
+        if (action === 'mute') win.postMessage({ method: 'setVolume', value: 0 }, '*');
+        if (action === 'unmute') win.postMessage({ method: 'setVolume', value: 1 }, '*');
+      }
+    }
+
+    function updateReelLabels() {
+      const label = document.getElementById('reelSoundLabel');
+      if (label) label.textContent = t(reel.muted ? 'reelSoundOff' : 'reelSoundOn');
+      document.getElementById('reelSoundBtn')?.setAttribute('aria-pressed', String(!reel.muted));
+      document.getElementById('reelPauseBtn')?.setAttribute('data-state', reel.userPaused ? 'paused' : 'playing');
+    }
+
+    function initShowreel() {
+      const section = document.getElementById('showreel');
+      const frame = document.getElementById('reelFrame');
+      const media = document.getElementById('reelMedia');
+      const head = document.getElementById('reelHead');
+      const controls = document.getElementById('reelControls');
+      if (!section || !frame || !media) return;
+
+      // ---- video ----
+      const src = reelSource(siteContent.site.showreelUrl);
+      document.getElementById('reelEmpty')?.classList.toggle('hidden', !!src);
+      controls?.classList.toggle('hidden', !src);
+      if (src) {
+        reel.kind = src.kind;
+        if (src.kind === 'file') {
+          media.innerHTML = `<video muted loop playsinline preload="metadata" src="${escapeHtml(src.src)}"></video>`;
+        } else if (src.kind === 'youtube') {
+          const q = `autoplay=0&mute=1&loop=1&playlist=${src.id}&controls=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+          media.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${src.id}?${q}" title="Showreel" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1"></iframe>`;
+        } else {
+          media.innerHTML = `<iframe src="https://player.vimeo.com/video/${src.id}?autoplay=0&muted=1&loop=1&controls=0&title=0&byline=0&portrait=0&dnt=1" title="Showreel" allow="autoplay; fullscreen; picture-in-picture" tabindex="-1"></iframe>`;
+        }
+        reel.el = media.firstElementChild;
+        // Embedded players need a moment before they accept commands.
+        if (reel.kind !== 'file') reel.el.addEventListener('load', () => setTimeout(() => {
+          reelCommand('mute');
+          if (reel.inView && !reel.userPaused) reelCommand('play');
+        }, 400));
+
+        const toggleSound = () => {
+          reel.muted = !reel.muted;
+          reelCommand(reel.muted ? 'mute' : 'unmute');
+          if (!reel.muted && reel.userPaused) { reel.userPaused = false; reelCommand('play'); }
+          updateReelLabels();
+        };
+        document.getElementById('reelSoundBtn')?.addEventListener('click', toggleSound);
+        frame.addEventListener('click', toggleSound); // clicking the video toggles sound too
+        document.getElementById('reelPauseBtn')?.addEventListener('click', () => {
+          reel.userPaused = !reel.userPaused;
+          reelCommand(reel.userPaused ? 'pause' : 'play');
+          updateReelLabels();
+        });
+
+        // Play only while the section is on screen.
+        new IntersectionObserver(([entry]) => {
+          reel.inView = entry.isIntersecting;
+          if (reel.inView && !reel.userPaused) reelCommand('play');
+          else reelCommand('pause');
+        }, { threshold: 0.15 }).observe(frame);
+      }
+      updateReelLabels();
+
+      // ---- scroll-grow animation ----
+      const wide = window.matchMedia('(min-width: 768px)');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const clamp01 = (v) => Math.min(1, Math.max(0, v));
+      const ease = (v) => v * v * (3 - 2 * v); // smoothstep
+      const CARD = 0.62;      // card size at the start, as a share of full size
+      const TOP_SPACE = 104;  // keep the full-size video below the floating top menu
+      const RESERVE = 72;     // room under the video for the buttons
+      const GUTTER = 32;      // space at the screen sides when full size
+      let frameReq = 0;
+
+      const layout = () => {
+        frameReq = 0;
+        const animated = wide.matches && !reduce.matches;
+        section.classList.toggle('reel-section--static', !animated);
+        if (!animated) {
+          [frame, media, head, controls].forEach((el) => el && el.removeAttribute('style'));
+          return;
+        }
+        const vw = document.documentElement.clientWidth;
+        const vh = window.innerHeight;
+        const room = Math.max(160, vh - TOP_SPACE - RESERVE);
+        const fh = Math.min((vw - GUTTER * 2) * 9 / 16, room);
+        const fw = fh * 16 / 9;
+        const top = TOP_SPACE + (room - fh) / 2;
+        const left = (vw - fw) / 2;
+
+        const r = section.getBoundingClientRect();
+        const travel = Math.max(1, r.height - vh); // how long the stage stays stuck
+        const grow = clamp01((vh * 0.65 - r.top) / (vh * 0.65 + travel * 0.35));
+        const shrink = clamp01((-r.top - travel * 0.72) / (travel * 0.28 + vh * 0.5));
+        const p = Math.min(ease(grow), 1 - ease(shrink));
+
+        const scale = CARD + (1 - CARD) * p;
+        const ix = fw * (1 - scale) / 2;
+        const iy = fh * (1 - scale) / 2;
+        frame.style.cssText = `top:${top}px;left:${left}px;width:${fw}px;height:${fh}px;clip-path:inset(${iy}px ${ix}px ${iy}px ${ix}px);`;
+        media.style.transform = `scale(${0.74 + 0.26 * p})`;
+
+        // Heading sits above the card's start corner and fades as the video fills the frame.
+        const rtl = document.documentElement.dir === 'rtl';
+        if (head) {
+          const hx = rtl ? (vw - (left + fw - ix)) : (left + ix);
+          head.style.cssText = `top:${Math.max(16, top + iy - head.offsetHeight - 14)}px;${rtl ? 'right' : 'left'}:${hx}px;opacity:${clamp01(1 - p * 1.6)};`;
+        }
+        // Buttons sit under the card's end corner.
+        if (controls) {
+          const cx = rtl ? (left + ix) : (vw - (left + fw - ix));
+          controls.style.cssText = `top:${top + fh - iy + 14}px;${rtl ? 'left' : 'right'}:${cx}px;`;
+        }
+      };
+      const schedule = () => { if (!frameReq) frameReq = requestAnimationFrame(layout); };
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule);
+      wide.addEventListener?.('change', schedule);
+      reduce.addEventListener?.('change', schedule);
+      reel.relayout = schedule; // language switch flips the corners
+      layout();
+
+      // Menu links to #showreel land where the video is full size, not at the
+      // start of the section where it is still a small card.
+      document.querySelectorAll('a[href="#showreel"]').forEach((a) => a.addEventListener('click', (e) => {
+        if (section.classList.contains('reel-section--static')) return;
+        e.preventDefault();
+        const travel = Math.max(0, section.offsetHeight - window.innerHeight);
+        const y = section.getBoundingClientRect().top + window.scrollY + travel * 0.5;
+        window.scrollTo({ top: y, behavior: reduce.matches ? 'auto' : 'smooth' });
+        history.replaceState(null, '', '#showreel');
+      }));
+    }
+
     // ==================== HERO NUMBERS ====================
     // Built from content/sections/hero.json → stats.
     function renderHeroStats() {
@@ -1819,6 +1992,8 @@ f 154 139 141 156
       renderBreakdown();
       updateHeroStatLabels();
       applyAvailability();
+      updateReelLabels();
+      reel.relayout?.();
     }
 
     function applyTheme(mode) {
@@ -1906,6 +2081,7 @@ f 154 139 141 156
           showToast(t('contentError'));
         }
         renderHeroStats();
+        initShowreel();
         applyLanguage('ar');
         applyContactLinks();
         fetchSketchfabThumbs();
@@ -2036,27 +2212,9 @@ f 154 139 141 156
           });
         });
 
-        // Showreel Modal (video link comes from content/sections/hero.json)
-        const reelViewport = document.getElementById('reelViewport');
-        const reelPlaceholderHtml = reelViewport ? reelViewport.innerHTML : '';
-        const closeShowreel = () => {
-          document.getElementById('showreelModal')?.classList.add('hidden');
-          if (reelViewport) {
-            reelViewport.innerHTML = reelPlaceholderHtml; // stops the video
-            applyLanguage(currentLang);
-          }
-        };
-        ['navShowreelBtn', 'mobileShowreelBtn'].forEach((id) => {
-          document.getElementById(id)?.addEventListener('click', openShowreel);
-        });
-        document.getElementById('closeShowreelBtn')?.addEventListener('click', closeShowreel);
-        document.getElementById('showreelModal')?.addEventListener('click', (e) => {
-          if (e.target.id === 'showreelModal') closeShowreel();
-        });
         window.addEventListener('keydown', (e) => {
           if (e.key !== 'Escape') return;
           closeProjectModal();
-          if (!document.getElementById('showreelModal')?.classList.contains('hidden')) closeShowreel();
         });
 
         // Email icon: let mailto open the email app, and also copy the address

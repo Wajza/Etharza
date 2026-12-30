@@ -586,3 +586,138 @@
   display: flex;
   align-items: center;
 }
+
+/* ==================== SHOWREEL (SCROLL-GROW VIDEO) ====================
+   Wide screens: the section is taller than the window and its stage sticks, so
+   js/app.js (initShowreel) can grow the video from a card to full size while
+   you scroll through it. .reel-section--static is the plain layout used on
+   phones and with "reduce motion". */
+.reel-section {
+  position: relative;
+  height: 280vh;
+}
+.reel-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+.reel-frame {
+  position: absolute;
+  background: #0b0b0d;
+  cursor: pointer;
+  will-change: clip-path;
+}
+.reel-media {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+.reel-media video,
+.reel-media iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  pointer-events: none; /* scrolling over the video keeps scrolling the page */
+}
+.reel-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  cursor: default;
+}
+.reel-head {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+.reel-controls {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+}
+.reel-empty.hidden,
+.reel-controls.hidden {
+  display: none;
+}
+.reel-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px 0 13px;
+  background: #1c1c20;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e4e4e7;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.reel-pill:hover {
+  background: #2a2a30;
+}
+.reel-pill svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.reel-pill--icon {
+  width: 44px;
+  padding: 0;
+  justify-content: center;
+}
+.reel-pill[aria-pressed="true"] {
+  background: #C00000;
+  border-color: #C00000;
+  color: #fff;
+}
+.reel-pill .reel-ic-on,
+.reel-pill[aria-pressed="true"] .reel-ic-off,
+.reel-pill .reel-ic-play,
+.reel-pill[data-state="paused"] .reel-ic-pause {
+  display: none;
+}
+.reel-pill[aria-pressed="true"] .reel-ic-on,
+.reel-pill[data-state="paused"] .reel-ic-play {
+  display: block;
+}
+
+/* Plain layout (phones, reduce motion) */
+.reel-section--static {
+  height: auto;
+  padding: 4rem 1rem;
+}
+.reel-section--static .reel-stage {
+  position: relative;
+  height: auto;
+  overflow: visible;
+  max-width: 64rem;
+  margin: 0 auto;
+}
+.reel-section--static .reel-head,
+.reel-section--static .reel-controls {
+  position: static;
+}
+.reel-section--static .reel-head {
+  margin-bottom: 1rem;
+}
+.reel-section--static .reel-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+.reel-section--static .reel-controls {
+  justify-content: flex-end;
+  margin-top: 0.75rem;
+}

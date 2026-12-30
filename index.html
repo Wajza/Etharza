@@ -79,6 +79,7 @@
       <!-- Horizontal Navigation Links (Sharp & Kinetic Hover) -->
       <nav class="flex items-center gap-6 text-sm font-medium">
         <a href="#home" class="rp-link py-1" data-i18n="navHome">الرئيسية</a>
+        <a href="#showreel" class="rp-link py-1" data-i18n="navReel">Showreel</a>
         <a href="#work" class="rp-link py-1" data-i18n="navWork">معرض الأعمال</a>
         <a href="#breakdown" class="rp-link py-1" data-i18n="navBreakdown">قبل وبعد</a>
         <a href="#lab3d" class="rp-link py-1 flex items-center gap-2">
@@ -91,10 +92,6 @@
 
       <!-- Header Tools (Dark Mode Only) -->
       <div class="flex items-center gap-2 shrink-0">
-        <button id="navShowreelBtn" class="flex items-center justify-center gap-1.5 px-3.5 py-2 btn-red-outline text-white text-xs font-bold transition-all cursor-pointer">
-          <svg class="w-3.5 h-3.5 icon-red" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-          <span data-i18n="btnShowreel">Showreel</span>
-        </button>
         <button id="langToggleBtn" data-lang-toggle class="flex items-center justify-center px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-display font-semibold text-zinc-200 cursor-pointer">EN</button>
       </div>
     </div>
@@ -113,10 +110,6 @@
       </svg>
     </a>
     <div class="flex items-center gap-2">
-      <button id="mobileShowreelBtn" class="flex items-center justify-center gap-1.5 h-9 px-3 btn-red-outline text-white text-xs font-bold cursor-pointer">
-        <svg class="w-3.5 h-3.5 icon-red" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-        <span data-i18n="btnShowreel">Showreel</span>
-      </button>
       <button id="mobileLangToggleBtn" data-lang-toggle class="flex items-center justify-center h-9 px-3 bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-display font-semibold text-zinc-200 cursor-pointer">EN</button>
       <button id="mobileMenuBtn" class="flex items-center justify-center h-9 w-9 bg-white/5 border border-white/10 cursor-pointer" aria-label="Menu">
         <svg class="w-5 h-5 icon-red" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
@@ -126,6 +119,7 @@
 
   <!-- Mobile Dropdown -->
   <div id="mobileMenu" class="hidden lg:hidden fixed top-14 inset-x-0 z-50 bg-[#141416] border-b border-white/10 p-4 space-y-2 shadow-2xl">
+    <a href="#showreel" class="mobile-nav-link block px-4 py-2.5 hover:bg-white/5 text-zinc-200 font-medium" data-i18n="navReel">Showreel</a>
     <a href="#work" class="mobile-nav-link block px-4 py-2.5 hover:bg-white/5 text-zinc-200 font-medium" data-i18n="navWork">معرض الأعمال</a>
     <a href="#breakdown" class="mobile-nav-link block px-4 py-2.5 hover:bg-white/5 text-zinc-200 font-medium" data-i18n="navBreakdown">قبل وبعد</a>
     <a href="#lab3d" class="mobile-nav-link block px-4 py-2.5 hover:bg-white/5 text-zinc-200 font-medium" data-i18n="navLab">مختبر 3D</a>
@@ -300,6 +294,40 @@
             <span id="heroPolyStats" class="font-display text-skybrand font-semibold px-2.5 py-1 rounded-lg bg-black/75 border border-skybrand/30">QUADS: 152 • TRIS: 304</span>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SHOWREEL ====================
+       The video link and texts come from content/sections/showreel.json (Pages CMS → 3. Showreel).
+       On wide screens the video grows from a card to full size as you scroll down to it,
+       and shrinks again as you scroll away (js/app.js → initShowreel). -->
+  <section id="showreel" class="reel-section" aria-labelledby="reelHeading">
+    <div class="reel-stage">
+      <div class="reel-head" id="reelHead">
+        <h2 id="reelHeading" class="font-display text-2xl sm:text-3xl font-black text-white" data-i18n="reelHeading">Showreel</h2>
+        <p class="text-sm text-zinc-400 mt-1" data-i18n="reelSub"></p>
+      </div>
+
+      <div class="reel-frame" id="reelFrame">
+        <div class="reel-media" id="reelMedia"></div>
+        <div class="reel-empty hidden" id="reelEmpty">
+          <p class="text-white font-bold text-lg" data-i18n="reelSoon">الـ Showreel قريباً</p>
+          <p class="text-xs text-zinc-400" data-i18n="reelMeanwhile"></p>
+          <a href="https://www.artstation.com/artwork/WBe1ON" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-crimson text-white text-xs font-bold" data-i18n="reelWatchInBetween">مشاهدة فيلم بين البين ↗</a>
+        </div>
+      </div>
+
+      <div class="reel-controls" id="reelControls">
+        <button type="button" id="reelPauseBtn" class="reel-pill reel-pill--icon" data-i18n-title="reelPauseTitle" title="Pause / play">
+          <svg class="reel-ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1"></rect><rect x="13.9" y="5" width="3.6" height="14" rx="1"></rect></svg>
+          <svg class="reel-ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"></path></svg>
+        </button>
+        <button type="button" id="reelSoundBtn" class="reel-pill" aria-pressed="false">
+          <svg class="reel-ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"></path><path d="M16 9.5l5 5M21 9.5l-5 5"></path></svg>
+          <svg class="reel-ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"></path><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"></path></svg>
+          <span id="reelSoundLabel">Sound off</span>
+        </button>
       </div>
     </div>
   </section>
@@ -717,26 +745,6 @@
           <span data-i18n="viewOriginal">مشاهدة العمل الأصلي</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
         </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== SHOWREEL MODAL ==================== -->
-  <div id="showreelModal" class="hidden fixed inset-0 z-[60] bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="glass-panel rounded-3xl max-w-4xl w-full border border-white/15 p-5 sm:p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-xl font-black text-white flex items-center gap-2">
-          <svg class="w-5 h-5 icon-red" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"></rect><polygon points="10 9 15 12 10 15 10 9"></polygon></svg>
-          <span>Showreel — إيثار الزهراني</span>
-        </h3>
-        <button id="closeShowreelBtn" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-crimson/25 border border-white/10 hover:border-crimson flex items-center justify-center cursor-pointer">
-          <svg class="w-4 h-4 icon-red" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-        </button>
-      </div>
-      <div id="reelViewport" class="aspect-video w-full rounded-2xl bg-black border border-white/10 flex flex-col items-center justify-center p-6 text-center space-y-3 overflow-hidden">
-        <p class="text-white font-bold text-lg keep-white-text" data-i18n="reelSoon">الـ Showreel قريباً</p>
-        <p class="text-xs text-zinc-400 keep-white-text" data-i18n="reelMeanwhile">وحتى ذلك الحين، شاهد فيلم "بين البين" المرشح لجائزة وعي عبر ArtStation</p>
-        <a href="https://www.artstation.com/artwork/WBe1ON" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-crimson text-white text-xs font-bold" data-i18n="reelWatchInBetween">مشاهدة فيلم بين البين ↗</a>
       </div>
     </div>
   </div>

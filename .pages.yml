@@ -18,23 +18,23 @@ content:
         type: object
         fields:
           - { name: navHome, label: Home, type: string }
+          - { name: navReel, label: Showreel, type: string }
           - { name: navWork, label: Portfolio, type: string }
           - { name: navBreakdown, label: Before & After, type: string }
           - { name: navLab, label: 3D Lab, type: string }
           - { name: navSkills, label: Skills, type: string }
           - { name: navContact, label: Contact, type: string }
-          - { name: btnShowreel, label: Showreel button, type: string }
       - name: en
         label: English texts
         type: object
         fields:
           - { name: navHome, label: Home, type: string }
+          - { name: navReel, label: Showreel, type: string }
           - { name: navWork, label: Portfolio, type: string }
           - { name: navBreakdown, label: Before & After, type: string }
           - { name: navLab, label: 3D Lab, type: string }
           - { name: navSkills, label: Skills, type: string }
           - { name: navContact, label: Contact, type: string }
-          - { name: btnShowreel, label: Showreel button, type: string }
 
   - name: hero
     label: 2. Hero (top of page)
@@ -74,10 +74,6 @@ content:
           - { name: hrsdOrg, label: Freelance document, type: string }
           - { name: hrsdRole, label: Role, type: string }
           - { name: badgeBootcamp, label: Bootcamps, type: string }
-      - name: showreelUrl
-        label: Showreel video link
-        description: YouTube, Vimeo or an .mp4 link. Leave empty to show "coming soon".
-        type: string
       - name: stats
         label: Numbers
         description: The numbers under the hero text.
@@ -89,8 +85,31 @@ content:
           - { name: labelAr, label: Label (Arabic), type: string }
           - { name: labelEn, label: Label (English), type: string }
 
+  - name: showreel
+    label: 3. Showreel
+    type: file
+    path: content/sections/showreel.json
+    format: json
+    fields:
+      - name: videoUrl
+        label: Showreel video link
+        description: "YouTube, Vimeo or an .mp4 link (an .mp4 looks best). Leave empty to show \"coming soon\"."
+        type: string
+      - name: ar
+        label: Arabic texts
+        type: object
+        fields:
+          - { name: reelHeading, label: Heading, type: string }
+          - { name: reelSub, label: Subtitle, type: string }
+      - name: en
+        label: English texts
+        type: object
+        fields:
+          - { name: reelHeading, label: Heading, type: string }
+          - { name: reelSub, label: Subtitle, type: string }
+
   - name: portfolio
-    label: 3. Portfolio (projects)
+    label: 4. Portfolio (projects)
     type: file
     path: content/sections/portfolio.json
     format: json
@@ -175,7 +194,7 @@ content:
             type: string
 
   - name: before_after
-    label: 4. Before & After
+    label: 5. Before & After
     type: file
     path: content/sections/before-after.json
     format: json
@@ -207,7 +226,7 @@ content:
           - { name: afterImage, label: After image, type: image }
 
   - name: lab
-    label: 5. 3D Lab
+    label: 6. 3D Lab
     type: file
     path: content/sections/lab.json
     format: json
@@ -226,7 +245,7 @@ content:
           - { name: labSub, label: Subtitle, type: text }
 
   - name: skills
-    label: 6. Skills
+    label: 7. Skills
     type: file
     path: content/sections/skills.json
     format: json
@@ -245,7 +264,7 @@ content:
           - { name: skillsCertifiedHint, label: Red dot hint, type: string }
 
   - name: contact
-    label: 7. Contact
+    label: 8. Contact
     type: file
     path: content/sections/contact.json
     format: json
