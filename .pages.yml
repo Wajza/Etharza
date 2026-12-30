@@ -3,8 +3,19 @@
 # Saving in Pages CMS commits to GitHub, and GitHub Pages republishes the site.
 
 media:
-  input: images
-  output: /images
+  # First library = the default for every image field.
+  - name: images
+    label: Images
+    input: images
+    output: /images
+  # Videos uploaded from the Showreel tab. GitHub refuses files over 100MB.
+  - name: videos
+    label: Videos
+    input: videos
+    output: /videos
+    extensions: [mp4, webm]
+    rename: safe
+    maxsize: 95MB
 
 content:
   - name: menu
@@ -91,9 +102,16 @@ content:
     path: content/sections/showreel.json
     format: json
     fields:
+      - name: videoFile
+        label: Upload the Showreel video
+        description: "An .mp4 (or .webm) file, under 95MB; 20-30MB loads much faster. If a file is uploaded, it plays instead of the link below."
+        type: file
+        options:
+          media: videos
+          extensions: [mp4, webm]
       - name: videoUrl
         label: Showreel video link
-        description: "YouTube, Vimeo or an .mp4 link (an .mp4 looks best). Leave empty to show \"coming soon\"."
+        description: "Used only when no file is uploaded above. YouTube, Vimeo or a direct .mp4 link (Google Drive links do not play)."
         type: string
       - name: ar
         label: Arabic texts

@@ -361,7 +361,7 @@ f 154 139 141 156
         projects: list(sec.portfolio.projects),
         site: {
           available: sec.hero.available !== false,
-          showreelUrl: sec.showreel.videoUrl || '',
+          showreelUrl: sec.showreel.videoFile || sec.showreel.videoUrl || '', // an uploaded file wins over the link
           stats: list(sec.hero.stats),
           beforeAfter: list(sec['before-after'].slides),
           contact: sec.contact.links || {}
