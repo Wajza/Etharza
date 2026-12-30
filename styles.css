@@ -758,3 +758,17 @@ html[dir="rtl"] .bd-arrow svg {
     padding-right: 0.5rem;
   }
 }
+
+/* Text spacing: Arabic letters need more room between lines. The :not()
+   raises the specificity above Tailwind's text-size classes, which also set a
+   line height. */
+section h2:not(.keep-leading) {
+  line-height: 1.35;
+}
+section p:not(.keep-leading) {
+  line-height: 1.8;
+}
+/* Space between a section heading and the line under it. */
+.section-sub {
+  margin-top: 1rem !important;
+}
