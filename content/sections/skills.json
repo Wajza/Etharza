@@ -10,53 +10,43 @@
   "tools": [
     {
       "name": "Unreal Engine 5",
-      "certified": false,
-      "marks": []
+      "certified": false
     },
     {
       "name": "Autodesk Maya",
-      "certified": false,
-      "marks": []
+      "certified": false
     },
     {
       "name": "ZBrush",
-      "certified": false,
-      "marks": []
+      "certified": false
     },
     {
       "name": "Blender",
-      "certified": false,
-      "marks": []
+      "certified": false
     },
     {
       "name": "Substance 3D Painter",
-      "certified": false,
-      "marks": []
+      "certified": false
     },
     {
       "name": "Photoshop",
-      "certified": true,
-      "marks": []
+      "certified": true
     },
     {
       "name": "Illustrator",
-      "certified": true,
-      "marks": []
+      "certified": true
     },
     {
       "name": "After Effects",
-      "certified": false,
-      "marks": []
+      "certified": false
     },
     {
       "name": "DaVinci Resolve",
-      "certified": false,
-      "marks": []
+      "certified": false
     },
     {
       "name": "Procreate",
-      "certified": false,
-      "marks": []
+      "certified": false
     }
   ]
 }

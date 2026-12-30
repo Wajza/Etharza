@@ -53,7 +53,6 @@ function applyLanguage(lang) {
   syncHeroNameSvg();
   renderHeroStats();
   applyAvailability();
-  renderSkillsLegend();
   renderToolsRibbon();
   renderFilters();
   renderProjects();

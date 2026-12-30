@@ -714,14 +714,14 @@ html[dir="rtl"] .bd-arrow svg {
   background: radial-gradient(circle at 80% 20%, rgba(128, 204, 255, 0.16), #141418 70%);
 }
 
-/* Skills: a legend mark (dot) before a tool name and in the legend. */
+/* Skills: the red certificate dot before a tool name and in the hint. */
 .skill-dot {
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 9999px;
   flex-shrink: 0;
-  background: var(--dot);
-  box-shadow: 0 0 8px var(--dot);
+  background: #C00000;
+  box-shadow: 0 0 8px #C00000;
 }
 
 /* Phones: the 3D controls fit on one row above the model. The lighting and
