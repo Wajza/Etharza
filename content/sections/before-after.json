@@ -8,31 +8,5 @@
     "bdTag": "PROCESS BREAKDOWN",
     "bdHeading": "Process Breakdown: Before & After",
     "bdSub": "Drag the slider to compare Wireframe / Sketch stages against the final polished render."
-  },
-  "slides": [
-    {
-      "tabAr": "تست",
-      "tabEn": "Test",
-      "captionAr": "كلام تست",
-      "captionEn": "Caption Test",
-      "beforeLabel": "BEFORE • قبل",
-      "afterLabel": "AFTER • بعد"
-    },
-    {
-      "tabAr": "test 2",
-      "tabEn": "test 2",
-      "captionAr": "test 2",
-      "captionEn": "test 2",
-      "beforeLabel": "BEFORE • قبل",
-      "afterLabel": "BEFORE • قبل"
-    },
-    {
-      "tabAr": "test3",
-      "tabEn": "test3",
-      "captionAr": "test3",
-      "captionEn": "test3",
-      "beforeLabel": "test3",
-      "afterLabel": "test3"
-    }
-  ]
+  }
 }
