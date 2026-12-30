@@ -635,7 +635,7 @@
 .reel-vol-ui {
   position: absolute;
   z-index: 4;
-  bottom: calc(var(--iy, 0px) + 14px);
+  bottom: calc(var(--iy, 0px) + 24px);
   inset-inline-end: calc(var(--ix, 0px) + 14px);
   display: flex;
   flex-direction: column;
@@ -708,7 +708,7 @@
   transform: translate(-50%, 50%) scale(1.15);
 }
 .reel-section--static .reel-vol-ui {
-  bottom: 10px;
+  bottom: 20px;
   inset-inline-end: 10px;
   padding-top: 10px;
 }
@@ -747,6 +747,47 @@
 }
 .reel-sound-btn[aria-pressed="true"] .reel-ic-on {
   display: block;
+}
+
+/* Progress line on the video's bottom edge: a thin line, no handle. It thickens
+   on hover; click or drag anywhere on it to jump. --p (0..1) is set by js/app.js. */
+.reel-progress {
+  position: absolute;
+  z-index: 5;
+  left: var(--ix, 0px);
+  right: var(--ix, 0px);
+  bottom: var(--iy, 0px);
+  height: 16px; /* taller than the line, so it is easy to hit */
+  display: none;
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+}
+.reel-frame.has-progress .reel-progress {
+  display: block;
+}
+.reel-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.22);
+  transition: height 0.15s;
+}
+.reel-progress-fill {
+  height: 100%;
+  width: calc(var(--p, 0) * 100%);
+  background: #C00000;
+}
+.reel-progress:hover .reel-progress-track,
+.reel-progress.is-dragging .reel-progress-track,
+.reel-progress:focus-visible .reel-progress-track {
+  height: 6px;
+}
+.reel-progress:focus-visible .reel-progress-track {
+  outline: 2px solid #80CCFF;
+  outline-offset: 1px;
 }
 
 /* Play icon in the middle of the video while it is paused */

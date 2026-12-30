@@ -443,6 +443,7 @@ f 154 139 141 156
         rotate3d: 'حرّك 3D ←',
         noMedia: 'اضغط على "مشاهدة العمل الأصلي" بالأسفل لرؤية العمل كاملاً.',
         reelVolumeTitle: 'مستوى الصوت',
+        reelProgressTitle: 'تقدّم المقطع',
         reelSoundOff: 'الصوت مغلق',
         reelSoundOn: 'الصوت يعمل',
 
@@ -476,6 +477,7 @@ f 154 139 141 156
         rotate3d: 'Rotate in 3D →',
         noMedia: 'Click "View Original Work" below to see the full project.',
         reelVolumeTitle: 'Volume',
+        reelProgressTitle: 'Video progress',
         reelSoundOff: 'Sound off',
         reelSoundOn: 'Sound on',
 
@@ -1813,6 +1815,60 @@ f 154 139 141 156
       document.getElementById('reelFrame')?.classList.toggle('is-paused', !reel.playing && !!reel.el);
     }
 
+    // Progress line on the video's bottom edge (uploaded files and .mp4 links only:
+    // YouTube and Vimeo do not report their time here). Click or drag to jump;
+    // arrow keys move 5 seconds.
+    function initReelProgress(frame, video) {
+      const bar = document.getElementById('reelProgress');
+      if (!bar) return;
+      frame.classList.add('has-progress');
+      let raf = 0;
+      const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+      const draw = () => {
+        const d = video.duration;
+        const ratio = d > 0 ? Math.min(1, video.currentTime / d) : 0;
+        bar.style.setProperty('--p', String(ratio));
+        bar.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+        bar.setAttribute('aria-valuetext', d > 0 ? `${fmt(video.currentTime)} / ${fmt(d)}` : '0:00');
+      };
+      // Smooth while playing; one update for every other change.
+      const loop = () => { draw(); raf = video.paused ? 0 : requestAnimationFrame(loop); };
+      video.addEventListener('play', () => { if (!raf) raf = requestAnimationFrame(loop); });
+      ['timeupdate', 'seeked', 'loadedmetadata', 'ended', 'pause'].forEach((ev) => video.addEventListener(ev, draw));
+
+      const seekTo = (ratio) => {
+        if (!(video.duration > 0)) return;
+        video.currentTime = Math.min(1, Math.max(0, ratio)) * video.duration;
+        draw();
+      };
+      const fromPointer = (e) => {
+        const r = bar.getBoundingClientRect();
+        seekTo((e.clientX - r.left) / r.width);
+      };
+      bar.addEventListener('click', (e) => e.stopPropagation()); // seeking is not a play/pause click
+      bar.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        bar.setPointerCapture(e.pointerId);
+        bar.classList.add('is-dragging');
+        fromPointer(e);
+      });
+      bar.addEventListener('pointermove', (e) => { if (bar.hasPointerCapture(e.pointerId)) fromPointer(e); });
+      const stop = () => bar.classList.remove('is-dragging');
+      bar.addEventListener('pointerup', stop);
+      bar.addEventListener('pointercancel', stop);
+      bar.addEventListener('keydown', (e) => {
+        const d = video.duration;
+        if (!(d > 0)) return;
+        const steps = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5 };
+        if (e.key in steps) seekTo((video.currentTime + steps[e.key]) / d);
+        else if (e.key === 'Home') seekTo(0);
+        else if (e.key === 'End') seekTo(1);
+        else return;
+        e.preventDefault();
+      });
+      draw();
+    }
+
     function initShowreel() {
       const section = document.getElementById('showreel');
       const frame = document.getElementById('reelFrame');
@@ -1835,6 +1891,7 @@ f 154 139 141 156
         reel.el = media.firstElementChild;
         // Embedded players need a moment before they accept commands.
         if (reel.kind !== 'file') reel.el.addEventListener('load', () => setTimeout(() => reelCommand('mute'), 400));
+        if (reel.kind === 'file') initReelProgress(frame, reel.el);
         // Played to the end: show the play button again (the next click starts over).
         if (reel.kind === 'file') reel.el.addEventListener('ended', () => { reel.playing = false; updateReelLabels(); });
 
@@ -1906,7 +1963,6 @@ f 154 139 141 156
         slider.addEventListener('pointerdown', (e) => {
           e.preventDefault();
           slider.setPointerCapture(e.pointerId);
-          slider.focus({ preventScroll: true });
           fromPointer(e);
           showUi();
         });

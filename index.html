@@ -315,6 +315,10 @@
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"></path></svg>
         </div>
         <!-- Sound: shows on hover (or a tap on phones). Top of the bar = loudest, bottom = mute. -->
+        <!-- Progress line on the bottom edge: shows how far the video has played; click or drag to jump. -->
+        <div class="reel-progress" id="reelProgress" dir="ltr" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i18n-title="reelProgressTitle" title="Video progress" aria-label="Video progress">
+          <div class="reel-progress-track"><div class="reel-progress-fill"></div></div>
+        </div>
         <div class="reel-vol-ui" id="reelVolUi">
           <div class="reel-vslider" id="reelVolume" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i18n-title="reelVolumeTitle" title="Volume" aria-label="Volume">
             <div class="reel-vslider-track"><div class="reel-vslider-fill"></div></div>
