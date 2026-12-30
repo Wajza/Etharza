@@ -17,6 +17,22 @@
       "captionEn": "Caption Test",
       "beforeLabel": "BEFORE • قبل",
       "afterLabel": "AFTER • بعد"
+    },
+    {
+      "tabAr": "test 2",
+      "tabEn": "test 2",
+      "captionAr": "test 2",
+      "captionEn": "test 2",
+      "beforeLabel": "BEFORE • قبل",
+      "afterLabel": "BEFORE • قبل"
+    },
+    {
+      "tabAr": "test3",
+      "tabEn": "test3",
+      "captionAr": "test3",
+      "captionEn": "test3",
+      "beforeLabel": "test3",
+      "afterLabel": "test3"
     }
   ]
 }
