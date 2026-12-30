@@ -382,17 +382,12 @@ f 154 139 141 156
 
     // ==================== 2. CLEAN RED & SKY-BLUE STROKE SVG ICONS REGISTRY ====================
     const SVG_ICONS = {
-      sun: `<svg class="w-4 h-4 icon-red" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
-      moon: `<svg class="w-4 h-4 icon-red" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
       pause: `<svg class="w-3.5 h-3.5 icon-red" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`,
       play: `<svg class="w-3.5 h-3.5 icon-red" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
       frameBoth: `<svg class="w-3.5 h-3.5 icon-sky" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="12" r="4"/></svg>`,
       frameCube: `<svg class="w-3.5 h-3.5 icon-sky" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>`,
       frameRing: `<svg class="w-3.5 h-3.5 icon-sky" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg>`,
       frameOff: `<svg class="w-3.5 h-3.5 icon-sky" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>`,
-      image: `<svg class="w-3.5 h-3.5 icon-red" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`,
-      trash: `<svg class="w-3.5 h-3.5 icon-red" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>`,
-      dragHandle: `<svg class="w-4 h-4 icon-sky" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.2"/><circle cx="15" cy="6" r="1.2"/><circle cx="9" cy="12" r="1.2"/><circle cx="15" cy="12" r="1.2"/><circle cx="9" cy="18" r="1.2"/><circle cx="15" cy="18" r="1.2"/></svg>`,
       gridPlaceholder: `<svg class="w-9 h-9 icon-red mb-2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>`,
       sparkPlaceholder: `<svg class="w-9 h-9 icon-red mb-2" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>`
     };
@@ -440,6 +435,8 @@ f 154 139 141 156
         rimOffWhite: 'أوف وايت',
         dragHint: 'اسحب للتدوير 360° • عجلة الماوس للتكبير',
         bdDragHint: 'اسحب يميناً ويساراً للمقارنة',
+        bdPrevTitle: 'السابق',
+        bdNextTitle: 'التالي',
         viewOriginal: 'مشاهدة العمل الأصلي',
         viewFull: 'عرض كامل ←',
         rotate3d: 'حرّك 3D ←',
@@ -475,6 +472,8 @@ f 154 139 141 156
         rimOffWhite: 'Off-white',
         dragHint: 'Drag to rotate 360° • Scroll to zoom',
         bdDragHint: 'Drag left and right to compare',
+        bdPrevTitle: 'Previous',
+        bdNextTitle: 'Next',
         viewOriginal: 'View Original Work',
         viewFull: 'View →',
         rotate3d: 'Rotate in 3D →',
@@ -793,20 +792,7 @@ f 154 139 141 156
     function computeGeometryStats(rootObj) {
       const el = document.getElementById('heroPolyStats');
       if (!el) return;
-      if (rootObj.userData && rootObj.userData.exactQuadCount) {
-        el.textContent = `QUADS: ${rootObj.userData.exactQuadCount} • TRIS: ${rootObj.userData.exactTriCount}`;
-        return;
-      }
-      let tris = 0;
-      rootObj.traverse((child) => {
-        if (child.isMesh && child.geometry && !child.userData.isWfOverlay) {
-          const g = child.geometry;
-          const count = g.index ? g.index.count : (g.attributes.position ? g.attributes.position.count : 0);
-          tris += Math.round(count / 3);
-        }
-      });
-      const approxQuads = Math.max(1, Math.round(tris / 2));
-      el.textContent = `QUADS: ~${approxQuads.toLocaleString()} • TRIS: ${tris.toLocaleString()}`;
+      el.textContent = `QUADS: ${rootObj.userData.exactQuadCount} • TRIS: ${rootObj.userData.exactTriCount}`;
     }
 
     function applyWireframeMode(mode) {
@@ -820,83 +806,40 @@ f 154 139 141 156
 
       if (!currentTargetObject) return;
 
-      // High-precision path for the Real EZ OBJ Logo (Exact Quads & Tris topology in Brand Sky Blue #80CCFF)
-      if (currentTargetObject.userData && currentTargetObject.userData.isRealEZLogo) {
-        const darkTriClayE = new THREE.MeshStandardMaterial({
-          color: brandColor('#222222'),
-          roughness: 0.82,
-          metalness: 0.14,
-          polygonOffset: true,
-          polygonOffsetFactor: 1.8,
-          polygonOffsetUnits: 1.8
-        });
-        const darkTriClayZ = new THREE.MeshStandardMaterial({
-          color: brandColor('#5E0000'),
-          roughness: 0.82,
-          metalness: 0.14,
-          polygonOffset: true,
-          polygonOffsetFactor: 1.8,
-          polygonOffsetUnits: 1.8
-        });
-
-        currentTargetObject.traverse((child) => {
-          if (child.userData.isCustomQuadTopo) {
-            child.visible = (mode === 'quads' || mode === 'hybrid');
-            child.material.color.copy(brandColor('#80CCFF'));
-            child.material.opacity = mode === 'hybrid' ? 0.65 : 0.98;
-          } else if (child.userData.isCustomTriTopo) {
-            child.visible = (mode === 'tris');
-            child.material.color.copy(brandColor('#80CCFF'));
-          } else if (child.isMesh) {
-            if (mode === 'solid' || mode === 'hybrid') {
-              child.material = child.userData.origMaterial;
-            } else if (mode === 'quads') {
-              child.material = child.userData.clayMaterial || child.userData.origMaterial;
-            } else if (mode === 'tris') {
-              child.material = child.userData.letterKey === 'Z' ? darkTriClayZ : darkTriClayE;
-            }
-          }
-        });
-        return;
-      }
-
-      // Generic path for any custom uploaded .GLB / .GLTF model
-      const toRemove = [];
-      currentTargetObject.traverse((child) => {
-        if (child.userData && child.userData.isWfOverlay) toRemove.push(child);
+      // The EZ logo carries its own quad and triangle line overlays (brand sky blue #80CCFF)
+      const darkTriClayE = new THREE.MeshStandardMaterial({
+        color: brandColor('#222222'),
+        roughness: 0.82,
+        metalness: 0.14,
+        polygonOffset: true,
+        polygonOffsetFactor: 1.8,
+        polygonOffsetUnits: 1.8
       });
-      toRemove.forEach((n) => n.parent && n.parent.remove(n));
-
-      const clayMatQuads = new THREE.MeshStandardMaterial({ color: brandColor('#222222'), roughness: 0.7, metalness: 0.2, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
-      const clayMatTris = new THREE.MeshStandardMaterial({ color: brandColor('#1A1A1D'), roughness: 0.85, metalness: 0.15, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
-      const quadLineMat = new THREE.LineBasicMaterial({ color: brandColor('#80CCFF'), transparent: true, opacity: 0.94 });
-      const triLineMat = new THREE.LineBasicMaterial({ color: brandColor('#80CCFF'), transparent: true, opacity: 0.88 });
-      const hybridLineMat = new THREE.LineBasicMaterial({ color: brandColor('#80CCFF'), transparent: true, opacity: 0.52 });
+      const darkTriClayZ = new THREE.MeshStandardMaterial({
+        color: brandColor('#5E0000'),
+        roughness: 0.82,
+        metalness: 0.14,
+        polygonOffset: true,
+        polygonOffsetFactor: 1.8,
+        polygonOffsetUnits: 1.8
+      });
 
       currentTargetObject.traverse((child) => {
-        if (!child.isMesh || !child.geometry || child.userData.isWfOverlay) return;
-        if (!child.userData.origMaterial) child.userData.origMaterial = child.material;
-
-        if (mode === 'solid') {
-          child.material = child.userData.origMaterial;
-        } else if (mode === 'quads') {
-          child.material = clayMatQuads;
-          const edgesGeo = new THREE.EdgesGeometry(child.geometry, 12);
-          const edges = new THREE.LineSegments(edgesGeo, quadLineMat);
-          edges.userData.isWfOverlay = true;
-          child.add(edges);
-        } else if (mode === 'tris') {
-          child.material = clayMatTris;
-          const wfGeo = new THREE.WireframeGeometry(child.geometry);
-          const wf = new THREE.LineSegments(wfGeo, triLineMat);
-          wf.userData.isWfOverlay = true;
-          child.add(wf);
-        } else if (mode === 'hybrid') {
-          child.material = child.userData.origMaterial;
-          const wfGeo = new THREE.WireframeGeometry(child.geometry);
-          const wf = new THREE.LineSegments(wfGeo, hybridLineMat);
-          wf.userData.isWfOverlay = true;
-          child.add(wf);
+        if (child.userData.isCustomQuadTopo) {
+          child.visible = (mode === 'quads' || mode === 'hybrid');
+          child.material.color.copy(brandColor('#80CCFF'));
+          child.material.opacity = mode === 'hybrid' ? 0.65 : 0.98;
+        } else if (child.userData.isCustomTriTopo) {
+          child.visible = (mode === 'tris');
+          child.material.color.copy(brandColor('#80CCFF'));
+        } else if (child.isMesh) {
+          if (mode === 'solid' || mode === 'hybrid') {
+            child.material = child.userData.origMaterial;
+          } else if (mode === 'quads') {
+            child.material = child.userData.clayMaterial || child.userData.origMaterial;
+          } else if (mode === 'tris') {
+            child.material = child.userData.letterKey === 'Z' ? darkTriClayZ : darkTriClayE;
+          }
         }
       });
     }
@@ -914,7 +857,7 @@ f 154 139 141 156
       box.getSize(size);
       box.getCenter(center);
       const maxDim = Math.max(size.x, size.y, size.z) || 1;
-      const targetSize = newObj.userData && newObj.userData.isRealEZLogo ? 1.92 : 2.02;
+      const targetSize = 1.92;
       const scale = targetSize / maxDim;
 
       newObj.scale.multiplyScalar(scale);
@@ -988,7 +931,7 @@ f 154 139 141 156
       heroBackLight.position.set(-3, 2, -6);
       heroScene.add(heroBackLight);
 
-      // Pivot for Real EZ Logo (or Uploaded Custom GLB)
+      // Pivot for the EZ logo
       heroModelPivot = new THREE.Group();
       heroScene.add(heroModelPivot);
 
@@ -1143,11 +1086,9 @@ f 154 139 141 156
           rafRunning = false;
           return;
         }
-        const isLight = document.documentElement.classList.contains('light-mode');
-        const colorStr = isLight ? 'rgba(48, 152, 232, 1)' : 'rgba(128, 204, 255, 1)';
-        ctx.fillStyle = colorStr;
+        ctx.fillStyle = 'rgba(128, 204, 255, 1)';
         ctx.shadowColor = '#80CCFF';
-        ctx.shadowBlur = isLight ? 3 : 6;
+        ctx.shadowBlur = 6;
 
         for (let i = sparks.length - 1; i >= 0; i--) {
           const s = sparks[i];
@@ -1158,7 +1099,7 @@ f 154 139 141 156
             sparks.splice(i, 1);
             continue;
           }
-          ctx.globalAlpha = s.alpha * (isLight ? 0.85 : 0.78);
+          ctx.globalAlpha = s.alpha * 0.78;
           if (s.star) {
             ctx.beginPath();
             ctx.moveTo(s.x, s.y - s.size * 1.45);
@@ -1322,12 +1263,12 @@ f 154 139 141 156
 
     // ==================== HERO 3D CONTROLS ALIGNMENT ====================
     // On wide screens the two hero columns sit side by side; line the 3D controls
-    // up with the "Available for..." badge (same vertical centre). On narrow
+    // up with the first line of the hero text (same vertical centre). On narrow
     // screens the stage is below the text, so the controls keep their CSS position.
     function initHeroHudAlignment() {
       const hud = document.getElementById('hero3dHud');
       const stage = document.getElementById('hero3dStageCard');
-      const badge = document.getElementById('heroAvailBadge');
+      const badge = document.querySelector('#home [data-i18n="heroSubtitle"]');
       if (!hud || !stage || !badge) return;
       const wide = window.matchMedia('(min-width: 1024px)');
 
@@ -1350,7 +1291,7 @@ f 154 139 141 156
       window.addEventListener('resize', align);
       if ('ResizeObserver' in window) {
         const ro = new ResizeObserver(align);
-        // The badge moves whenever either hero column changes height (the columns
+        // The text moves whenever either hero column changes height (the columns
         // are centred against each other), so watch the columns as well.
         [stage, badge, hud, badge.parentElement, stage.parentElement, stage.closest('.grid')]
           .filter(Boolean)
@@ -1484,10 +1425,10 @@ f 154 139 141 156
               ${imgSrc
                 ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />`
                 : `<div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative" style="background: radial-gradient(circle at 80% 20%, ${safeAccent()}28, #141418 70%);">
-                    <div class="text-white font-black text-lg leading-snug keep-white-text">${escapeHtml(title)}</div>
+                    <div class="text-white font-black text-lg leading-snug">${escapeHtml(title)}</div>
                    </div>`
               }
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 border border-white/15 text-[10px] font-display font-bold text-white keep-white-text">${escapeHtml(badge)}</span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 border border-white/15 text-[10px] font-display font-bold text-white">${escapeHtml(badge)}</span>
             </div>
 
             <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
@@ -1537,7 +1478,7 @@ f 154 139 141 156
       const link = document.getElementById('pmExternalLink');
       link.href = p.link || '#';
       link.classList.toggle('hidden', !p.link);
-      document.getElementById('pmTools').innerHTML = tools.map((tool) => `<span class="px-3 py-1 rounded-xl bg-white/10 text-xs font-semibold text-zinc-200 keep-white-text">${escapeHtml(tool)}</span>`).join('');
+      document.getElementById('pmTools').innerHTML = tools.map((tool) => `<span class="px-3 py-1 rounded-xl bg-white/10 text-xs font-semibold text-zinc-200">${escapeHtml(tool)}</span>`).join('');
 
       const mediaBox = document.getElementById('pmMedia');
       const sketchfabId = String(p.sketchfabId || '').replace(/[^a-zA-Z0-9]/g, '');
@@ -1561,16 +1502,187 @@ f 154 139 141 156
     }
 
     // ==================== 10. BEFORE / AFTER SLIDER ====================
+    // ==================== BEFORE / AFTER TABS WHEEL ====================
+    // The tab names sit in one row that slides under a fixed red box in the
+    // middle; the name that stops in the box is the selected slide. The wheel
+    // is up to 5 names wide (3 on phones); when some names are out of view,
+    // arrows show that there are more.
+    // Move it by dragging, the mouse wheel, a swipe, the arrows, or by clicking
+    // a name.
+    const bdWheel = { slot: 150, visible: 5, settleTimer: 0, dragging: false, dragged: false };
+
+    function bdTabsRow() { return document.getElementById('bdTabs'); }
+    function bdTabButtons() { return [...(bdTabsRow()?.querySelectorAll('[data-bd-index]') || [])]; }
+
+    // Index of the name closest to the red box.
+    function bdNearestIndex() {
+      const row = bdTabsRow();
+      if (!row) return 0;
+      const box = row.getBoundingClientRect();
+      const mid = box.left + box.width / 2;
+      let best = 0, bestDist = Infinity;
+      bdTabButtons().forEach((b) => {
+        const r = b.getBoundingClientRect();
+        const d = Math.abs(r.left + r.width / 2 - mid);
+        if (d < bestDist) { bestDist = d; best = Number(b.dataset.bdIndex); }
+      });
+      return best;
+    }
+
+    // Slide the row so name `idx` sits in the red box.
+    function bdCenterOn(idx, smooth) {
+      const row = bdTabsRow();
+      const btn = row?.querySelector(`[data-bd-index="${idx}"]`);
+      if (!btn) return;
+      const box = row.getBoundingClientRect(), r = btn.getBoundingClientRect();
+      const delta = (r.left + r.width / 2) - (box.left + box.width / 2);
+      row.scrollBy({ left: delta, behavior: smooth ? 'smooth' : 'auto' });
+    }
+
+    // Names fade the further they are from the red box.
+    function bdUpdateFades() {
+      const row = bdTabsRow();
+      if (!row) return;
+      const box = row.getBoundingClientRect();
+      const mid = box.left + box.width / 2;
+      bdTabButtons().forEach((b) => {
+        const r = b.getBoundingClientRect();
+        const dist = Math.abs(r.left + r.width / 2 - mid) / bdWheel.slot;
+        b.style.opacity = String(Math.max(0.35, 1 - dist * 0.3));
+      });
+    }
+
+    function bdUpdateArrows() {
+      const n = (siteContent.site.beforeAfter || []).length;
+      const prev = document.getElementById('bdPrev');
+      const next = document.getElementById('bdNext');
+      if (prev) { prev.disabled = activeBdIndex <= 0; prev.setAttribute('aria-label', t('bdPrevTitle')); }
+      if (next) { next.disabled = activeBdIndex >= n - 1; next.setAttribute('aria-label', t('bdNextTitle')); }
+    }
+
+    function bdMarkActive() {
+      bdTabButtons().forEach((b) => {
+        const on = Number(b.dataset.bdIndex) === activeBdIndex;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      bdUpdateArrows();
+    }
+
+    // Size the wheel. The selected name sits in the middle, so the wheel needs
+    // room for the other names on both sides: 2 names → 3 slots, 3 or more → 5
+    // (phones: 3). When some names can be out of view, arrows show.
+    function bdLayout() {
+      const strip = document.getElementById('bdStrip');
+      if (!strip) return;
+      const n = (siteContent.site.beforeAfter || []).length;
+      const phone = window.matchMedia('(max-width: 639px)').matches;
+      const maxVisible = phone ? 3 : 5;
+      const visible = Math.max(1, Math.min(2 * n - 1, maxVisible));
+      const more = n > (visible + 1) / 2;
+      const room = (strip.parentElement?.clientWidth || window.innerWidth) - (more ? 80 : 0) - 2;
+      bdWheel.slot = Math.max(84, Math.min(150, Math.floor(room / visible)));
+      bdWheel.visible = visible;
+      strip.style.setProperty('--slot', `${bdWheel.slot}px`);
+      strip.style.setProperty('--visible', String(visible));
+      strip.classList.toggle('has-more', more);
+    }
+
     function renderBreakdownTabs() {
-      const wrap = document.getElementById('bdTabs');
-      if (!wrap) return;
+      const strip = document.getElementById('bdStrip');
+      const row = bdTabsRow();
+      if (!strip || !row) return;
       const items = siteContent.site.beforeAfter || [];
-      wrap.classList.toggle('hidden', items.length < 2);
-      wrap.innerHTML = items.map((item, idx) => {
+      strip.classList.toggle('hidden', items.length < 2);
+      if (activeBdIndex >= items.length) activeBdIndex = 0;
+      bdLayout();
+      const spacer = '<span class="bd-spacer" aria-hidden="true"></span>';
+      row.innerHTML = spacer + items.map((item, idx) => {
         const label = (currentLang === 'ar' ? item.tabAr : item.tabEn) || item.tabAr || item.tabEn || `#${idx + 1}`;
-        const active = idx === activeBdIndex;
-        return `<button data-bd-index="${idx}" class="bd-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold cursor-pointer transition-all ${active ? 'bg-crimson text-white' : 'text-zinc-300 hover:text-white'}">${escapeHtml(label)}</button>`;
-      }).join('');
+        return `<button type="button" data-bd-index="${idx}" class="bd-tab" title="${escapeHtml(label)}">${escapeHtml(label)}</button>`;
+      }).join('') + spacer;
+      bdMarkActive();
+      bdCenterOn(activeBdIndex, false);
+      bdUpdateFades();
+    }
+
+    // Pick the slide whose name stopped in the red box.
+    function bdSettle() {
+      if (bdWheel.dragging) return;
+      const idx = bdNearestIndex();
+      if (idx !== activeBdIndex) {
+        activeBdIndex = idx;
+        bdMarkActive();
+        renderBreakdown();
+      }
+    }
+
+    function initBreakdownStrip() {
+      const row = bdTabsRow();
+      if (!row) return;
+      const rtl = () => document.documentElement.dir === 'rtl';
+      const n = () => (siteContent.site.beforeAfter || []).length;
+      const go = (idx) => bdCenterOn(Math.max(0, Math.min(n() - 1, idx)), true);
+
+      row.addEventListener('scroll', () => {
+        bdUpdateFades();
+        clearTimeout(bdWheel.settleTimer);
+        bdWheel.settleTimer = setTimeout(bdSettle, 140);
+      }, { passive: true });
+
+      document.getElementById('bdPrev')?.addEventListener('click', () => go(activeBdIndex - 1));
+      document.getElementById('bdNext')?.addEventListener('click', () => go(activeBdIndex + 1));
+
+      // Mouse wheel: one name per notch (a trackpad's stream of small steps is spaced out).
+      let wheelLock = 0;
+      row.addEventListener('wheel', (e) => {
+        const sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+        const d = sideways ? e.deltaX : e.deltaY;
+        if (!d) return;
+        e.preventDefault();
+        const now = performance.now();
+        if (now < wheelLock) return;
+        wheelLock = now + 220;
+        // Down / right moves to the next name; a sideways swipe follows the page direction.
+        const step = (sideways && rtl() ? -d : d) > 0 ? 1 : -1;
+        go(bdNearestIndex() + step);
+      }, { passive: false });
+
+      // Drag with the mouse (touch screens swipe natively and snap by themselves).
+      let downX = null, startLeft = 0;
+      row.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        downX = e.clientX; startLeft = row.scrollLeft; bdWheel.dragged = false;
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (downX === null) return;
+        const dx = e.clientX - downX;
+        if (!bdWheel.dragged && Math.abs(dx) < 5) return;
+        bdWheel.dragged = true;
+        bdWheel.dragging = true;
+        row.classList.add('is-dragging');
+        row.scrollLeft = startLeft - dx;
+      });
+      window.addEventListener('pointerup', () => {
+        if (downX === null) return;
+        downX = null;
+        if (!bdWheel.dragging) return;
+        bdWheel.dragging = false;
+        row.classList.remove('is-dragging');
+        go(bdNearestIndex()); // land on the closest name
+        setTimeout(() => { bdWheel.dragged = false; }, 0);
+      });
+
+      // Clicking a name slides it into the red box.
+      row.addEventListener('click', (e) => {
+        if (bdWheel.dragged) return;
+        const btn = e.target.closest('[data-bd-index]');
+        if (btn) go(Number(btn.dataset.bdIndex));
+      });
+
+      window.addEventListener('resize', () => {
+        if (!document.getElementById('bdStrip')?.classList.contains('hidden')) renderBreakdownTabs();
+      });
     }
 
     function renderBreakdown() {
@@ -1597,14 +1709,14 @@ f 154 139 141 156
         ? `<img src="${escapeHtml(beforeSrc)}" class="w-full h-full object-cover" alt="Before" />`
         : `<div class="w-full h-full flex flex-col items-center justify-center bg-[#15151C] text-zinc-400 text-sm p-6 text-center">
             ${SVG_ICONS.gridPlaceholder}
-            <div class="font-bold text-white keep-white-text">${escapeHtml(item.beforeLabel || 'BEFORE')}</div>
+            <div class="font-bold text-white">${escapeHtml(item.beforeLabel || 'BEFORE')}</div>
            </div>`;
 
       afterLayer.innerHTML = afterSrc
         ? `<img src="${escapeHtml(afterSrc)}" class="w-full h-full object-cover" alt="After" />`
         : `<div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#231015] to-[#0D0D12] text-zinc-300 text-sm p-6 text-center">
             ${SVG_ICONS.sparkPlaceholder}
-            <div class="font-bold text-white keep-white-text">${escapeHtml(item.afterLabel || 'AFTER')}</div>
+            <div class="font-bold text-white">${escapeHtml(item.afterLabel || 'AFTER')}</div>
            </div>`;
     }
 
@@ -1647,31 +1759,7 @@ f 154 139 141 156
     }
 
 
-    // ==================== 12. HERO NAME, LANGUAGE & THEME ====================
-    /**
-     * Minimalist EZ Logo-Only Intro Reveal (Shows ONLY on Initial Load / Page Refresh).
-     * Draws exact EZ vector paths -> fills with brand colors -> fades smoothly out.
-     */
-    let introFinishTimer = null;
-    let introHideTimer = null;
-
-    function dismissIntroReveal(immediate = false) {
-      const overlay = document.getElementById('introRevealOverlay');
-      if (!overlay) return;
-      clearTimeout(introFinishTimer);
-      clearTimeout(introHideTimer);
-      if (immediate) {
-        overlay.classList.add('intro-hidden');
-        overlay.classList.remove('is-playing', 'intro-exit');
-        return;
-      }
-      overlay.classList.add('intro-exit');
-      introHideTimer = setTimeout(() => {
-        overlay.classList.add('intro-hidden');
-        overlay.classList.remove('is-playing', 'intro-exit');
-      }, 400);
-    }
-
+    // ==================== 12. HERO NAME & LANGUAGE ====================
     /**
      * Medium-Weight Hero Name with Moving Thin Outer Stroke Only (Zero Inner Intersections)
      * Syncs text & exact SVG viewBox and animates only the thin sky-blue outer stroke continuously.
@@ -1682,9 +1770,8 @@ f 154 139 141 156
     let heroNameVisible = true;
 
     function updateHeroStrokeThemeColors() {
-      const isLight = document.documentElement.classList.contains('light-mode');
-      const baseStroke = isLight ? '#2B90D9' : '#80CCFF';
-      const peakStroke = isLight ? '#6EC3FF' : '#E0F4FF';
+      const baseStroke = '#80CCFF';
+      const peakStroke = '#E0F4FF';
       ['hms0', 'hms1', 'hms2', 'hms4', 'hms5', 'hms6'].forEach((id) => {
         document.getElementById(id)?.setAttribute('stop-color', baseStroke);
       });
@@ -1752,8 +1839,6 @@ f 154 139 141 156
         if (lSpan) lSpan.textContent = lastVal;
       });
 
-      const fillFirst = fillText.querySelector('.svg-hero-first');
-      const fillLast = fillText.querySelector('.svg-hero-last');
       svg.setAttribute('aria-label', `${firstVal} ${lastVal}`);
       updateHeroStrokeThemeColors();
 
@@ -2094,20 +2179,23 @@ f 154 139 141 156
     // "available" text when on, red dot and the "not available" text when off.
     function applyAvailability() {
       const available = siteContent.site.available !== false;
-      const text = document.getElementById('heroAvailText');
-      if (text) text.textContent = t(available ? 'heroBadge' : 'heroBadgeBusy');
-      const ping = document.querySelector('#heroAvailDot [data-avail-ping]');
-      const core = document.querySelector('#heroAvailDot [data-avail-core]');
-      if (ping) {
-        ping.classList.toggle('bg-emerald-400', available);
-        ping.classList.toggle('bg-red-500', !available);
-        ping.classList.toggle('animate-ping', available); // only pulse while available
-        ping.classList.toggle('hidden', !available);
-      }
-      if (core) {
-        core.classList.toggle('bg-emerald-500', available);
-        core.classList.toggle('bg-red-600', !available);
-      }
+      // One badge in the desktop header and one in the phone header.
+      document.querySelectorAll('[data-avail]').forEach((badge) => {
+        const text = badge.querySelector('[data-avail-text]');
+        if (text) text.textContent = t(available ? 'heroBadge' : 'heroBadgeBusy');
+        const ping = badge.querySelector('[data-avail-ping]');
+        const core = badge.querySelector('[data-avail-core]');
+        if (ping) {
+          ping.classList.toggle('bg-emerald-400', available);
+          ping.classList.toggle('bg-red-500', !available);
+          ping.classList.toggle('animate-ping', available); // only pulse while available
+          ping.classList.toggle('hidden', !available);
+        }
+        if (core) {
+          core.classList.toggle('bg-emerald-500', available);
+          core.classList.toggle('bg-red-600', !available);
+        }
+      });
     }
 
     function updateHeroStatLabels() {
@@ -2143,15 +2231,6 @@ f 154 139 141 156
       applyAvailability();
       updateReelLabels();
       reel.relayout?.();
-    }
-
-    function applyTheme(mode) {
-      const isLight = mode === 'light';
-      document.documentElement.classList.toggle('light-mode', isLight);
-      const iconEl = document.getElementById('themeToggleIcon');
-      if (iconEl) iconEl.innerHTML = isLight ? SVG_ICONS.moon : SVG_ICONS.sun;
-      updateHeroStrokeThemeColors();
-      localStorage.setItem('etharThemeMode', mode);
     }
 
     // ==================== 13. CLIPBOARD ====================
@@ -2202,23 +2281,16 @@ f 154 139 141 156
     // Sketchfab embeds and other slow external content to finish loading
     async function initPortfolio() {
       try {
-        // Leftovers from the old in-browser editing tools: they must never override the site content
-        ['etharCustomTexts', 'etharCustomTextColors', 'etharDeletedProjects', 'etharCustomProjectMeta', 'etharProjectOrder',
-         'etharBreakdownMeta', 'etharTypography', 'etharReelUrl', 'etharNetlifyToken', 'etharNetlifySiteId', 'etharPublishedLiveUrl']
-          .forEach((key) => localStorage.removeItem(key));
-        try { indexedDB.deleteDatabase('EtharPortfolioAssetsDB_v2'); } catch (e) {}
-
         // Visitor-only preference: the 3D lighting they picked on this device
         const savedLight = safeJsonParse(localStorage.getItem('etharHeroLighting'), null);
         if (savedLight) heroLightingState = { ...heroLightingState, ...savedLight };
 
-        applyTheme('dark');
-        dismissIntroReveal(true);
 
         // Effects and the 3D logo do not depend on the content files
         initBlueCursorSparks();
         initWindGrid();
         initToolsRibbon();
+        initBreakdownStrip();
         initHeroHudAlignment();
         initHero3D();
         initCompareSlider();
@@ -2229,6 +2301,8 @@ f 154 139 141 156
           console.error('Content load error:', err);
           showToast(t('contentError'));
         }
+        // The Before & After wheel opens on its middle slide, so names show on both sides.
+        activeBdIndex = Math.max(0, Math.floor(((siteContent.site.beforeAfter || []).length - 1) / 2));
         renderHeroStats();
         initShowreel();
         applyLanguage('ar');
@@ -2326,15 +2400,6 @@ f 154 139 141 156
         document.getElementById('closeProjectModalBtn')?.addEventListener('click', closeProjectModal);
         document.getElementById('projectModal')?.addEventListener('click', (e) => {
           if (e.target.id === 'projectModal') closeProjectModal();
-        });
-
-        // Before / After Tabs
-        document.getElementById('bdTabs')?.addEventListener('click', (e) => {
-          const btn = e.target.closest('[data-bd-index]');
-          if (!btn) return;
-          activeBdIndex = Number(btn.dataset.bdIndex) || 0;
-          renderBreakdownTabs();
-          renderBreakdown();
         });
 
         // Sketchfab 3D Lab Model Switcher (MushroomTech & Sindbad)

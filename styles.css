@@ -30,7 +30,6 @@
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(227, 226, 222, 0.09);
     }
-    .crimson-shadow { box-shadow: 0 0 32px rgba(192, 0, 0, 0.32); }
 
     /* Clean Brand Red Stroke SVG Icon Standard (#C00000) */
     .icon-red {
@@ -51,26 +50,6 @@
       stroke-linejoin: round;
       flex-shrink: 0;
     }
-    .btn-red-outline {
-      background: rgba(192, 0, 0, 0.10);
-      border: 1px solid rgba(192, 0, 0, 0.48);
-      transition: all 0.22s ease;
-    }
-    .btn-red-outline:hover {
-      background: rgba(192, 0, 0, 0.22);
-      border-color: #C00000;
-      box-shadow: 0 0 22px rgba(192, 0, 0, 0.25);
-    }
-    .btn-sky-outline {
-      background: rgba(128, 204, 255, 0.08);
-      border: 1px solid rgba(128, 204, 255, 0.42);
-      transition: all 0.22s ease;
-    }
-    .btn-sky-outline:hover {
-      background: rgba(128, 204, 255, 0.18);
-      border-color: #80CCFF;
-      box-shadow: 0 0 20px rgba(128, 204, 255, 0.22);
-    }
 
     /* Reveal Transition */
     .reveal {
@@ -86,13 +65,6 @@
     /* ==================== BRAND IDENTITY: SHARP GEOMETRIC EDGES (0px RADIUS) ==================== */
     * {
       border-radius: 0px !important;
-    }
-
-    /* Right Vertical Fixed Sidebar Layout (Disabled - Restored Top Floating Bar) */
-    @media (min-width: 1024px) {
-      body {
-        padding-right: 0 !important;
-      }
     }
 
     /* Subtle re-public inspired hairline & hover stroke animation */
@@ -119,18 +91,6 @@
       color: #FFFFFF !important;
     }
 
-    .rp-stroke-card {
-      position: relative;
-      transition: border-color 0.25s ease, background-color 0.25s ease;
-    }
-    .rp-stroke-card:hover {
-      border-color: #C00000 !important;
-    }
-
-    /* Hide intro overlay permanently per user request */
-    #introRevealOverlay {
-      display: none !important;
-    }
 
     /* Canvas & Slider */
     canvas { display: block; width: 100%; height: 100%; }
@@ -186,7 +146,7 @@
       text-shadow: 0 0 18px rgba(128, 204, 255, 0.45);
     }
 
-    /* Official Accreditations Monochrome Cards & Badges (Sleek B&W Adapting to Dark & Light Mode) */
+    /* Official Accreditations Monochrome Cards & Badges (Sleek B&W) */
     .accred-card {
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.025) 100%);
       border: 1px solid rgba(227, 226, 222, 0.18);
@@ -199,16 +159,7 @@
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.04) 100%);
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34), 0 0 22px rgba(128, 204, 255, 0.12);
     }
-    html.light-mode .accred-card {
-      background: rgba(255, 255, 255, 0.86);
-      border-color: rgba(34, 34, 34, 0.16);
-      box-shadow: 0 8px 22px rgba(34, 34, 34, 0.06);
-    }
-    html.light-mode .accred-card:hover {
-      border-color: rgba(34, 34, 34, 0.42);
-      background: #FFFFFF;
-      box-shadow: 0 12px 28px rgba(34, 34, 34, 0.11);
-    }
+
     .accred-img-mono {
       filter: brightness(0) invert(0.97) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
       opacity: 0.96;
@@ -218,13 +169,7 @@
       opacity: 1;
       transform: scale(1.03);
     }
-    html.light-mode .accred-img-mono {
-      filter: brightness(0);
-      opacity: 0.9;
-    }
-    html.light-mode .accred-card:hover .accred-img-mono {
-      opacity: 1;
-    }
+
     .adobe-shield-svg {
       filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35));
       transition: transform 0.25s ease, filter 0.25s ease;
@@ -252,100 +197,13 @@
       fill: rgba(227, 226, 222, 0.22);
       stroke: #FFFFFF;
     }
-    html.light-mode .adobe-shield-svg {
-      filter: drop-shadow(0 3px 8px rgba(34, 34, 34, 0.14));
-    }
-    html.light-mode .adobe-shield-svg .shield-fill {
-      fill: rgba(34, 34, 34, 0.08);
-      stroke: rgba(34, 34, 34, 0.72);
-    }
-    html.light-mode .adobe-shield-svg .shield-banner {
-      fill: #18181B;
-    }
-    html.light-mode .adobe-shield-svg .shield-banner-txt {
-      fill: #FFFFFF;
-    }
-    html.light-mode .adobe-shield-svg .shield-main-txt {
-      fill: #18181B;
-    }
+
     .entity-svg-mono {
       color: #F2F1EE;
       opacity: 0.95;
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
     .accred-card:hover .entity-svg-mono { opacity: 1; transform: scale(1.03); }
-    html.light-mode .entity-svg-mono { color: #18181B; }
-    html.light-mode .bg-surface\/50,
-    html.light-mode .bg-surface\/60,
-    html.light-mode .bg-surfaceLight { background-color: rgba(227, 226, 222, 0.78) !important; }
-    html.light-mode .bg-obsidian,
-    html.light-mode .bg-obsidian\/70,
-    html.light-mode .bg-obsidian\/80,
-    html.light-mode .bg-obsidian\/85,
-    html.light-mode .bg-obsidian\/90 { background-color: #FFFFFF !important; }
-    html.light-mode .keep-dark { background-color: #18181B !important; color: #E3E2DE !important; }
-    html.light-mode .bg-white\/5,
-    html.light-mode .bg-white\/\[0\.03\],
-    html.light-mode .bg-white\/\[0\.04\] { background-color: rgba(34, 34, 34, 0.055) !important; }
-    html.light-mode .bg-white\/10 { background-color: rgba(34, 34, 34, 0.10) !important; }
-    html.light-mode .border-white\/10,
-    html.light-mode .border-white\/15,
-    html.light-mode .border-white\/5 { border-color: rgba(34, 34, 34, 0.13) !important; }
-    html.light-mode .text-white:not([data-custom-color]) { color: #222222 !important; }
-    html.light-mode .bg-crimson,
-    html.light-mode .bg-crimson *,
-    html.light-mode .bg-crimson\/90,
-    html.light-mode .bg-crimson\/90 *,
-    html.light-mode .bg-emerald-600,
-    html.light-mode .bg-emerald-600 *,
-    html.light-mode .bg-sky-600,
-    html.light-mode .bg-sky-600 *,
-    html.light-mode .bg-red-600,
-    html.light-mode .bg-red-600 *,
-    html.light-mode .keep-white-text,
-    html.light-mode .keep-white-text * { color: #FFFFFF !important; }
-    html.light-mode .text-zinc-100:not([data-custom-color]),
-    html.light-mode .text-zinc-200:not([data-custom-color]) { color: #222222 !important; }
-    html.light-mode .text-zinc-300:not([data-custom-color]),
-    html.light-mode .text-zinc-300\/90:not([data-custom-color]) { color: #3A3A3D !important; }
-    html.light-mode .text-zinc-400:not([data-custom-color]) { color: #525256 !important; }
-    html.light-mode .text-paper:not([data-custom-color]),
-    html.light-mode .brand-lockup-first:not([data-custom-color]) {
-      color: #222222 !important;
-    }
-
-    /* Fix Sky-Blue (#80CCFF) Contrast in Light Mode (Deep Accessible Blue instead of pale cyan on white) */
-    html.light-mode .text-skybrand:not(.keep-white-text):not([data-custom-color]) {
-      color: #026AA2 !important;
-    }
-    html.light-mode .border-skybrand\/40,
-    html.light-mode .border-skybrand\/45,
-    html.light-mode .border-skybrand\/50,
-    html.light-mode .border-skybrand\/55 {
-      border-color: rgba(2, 106, 162, 0.45) !important;
-    }
-    html.light-mode .btn-sky-outline {
-      background: rgba(2, 106, 162, 0.08) !important;
-      border-color: rgba(2, 106, 162, 0.45) !important;
-      color: #026AA2 !important;
-    }
-    html.light-mode .btn-sky-outline:hover {
-      background: rgba(2, 106, 162, 0.16) !important;
-      border-color: #026AA2 !important;
-    }
-    html.light-mode .btn-sky-outline span,
-    html.light-mode .btn-sky-outline svg {
-      color: #026AA2 !important;
-      stroke: #026AA2 !important;
-    }
-    html.light-mode .icon-sky {
-      color: #026AA2 !important;
-      stroke: #026AA2 !important;
-    }
-    html.light-mode .ribbon-tool-item:hover {
-      color: #026AA2 !important;
-      text-shadow: none !important;
-    }
 
     /* Brand Header Logo RTL/LTR Toggle (Prevents both SVGs from showing at once) */
     .brand-logo-rtl,
@@ -358,9 +216,7 @@
     html[dir="ltr"] .brand-logo-ltr {
       display: block;
     }
-    html.light-mode .brand-official-logo .logo-e-path {
-      fill: #222222;
-    }
+    
     .brand-official-logo,
     .brand-official-logo * {
       animation: none !important;
@@ -394,102 +250,6 @@
       font-size: 56px;
       letter-spacing: 0.02em;
     }
-    html.light-mode #introRevealOverlay {
-      background-color: #E3E2DE;
-      background-image:
-        radial-gradient(circle at 50% 48%, rgba(43, 144, 217, 0.09), transparent 56%),
-        linear-gradient(to right, rgba(34, 34, 34, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(34, 34, 34, 0.045) 1px, transparent 1px);
-    }
-    #introRevealOverlay.intro-exit {
-      opacity: 0;
-      transform: scale(1.03);
-      pointer-events: none;
-    }
-    #introRevealOverlay.intro-hidden {
-      display: none;
-    }
-
-    .intro-ez-wrap {
-      width: 96px;
-      height: 120px;
-      flex-shrink: 0;
-      will-change: transform;
-    }
-    @media (min-width: 640px) {
-      .intro-ez-wrap { width: 118px; height: 148px; }
-    }
-
-    /* Trim Path Vector Strokes on Exact EZ Geometry */
-    .intro-stroke-main {
-      fill: none;
-      stroke-width: 3.4;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-dasharray: 102;
-      stroke-dashoffset: 102;
-    }
-    .intro-stroke-comet {
-      fill: none;
-      stroke: #80CCFF;
-      stroke-width: 4;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-dasharray: 24 105;
-      stroke-dashoffset: 105;
-      opacity: 0;
-      filter: drop-shadow(0 0 6px rgba(128, 204, 255, 0.72));
-    }
-    .intro-fill-layer {
-      opacity: 0;
-    }
-    html.light-mode .intro-e-stroke { stroke: #222222; }
-    html.light-mode .intro-e-fill { fill: #222222; }
-    html.light-mode .intro-stroke-comet { stroke: #2B90D9; filter: drop-shadow(0 0 5px rgba(43, 144, 217, 0.45)); }
-
-    @keyframes ezTrimDraw {
-      0%   { stroke-dashoffset: 102; opacity: 1; }
-      72%  { stroke-dashoffset: 0;   opacity: 1; }
-      90%  { stroke-dashoffset: 0;   opacity: 0.85; }
-      100% { stroke-dashoffset: 0;   opacity: 0; }
-    }
-    @keyframes ezTrimComet {
-      0%   { stroke-dashoffset: 105; opacity: 0; }
-      12%  { opacity: 1; }
-      82%  { stroke-dashoffset: -24; opacity: 0.95; }
-      100% { stroke-dashoffset: -30; opacity: 0; }
-    }
-    @keyframes ezFillIn {
-      0%   { opacity: 0; }
-      100% { opacity: 1; }
-    }
-    @keyframes ezPulseOut {
-      0%   { transform: scale(0.96); }
-      65%  { transform: scale(1.03); }
-      100% { transform: scale(1); }
-    }
-
-    #introRevealOverlay.is-playing .intro-ez-wrap {
-      animation: ezPulseOut 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    #introRevealOverlay.is-playing .intro-stroke-main-e {
-      animation: ezTrimDraw 1.15s cubic-bezier(0.65, 0, 0.35, 1) 0.06s forwards;
-    }
-    #introRevealOverlay.is-playing .intro-stroke-main-z {
-      animation: ezTrimDraw 1.12s cubic-bezier(0.65, 0, 0.35, 1) 0.18s forwards;
-    }
-    #introRevealOverlay.is-playing .intro-stroke-comet-e {
-      animation: ezTrimComet 0.88s cubic-bezier(0.45, 0, 0.2, 1) 0.04s forwards;
-    }
-    #introRevealOverlay.is-playing .intro-stroke-comet-z {
-      animation: ezTrimComet 0.88s cubic-bezier(0.45, 0, 0.2, 1) 0.16s forwards;
-    }
-    #introRevealOverlay.is-playing .intro-fill-e {
-      animation: ezFillIn 0.38s ease-out 0.85s forwards;
-    }
-    #introRevealOverlay.is-playing .intro-fill-z {
-      animation: ezFillIn 0.38s ease-out 0.94s forwards;
-    }
 
     /* ==================== MEDIUM-WEIGHT HERO NAME WITH MOVING THIN OUTER STROKE ONLY ==================== */
     .hero-name-stage {
@@ -520,15 +280,11 @@
       fill: #E3E2DE;
       transition: fill 0.3s ease;
     }
-    html.light-mode .hero-name-solid-fill {
-      fill: #222222;
-    }
+    
     #heroNameEditable {
       display: none;
     }
 
-    html.light-mode ::-webkit-scrollbar-track { background: #E3E2DE; }
-    html.light-mode ::-webkit-scrollbar-thumb { background: #B8B7B2; }
 
     /* Contact Icons */
     .contact-tile {
@@ -574,10 +330,7 @@
       cursor: text !important;
     }
 
-/* Hero: the 3D control boxes are the same height as the availability badge. */
-#heroAvailBadge {
-  min-height: 38px;
-}
+/* Hero: the 3D control boxes share one height. */
 #hero3dHud > div {
   height: 38px;
 }
@@ -837,3 +590,121 @@
   aspect-ratio: 16 / 9;
 }
 
+/* ==================== BEFORE / AFTER TABS WHEEL ====================
+   The names slide under a fixed red box in the middle (.bd-wheel-mark); the
+   one in the box is selected. --slot (width of one name) and --visible (how
+   many names show) are set by js/app.js (bdLayout). */
+.bd-wheel {
+  --slot: 150px;
+  --visible: 5;
+  display: flex;
+  align-items: stretch;
+  width: fit-content;
+  margin: 0 auto;
+}
+.bd-wheel.hidden {
+  display: none;
+}
+.bd-wheel-view {
+  position: relative;
+  width: calc(var(--slot) * var(--visible));
+}
+.bd-wheel-mark {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 50%;
+  width: var(--slot);
+  transform: translateX(-50%);
+  background: #C00000;
+  pointer-events: none;
+}
+.bd-wheel-row {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  cursor: grab;
+}
+.bd-wheel-row::-webkit-scrollbar {
+  display: none;
+}
+.bd-wheel.has-more .bd-wheel-row {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+}
+.bd-wheel-row.is-dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+/* Room at both ends so the first and the last name can reach the middle. */
+.bd-spacer {
+  flex: 0 0 calc((var(--slot) * var(--visible) - var(--slot)) / 2);
+}
+.bd-tab {
+  flex: 0 0 var(--slot);
+  width: var(--slot);
+  padding: 12px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #d4d4d8;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  scroll-snap-align: center;
+  transition: color 0.2s;
+}
+.bd-tab:hover,
+.bd-tab.is-active {
+  color: #fff;
+}
+/* Keyboard focus: underline the name (no frame around the red box). */
+.bd-tab:focus {
+  outline: none;
+}
+.bd-tab:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.bd-arrow {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  flex: none;
+  color: #e4e4e7;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, opacity 0.2s;
+}
+.bd-wheel.has-more .bd-arrow {
+  display: flex;
+}
+.bd-arrow:hover:not(:disabled) {
+  background: #C00000;
+  color: #fff;
+}
+.bd-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.bd-arrow:focus-visible {
+  outline: 2px solid #80CCFF;
+  outline-offset: -2px;
+}
+.bd-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+/* In Arabic the row runs right to left, so the arrows mirror. */
+html[dir="rtl"] .bd-arrow svg {
+  transform: scaleX(-1);
+}

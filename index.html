@@ -26,9 +26,7 @@
         theme: {
           extend: {
             colors: {
-              obsidian: '#141416',
               surface: '#1A1A1E',
-              surfaceLight: '#222226',
               paper: '#E3E2DE',
               crimson: '#C00000',
               crimsonGlow: '#E00000',
@@ -44,7 +42,8 @@
     }
   </script>
 
-  <link rel="stylesheet" href="styles.css">
+  <!-- ?v= makes browsers fetch the new file after a change: bump it (in both places) whenever styles.css or js/app.js changes -->
+  <link rel="stylesheet" href="styles.css?v=20261230e">
 </head>
 <body class="bg-arch-grid antialiased selection:bg-crimson selection:text-white">
 
@@ -59,20 +58,20 @@
       <!-- Official Static Brand Logo (No Animation) -->
       <a id="navBrandLogoLink" href="#home" dir="ltr" class="brand-official-logo block focus:outline-none py-0.5 shrink-0" aria-label="Ethar Al Zahrani Official Logo">
         <svg class="brand-logo-rtl h-8 w-auto" viewBox="0 0 650 206" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <text x="6" y="102" class="logo-e-path" fill="#E3E2DE" font-family="'Alexandria', 'Space Grotesk', sans-serif" font-weight="800" font-size="108" letter-spacing="7">ETHAR</text>
-          <text x="8" y="180" class="logo-e-path" fill="#E3E2DE" font-family="'Alexandria', 'Space Grotesk', sans-serif" font-weight="600" font-size="56" letter-spacing="8.5">AL ZAHRANI</text>
+          <text x="6" y="102" fill="#E3E2DE" font-family="'Alexandria', 'Space Grotesk', sans-serif" font-weight="800" font-size="108" letter-spacing="7">ETHAR</text>
+          <text x="8" y="180" fill="#E3E2DE" font-family="'Alexandria', 'Space Grotesk', sans-serif" font-weight="600" font-size="56" letter-spacing="8.5">AL ZAHRANI</text>
           <g transform="translate(480, 0)">
-            <path class="logo-e-path" d="M81.66 2.12 L157.73 40.27 L118.54 61.65 L82.33 42.12 L42.43 63.25 L81.67 83.87 L81.67 121.87 L42.43 103.27 L42.43 143.28 L81.67 161.88 L81.67 201.89 L3.18 161.88 L3.18 41.84 Z" fill="#E3E2DE"></path>
+            <path d="M81.66 2.12 L157.73 40.27 L118.54 61.65 L82.33 42.12 L42.43 63.25 L81.67 83.87 L81.67 121.87 L42.43 103.27 L42.43 143.28 L81.67 161.88 L81.67 201.89 L3.18 161.88 L3.18 41.84 Z" fill="#E3E2DE"></path>
             <path d="M87.12 84.59 L160.82 45.12 L160.82 88.97 L132.38 139.99 L160.81 125.85 L160.60 163.79 L87.20 201.89 L86.98 162.51 L120.87 106.03 L87.12 122.52 Z" fill="#C00000"></path>
           </g>
         </svg>
         <svg class="brand-logo-ltr h-8 w-auto" viewBox="0 0 650 206" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g transform="translate(0, 0)">
-            <path class="logo-e-path" d="M81.66 2.12 L157.73 40.27 L118.54 61.65 L82.33 42.12 L42.43 63.25 L81.67 83.87 L81.67 121.87 L42.43 103.27 L42.43 143.28 L81.67 161.88 L81.67 201.89 L3.18 161.88 L3.18 41.84 Z" fill="#E3E2DE"></path>
+            <path d="M81.66 2.12 L157.73 40.27 L118.54 61.65 L82.33 42.12 L42.43 63.25 L81.67 83.87 L81.67 121.87 L42.43 103.27 L42.43 143.28 L81.67 161.88 L81.67 201.89 L3.18 161.88 L3.18 41.84 Z" fill="#E3E2DE"></path>
             <path d="M87.12 84.59 L160.82 45.12 L160.82 88.97 L132.38 139.99 L160.81 125.85 L160.60 163.79 L87.20 201.89 L86.98 162.51 L120.87 106.03 L87.12 122.52 Z" fill="#C00000"></path>
           </g>
-          <text x="196" y="102" class="logo-e-path" fill="#E3E2DE" font-family="'Alexandria', 'Space Grotesk', sans-serif" font-weight="800" font-size="108" letter-spacing="7">ETHAR</text>
-          <text x="198" y="180" class="logo-e-path" fill="#E3E2DE" font-family="'Alexandria', 'Space Grotesk', sans-serif" font-weight="600" font-size="56" letter-spacing="8.5">AL ZAHRANI</text>
+          <text x="196" y="102" fill="#E3E2DE" font-family="'Alexandria', 'Space Grotesk', sans-serif" font-weight="800" font-size="108" letter-spacing="7">ETHAR</text>
+          <text x="198" y="180" fill="#E3E2DE" font-family="'Alexandria', 'Space Grotesk', sans-serif" font-weight="600" font-size="56" letter-spacing="8.5">AL ZAHRANI</text>
         </svg>
       </a>
 
@@ -90,8 +89,15 @@
         <a href="#contact" class="rp-link py-1" data-i18n="navContact">تواصل معي</a>
       </nav>
 
-      <!-- Header Tools (Dark Mode Only) -->
-      <div class="flex items-center gap-2 shrink-0">
+      <!-- Header Tools: availability (switch in Pages CMS → 2. Hero) + language -->
+      <div class="flex items-stretch gap-2 shrink-0">
+        <div data-avail class="avail-badge inline-flex items-center gap-2 px-3 bg-white/5 border border-white/10 text-xs text-zinc-300 whitespace-nowrap">
+          <span class="relative flex h-2 w-2">
+            <span data-avail-ping class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span data-avail-core class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span data-avail-text>متاحة</span>
+        </div>
         <button id="langToggleBtn" data-lang-toggle class="flex items-center justify-center px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-display font-semibold text-zinc-200 cursor-pointer">EN</button>
       </div>
     </div>
@@ -110,6 +116,13 @@
       </svg>
     </a>
     <div class="flex items-center gap-2">
+      <div data-avail class="avail-badge inline-flex items-center gap-2 px-3 bg-white/5 border border-white/10 text-xs text-zinc-300 whitespace-nowrap h-9">
+        <span class="relative flex h-2 w-2">
+          <span data-avail-ping class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span data-avail-core class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+        <span data-avail-text>متاحة</span>
+      </div>
       <button id="mobileLangToggleBtn" data-lang-toggle class="flex items-center justify-center h-9 px-3 bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-display font-semibold text-zinc-200 cursor-pointer">EN</button>
       <button id="mobileMenuBtn" class="flex items-center justify-center h-9 w-9 bg-white/5 border border-white/10 cursor-pointer" aria-label="Menu">
         <svg class="w-5 h-5 icon-red" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
@@ -135,15 +148,6 @@
     <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
       <!-- Text Column -->
       <div class="lg:col-span-6 space-y-6 z-10">
-        <div id="heroAvailBadge" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm text-zinc-300">
-          <!-- Availability: green when available, red when not (switch in Pages CMS → 2. Hero) -->
-          <span id="heroAvailDot" class="relative flex h-2.5 w-2.5">
-            <span data-avail-ping class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span data-avail-core class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-          </span>
-          <span id="heroAvailText">متاحة</span>
-        </div>
-
         <div class="space-y-2">
           <p class="font-display text-crimson font-bold tracking-[0.22em] text-xs sm:text-sm uppercase" data-i18n="heroSubtitle">PORTFOLIO • 2D &amp; 3D VISUAL ARTIST</p>
 
@@ -186,7 +190,7 @@
               </text>
             </svg>
 
-            <!-- Direct Editable H1 (Shown Automatically in Text-Edit Mode, Bold Weight) -->
+            <!-- The page's h1: hidden (the SVG above draws the name); js/app.js reads the name from it -->
             <h1 id="heroNameEditable" class="flex-wrap gap-x-3 text-4xl sm:text-5xl lg:text-[62px] font-black tracking-tight leading-[1.16] text-paper">
               <span id="heroFirstSpan" data-i18n="heroFirst">إيثار</span>
               <span id="heroLastSpan" data-i18n="heroLast">الزهراني</span>
@@ -208,30 +212,30 @@
             <!-- Wireframe Mode Switcher: Solid | Quads | Tris | Hybrid -->
             <div class="pointer-events-auto inline-flex items-center p-1 rounded-xl bg-black/75 border border-white/15 backdrop-blur-md gap-1">
               <button data-wf-mode="solid" class="wf-mode-btn px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-display font-bold bg-crimson text-white transition-all cursor-pointer">SOLID</button>
-              <button data-wf-mode="quads" class="wf-mode-btn px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-display font-bold text-zinc-300 hover:text-white hover:bg-white/10 transition-all cursor-pointer keep-white-text">QUADS</button>
-              <button data-wf-mode="tris" class="wf-mode-btn px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-display font-bold text-zinc-300 hover:text-white hover:bg-white/10 transition-all cursor-pointer keep-white-text">TRIS</button>
-              <button data-wf-mode="hybrid" class="wf-mode-btn px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-display font-bold text-zinc-300 hover:text-white hover:bg-white/10 transition-all cursor-pointer keep-white-text">HYBRID</button>
+              <button data-wf-mode="quads" class="wf-mode-btn px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-display font-bold text-zinc-300 hover:text-white hover:bg-white/10 transition-all cursor-pointer">QUADS</button>
+              <button data-wf-mode="tris" class="wf-mode-btn px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-display font-bold text-zinc-300 hover:text-white hover:bg-white/10 transition-all cursor-pointer">TRIS</button>
+              <button data-wf-mode="hybrid" class="wf-mode-btn px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-display font-bold text-zinc-300 hover:text-white hover:bg-white/10 transition-all cursor-pointer">HYBRID</button>
             </div>
 
             <div class="pointer-events-auto flex items-stretch gap-1.5">
               <!-- Pause / Play Auto-Spin -->
-              <button id="heroSpinToggle" class="inline-flex items-center justify-center px-2 rounded-xl bg-black/75 hover:bg-white/20 border border-white/15 transition-colors cursor-pointer keep-white-text" data-i18n-title="spinToggleTitle" title="إيقاف / تشغيل الدوران">
+              <button id="heroSpinToggle" class="inline-flex items-center justify-center px-2 rounded-xl bg-black/75 hover:bg-white/20 border border-white/15 transition-colors cursor-pointer" data-i18n-title="spinToggleTitle" title="إيقاف / تشغيل الدوران">
                 <span id="heroSpinIcon" class="flex items-center justify-center">
                   <svg class="w-3.5 h-3.5 icon-red" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
                 </span>
               </button>
               <!-- 3D Lighting Studio Button -->
-              <button id="heroLightPanelBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-black/75 hover:bg-skybrand/20 border border-skybrand/40 text-[10px] sm:text-[11px] font-bold text-zinc-200 transition-all cursor-pointer keep-white-text" data-i18n-title="light3dTitle" title="تعديل إضاءة المجسم 3D">
+              <button id="heroLightPanelBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-black/75 hover:bg-skybrand/20 border border-skybrand/40 text-[10px] sm:text-[11px] font-bold text-zinc-200 transition-all cursor-pointer" data-i18n-title="light3dTitle" title="تعديل إضاءة المجسم 3D">
                 <svg class="w-3.5 h-3.5 icon-sky" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
                 <span data-i18n="light3dBtn">إضاءة 3D</span>
               </button>
               <!-- Outer Decorative Frame Switcher -->
-              <button id="heroFrameToggle" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-black/75 hover:bg-skybrand/20 border border-white/15 hover:border-skybrand/50 text-[10px] sm:text-[11px] font-bold text-zinc-200 transition-all cursor-pointer keep-white-text" data-i18n-title="frameToggleTitle" title="تغيير الإطار المحيط بالمجسم"><svg class="w-3.5 h-3.5 icon-sky" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"></rect><circle cx="12" cy="12" r="4"></circle></svg><span>مكعب + حلقة</span></button>
+              <button id="heroFrameToggle" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-black/75 hover:bg-skybrand/20 border border-white/15 hover:border-skybrand/50 text-[10px] sm:text-[11px] font-bold text-zinc-200 transition-all cursor-pointer" data-i18n-title="frameToggleTitle" title="تغيير الإطار المحيط بالمجسم"><svg class="w-3.5 h-3.5 icon-sky" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"></rect><circle cx="12" cy="12" r="4"></circle></svg><span>مكعب + حلقة</span></button>
             </div>
           </div>
 
           <!-- Floating 3D Lighting Control Panel -->
-          <div id="heroLightPanel" class="hidden absolute top-14 left-3.5 z-30 w-64 rounded-2xl bg-[#141418]/95 backdrop-blur-xl border border-skybrand/40 p-3.5 shadow-2xl space-y-3 text-xs keep-white-text">
+          <div id="heroLightPanel" class="hidden absolute top-14 left-3.5 z-30 w-64 rounded-2xl bg-[#141418]/95 backdrop-blur-xl border border-skybrand/40 p-3.5 shadow-2xl space-y-3 text-xs">
             <div class="flex items-center justify-between border-b border-white/10 pb-2">
               <span class="font-bold text-white flex items-center gap-1.5">
                 <svg class="w-3.5 h-3.5 icon-sky" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"></path></svg>
@@ -290,7 +294,7 @@
 
           <!-- Bottom Telemetry Bar -->
           <div class="absolute bottom-3.5 inset-x-3.5 z-20 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] pointer-events-none">
-            <span class="px-2.5 py-1 rounded-lg bg-black/75 border border-white/10 text-zinc-300 keep-white-text" data-i18n="dragHint">اسحب 360° • عجلة الماوس للتكبير • أو اسحب ملف GLB وأفلته هنا</span>
+            <span class="px-2.5 py-1 rounded-lg bg-black/75 border border-white/10 text-zinc-300" data-i18n="dragHint">اسحب للتدوير 360° • عجلة الماوس للتكبير</span>
             <span id="heroPolyStats" class="font-display text-skybrand font-semibold px-2.5 py-1 rounded-lg bg-black/75 border border-skybrand/30">QUADS: 152 • TRIS: 304</span>
           </div>
         </div>
@@ -509,23 +513,32 @@
           <h2 class="text-3xl sm:text-4xl font-black text-white" data-i18n="bdHeading">مراحل البناء: قبل وبعد</h2>
           <p class="text-zinc-400 text-sm sm:text-base" data-i18n="bdSub">اسحب المؤشر للمقارنة بين مراحل الـ Wireframe والسكتش وبين النتيجة النهائية.</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <!-- Tabs are rendered by renderBreakdownTabs() in js/app.js from content/sections/before-after.json -->
-          <div id="bdTabs" class="inline-flex p-1 rounded-xl bg-white/5 border border-white/10 gap-1"></div>
+      </div>
+
+      <!-- Tabs wheel: the names slide under the fixed red box; the one in the box is
+           the selected slide. Up to 5 names show (3 on phones); with more, arrows
+           appear. Filled by renderBreakdownTabs() in js/app.js from
+           content/sections/before-after.json -->
+      <div id="bdStrip" class="bd-wheel">
+        <button type="button" id="bdPrev" class="bd-arrow" data-i18n-title="bdPrevTitle" title="السابق" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+        <div class="bd-wheel-view">
+          <div class="bd-wheel-mark" aria-hidden="true"></div>
+          <div id="bdTabs" class="bd-wheel-row"></div>
         </div>
+        <button type="button" id="bdNext" class="bd-arrow" data-i18n-title="bdNextTitle" title="التالي" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
       </div>
 
       <!-- Comparison Slider Viewport -->
       <div class="glass-panel rounded-3xl p-3 sm:p-4 border border-white/10 shadow-2xl">
-        <div id="compareContainer" class="keep-dark compare-slider-container relative w-full aspect-[16/9] max-h-[540px] rounded-2xl overflow-hidden bg-[#0E0E13] cursor-ew-resize">
+        <div id="compareContainer" class="compare-slider-container relative w-full aspect-[16/9] max-h-[540px] rounded-2xl overflow-hidden bg-[#0E0E13] cursor-ew-resize">
           <!-- After Layer (Base) -->
           <div id="bdAfterLayer" class="absolute inset-0 w-full h-full"></div>
           <!-- Before Layer (Clipped) -->
           <div id="bdBeforeLayer" class="absolute inset-0 w-full h-full" style="clip-path: inset(0 50% 0 0);"></div>
 
           <!-- Top Badges -->
-          <span id="bdBeforeBadge" class="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-xl bg-black/75 border border-white/15 text-xs font-bold text-white keep-white-text">BEFORE • WIREFRAME &amp; CLAY</span>
-          <span id="bdAfterBadge" class="absolute top-4 right-4 z-10 px-3 py-1.5 rounded-xl bg-crimson/90 text-xs font-bold text-white keep-white-text">AFTER • FINAL RENDER</span>
+          <span id="bdBeforeBadge" class="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-xl bg-black/75 border border-white/15 text-xs font-bold text-white">BEFORE • WIREFRAME &amp; CLAY</span>
+          <span id="bdAfterBadge" class="absolute top-4 right-4 z-10 px-3 py-1.5 rounded-xl bg-crimson/90 text-xs font-bold text-white">AFTER • FINAL RENDER</span>
 
           <!-- Vertical Divider & Handle -->
           <div id="compareDivider" class="absolute top-0 bottom-0 w-0.5 bg-skybrand z-20 pointer-events-none" style="left: 50%;">
@@ -722,18 +735,18 @@
 
   <!-- ==================== FULL-SCREEN CLICK PROJECT MODAL ==================== -->
   <div id="projectModal" class="hidden fixed inset-0 z-[60] bg-black/90 backdrop-blur-lg flex items-center justify-center p-2 sm:p-4">
-    <div class="keep-dark glass-panel rounded-3xl w-[96vw] max-w-6xl max-h-[94vh] overflow-y-auto border border-skybrand/40 shadow-[0_0_80px_rgba(128,204,255,0.18)] p-5 sm:p-7 space-y-5">
+    <div class="glass-panel rounded-3xl w-[96vw] max-w-6xl max-h-[94vh] overflow-y-auto border border-skybrand/40 shadow-[0_0_80px_rgba(128,204,255,0.18)] p-5 sm:p-7 space-y-5">
       <div class="flex items-start justify-between gap-4">
         <div>
           <span id="pmCategory" class="text-xs font-bold text-skybrand uppercase tracking-wider"></span>
-          <h3 id="pmTitle" class="text-2xl sm:text-3xl font-black text-white mt-1 keep-white-text"></h3>
+          <h3 id="pmTitle" class="text-2xl sm:text-3xl font-black text-white mt-1"></h3>
         </div>
         <button id="closeProjectModalBtn" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-crimson/25 border border-white/15 hover:border-crimson flex items-center justify-center cursor-pointer shrink-0">
           <svg class="w-4 h-4 icon-red" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
       <div id="pmMedia" class="w-full rounded-2xl overflow-hidden bg-black/80 border border-white/10"></div>
-      <p id="pmDesc" class="text-sm sm:text-base text-zinc-200 leading-relaxed keep-white-text"></p>
+      <p id="pmDesc" class="text-sm sm:text-base text-zinc-200 leading-relaxed"></p>
       <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-white/10">
         <div id="pmTools" class="flex flex-wrap gap-2"></div>
         <a id="pmExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-crimson hover:bg-crimsonGlow text-white text-xs sm:text-sm font-bold">
@@ -746,10 +759,10 @@
 
   <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div id="toastBox" class="fixed top-24 right-4 sm:right-6 z-[70] pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
-    <div id="toastText" class="px-4 py-3 rounded-2xl bg-crimson text-white text-xs sm:text-sm font-bold shadow-2xl keep-white-text"></div>
+    <div id="toastText" class="px-4 py-3 rounded-2xl bg-crimson text-white text-xs sm:text-sm font-bold shadow-2xl"></div>
   </div>
 
   <!-- Application behavior -->
-  <script src="js/app.js"></script>
+  <script src="js/app.js?v=20261230e"></script>
 
 </body></html>

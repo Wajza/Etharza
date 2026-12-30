@@ -13,7 +13,8 @@ GitHub repository:
 
 Each save is a commit to GitHub. GitHub Pages then republishes the site, and
 the change is live for every visitor after about a minute. Images you upload
-in Pages CMS are stored in the `images/` folder.
+in Pages CMS are stored in the `images/` folder, and the uploaded Showreel
+video in the `videos/` folder.
 
 The editing forms are defined in `.pages.yml`.
 
@@ -46,13 +47,16 @@ connection is needed for those resources.
 - `content/sections/` holds the site content, one file per section of the page,
   each with its Arabic and English texts:
   - `menu.json`: the top menu.
-  - `hero.json`: the top of the page, plus the showreel link and the numbers.
-  - `portfolio.json`: the portfolio heading, the filters, and the projects.
+  - `hero.json`: the top of the page, the availability switch, and the numbers.
+  - `showreel.json`: the Showreel heading and its video (an uploaded file or a link).
+  - `portfolio-filters.json`: the portfolio filter buttons (after "All").
+  - `portfolio.json`: the portfolio heading and the projects.
   - `before-after.json`: the before/after heading and slides.
   - `lab.json`: the 3D lab heading.
   - `skills.json`: the skills heading.
   - `contact.json`: the contact heading and links.
-- `images/` holds images uploaded through Pages CMS.
+- `images/` holds images uploaded through Pages CMS, plus the Fab logo (`fab.svg`).
+- `videos/` holds the Showreel video uploaded through Pages CMS.
 - `index.html` contains the page structure and external library setup.
 - `styles.css` contains the site's styling.
 - `js/app.js` loads the content and contains the site's behavior, including
