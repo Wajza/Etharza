@@ -19,6 +19,8 @@ assets are saved in the current browser.
 - `index.html` contains the page structure and external library setup.
 - `styles.css` contains the site's styling.
 - `js/app.js` contains portfolio behavior, editing tools, and export logic.
+- `favicon.svg` is the site icon. `favicon-32.png` and `apple-touch-icon.png`
+  are PNG versions generated from it for older browsers and iPhone home screens.
 
 The HTML export and publishing tools inline the CSS and application script to
 keep generated portfolio files self-contained.

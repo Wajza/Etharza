@@ -408,10 +408,6 @@ f 154 139 141 156
 
     // ==================== 4. LANGUAGE & TEXT DATA ====================
     let currentLang = 'ar';
-    let customTexts = { ar: {}, en: {} };
-    let customTextColors = {}; // { editId: '#HEX' }
-    let activeColorTargetEl = null;
-    let textEditActive = false;
     let deleteModeActive = false;
     let reorderModeActive = false;
 
@@ -1246,7 +1242,7 @@ f 154 139 141 156
         const colorStr = isLight ? 'rgba(48, 152, 232, 1)' : 'rgba(128, 204, 255, 1)';
         ctx.fillStyle = colorStr;
         ctx.shadowColor = '#80CCFF';
-        ctx.shadowBlur = isLight ? 4 : 8;
+        ctx.shadowBlur = isLight ? 3 : 6;
 
         for (let i = sparks.length - 1; i >= 0; i--) {
           const s = sparks[i];
@@ -1284,24 +1280,25 @@ f 154 139 141 156
         const dx = e.clientX - lastX;
         const dy = e.clientY - lastY;
         const dist = Math.hypot(dx, dy);
-        if (dist < 12) return;
+        if (dist < 6) return;
         lastX = e.clientX;
         lastY = e.clientY;
 
-        const count = dist > 42 ? 2 : 1;
+        // Small sparks that trail right at the cursor
+        const count = dist > 30 ? 3 : 2;
         for (let i = 0; i < count; i++) {
-          if (sparks.length > 32) sparks.shift();
+          if (sparks.length > 48) sparks.shift();
           const angle = Math.random() * Math.PI * 2;
-          const speed = 0.25 + Math.random() * 0.8;
+          const speed = 0.2 + Math.random() * 0.6;
           sparks.push({
-            x: e.clientX + (Math.random() - 0.5) * 16,
-            y: e.clientY + (Math.random() - 0.5) * 16,
+            x: e.clientX + (Math.random() - 0.5) * 8,
+            y: e.clientY + (Math.random() - 0.5) * 8,
             vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 0.2,
-            size: 1.4 + Math.random() * 2.2,
-            alpha: 0.72 + Math.random() * 0.22,
-            decay: 0.024 + Math.random() * 0.018,
-            star: Math.random() > 0.45
+            vy: Math.sin(angle) * speed - 0.15,
+            size: 0.6 + Math.random() * 1.1,
+            alpha: 0.75 + Math.random() * 0.2,
+            decay: 0.03 + Math.random() * 0.02,
+            star: Math.random() > 0.6
           });
         }
         if (!rafRunning) {
@@ -1309,6 +1306,187 @@ f 154 139 141 156
           requestAnimationFrame(animateSparks);
         }
       }, { passive: true });
+    }
+
+    // ==================== ANIMATED BACKGROUND GRID ====================
+    // Draws the blueprint grid on a canvas: the lines sway gently like wind,
+    // and the lines near the mouse glow and pulse only while the mouse moves.
+    function initWindGrid() {
+      const canvas = document.getElementById('bgGridCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      const CELL = 48;      // grid spacing, matches the old CSS grid
+      const STEP = 16;      // segment length used to bend the lines
+      const GLOW_R = 170;   // glow radius around the mouse
+      let w = 0, h = 0;
+
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      resize();
+      window.addEventListener('resize', resize);
+
+      const mouse = { x: -9999, y: -9999 };
+      let energy = 0; // 0..1, rises while the mouse moves and fades when it stops
+      window.addEventListener('mousemove', (e) => {
+        const moved = Math.hypot(e.clientX - mouse.x, e.clientY - mouse.y);
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        energy = Math.min(1, energy + Math.min(moved, 60) / 120);
+      }, { passive: true });
+      document.addEventListener('mouseleave', () => { energy = 0; });
+
+      // Wind: layered slow sine waves with a gust that rises and falls
+      const wind = (x, y, t) => {
+        if (reduceMotion) return [0, 0];
+        const gust = 0.6 + 0.4 * Math.sin(t * 0.00023);
+        const dx = (Math.sin(y * 0.012 + t * 0.0011) * 3.2 + Math.sin((x + y) * 0.006 + t * 0.0007) * 2) * gust;
+        const dy = (Math.sin(x * 0.010 + t * 0.0009) * 2.6 + Math.cos((x - y) * 0.005 + t * 0.0006) * 1.6) * gust;
+        return [dx, dy];
+      };
+
+      // Adds the grid lines inside a box to the current path (screen coordinates)
+      const traceLines = (t, x0, y0, x1, y1, vertical) => {
+        const sy = window.scrollY;
+        if (vertical) {
+          for (let gx = Math.floor(x0 / CELL) * CELL; gx <= x1; gx += CELL) {
+            for (let y = Math.floor(y0 / STEP) * STEP, first = true; y <= y1 + STEP; y += STEP, first = false) {
+              const [dx, dy] = wind(gx, y + sy, t);
+              if (first) ctx.moveTo(gx + dx, y + dy); else ctx.lineTo(gx + dx, y + dy);
+            }
+          }
+        } else {
+          for (let gy = Math.floor((y0 + sy) / CELL) * CELL - sy; gy <= y1; gy += CELL) {
+            for (let x = Math.floor(x0 / STEP) * STEP, first = true; x <= x1 + STEP; x += STEP, first = false) {
+              const [dx, dy] = wind(x, gy + sy, t);
+              if (first) ctx.moveTo(x + dx, gy + dy); else ctx.lineTo(x + dx, gy + dy);
+            }
+          }
+        }
+      };
+
+      let lastT = 0;
+      function frame(t) {
+        const dt = lastT ? Math.min(t - lastT, 100) : 16;
+        lastT = t;
+        ctx.clearRect(0, 0, w, h);
+        ctx.lineWidth = 1;
+
+        ctx.beginPath();
+        traceLines(t, -CELL, -CELL, w + CELL, h + CELL, true);
+        ctx.strokeStyle = 'rgba(128, 204, 255, 0.05)';
+        ctx.stroke();
+
+        ctx.beginPath();
+        traceLines(t, -CELL, -CELL, w + CELL, h + CELL, false);
+        ctx.strokeStyle = 'rgba(227, 226, 222, 0.045)';
+        ctx.stroke();
+
+        if (energy > 0.02) {
+          const a = energy * (0.7 + 0.3 * Math.sin(t * 0.008)); // pulse
+          const g = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, GLOW_R);
+          g.addColorStop(0, `rgba(160, 218, 255, ${a})`);
+          g.addColorStop(0.5, `rgba(128, 204, 255, ${0.5 * a})`);
+          g.addColorStop(1, 'rgba(128, 204, 255, 0)');
+          const bx0 = mouse.x - GLOW_R, by0 = mouse.y - GLOW_R;
+          const bx1 = mouse.x + GLOW_R, by1 = mouse.y + GLOW_R;
+          ctx.beginPath();
+          traceLines(t, bx0, by0, bx1, by1, true);
+          traceLines(t, bx0, by0, bx1, by1, false);
+          ctx.strokeStyle = g;
+          ctx.lineWidth = 1.5;
+          ctx.shadowColor = 'rgba(128, 204, 255, 1)';
+          ctx.shadowBlur = 10;
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+          energy *= Math.exp(-dt / 450); // fade out over about half a second, same speed on any screen
+        }
+
+        requestAnimationFrame(frame);
+      }
+
+      document.body.classList.add('grid-canvas-ready');
+      requestAnimationFrame(frame);
+    }
+
+    // ==================== SOFTWARE RIBBON (AUTO-SCROLL + WHEEL + DRAG) ====================
+    // The track holds two identical sets of tools, so wrapping the offset at half
+    // its width gives an endless loop in both directions.
+    function initToolsRibbon() {
+      const track = document.getElementById('softwareLogosMarqueeTrack');
+      const wrap = track?.closest('.tools-marquee-wrap');
+      if (!track || !wrap) return;
+      const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      const LOOP_SECONDS = 26; // time for one full loop when scrolling on its own
+
+      let offset = 0;
+      let hovering = false;
+      let dragging = false;
+      let resumeAt = 0; // after a touch drag, wait a moment before auto-scrolling again
+      let dragStartX = 0, dragStartOffset = 0, dragPointerType = 'mouse';
+
+      const loopWidth = () => track.scrollWidth / 2;
+      const render = () => {
+        const loop = loopWidth();
+        if (loop > 0) offset = ((offset % loop) + loop) % loop;
+        track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+      };
+
+      wrap.addEventListener('mouseenter', () => { hovering = true; });
+      wrap.addEventListener('mouseleave', () => { hovering = false; });
+
+      // Mouse wheel / trackpad: move the ribbon instead of the page while hovering it
+      wrap.addEventListener('wheel', (e) => {
+        const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? wrap.clientWidth : 1;
+        const delta = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * unit;
+        if (!delta) return;
+        e.preventDefault();
+        offset += delta;
+        render();
+      }, { passive: false });
+
+      // Drag with the mouse, or swipe on touch screens
+      wrap.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        dragging = true;
+        dragStartX = e.clientX;
+        dragStartOffset = offset;
+        dragPointerType = e.pointerType;
+        wrap.classList.add('is-dragging');
+        wrap.setPointerCapture(e.pointerId);
+      });
+      wrap.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        offset = dragStartOffset - (e.clientX - dragStartX);
+        render();
+      });
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        wrap.classList.remove('is-dragging');
+        if (dragPointerType !== 'mouse') resumeAt = performance.now() + 1500;
+      };
+      wrap.addEventListener('pointerup', endDrag);
+      wrap.addEventListener('pointercancel', endDrag);
+
+      let lastT = 0;
+      function frame(t) {
+        const dt = lastT ? Math.min(t - lastT, 100) : 0;
+        lastT = t;
+        if (!reduceMotion && !hovering && !dragging && t >= resumeAt) {
+          offset += (loopWidth() / (LOOP_SECONDS * 1000)) * dt;
+          render();
+        }
+        requestAnimationFrame(frame);
+      }
+      render();
+      requestAnimationFrame(frame);
     }
 
     // ==================== 9. GALLERY RENDERING, DRAG-AND-DROP REORDER & CLICK FULLSCREEN MODAL ====================
@@ -1470,7 +1648,6 @@ f 154 139 141 156
         countSpan.textContent = deletedProjectIds.size;
         restoreBtn.classList.toggle('hidden', deletedProjectIds.size === 0);
       }
-      if (textEditActive) applyTextEditMode(true);
     }
 
     window.deleteProject = function(id) {
@@ -1745,7 +1922,7 @@ f 154 139 141 156
 
       function tick(now) {
         heroNameStrokeRaf = requestAnimationFrame(tick);
-        if (document.hidden || !heroNameVisible || textEditActive) return;
+        if (document.hidden || !heroNameVisible) return;
 
         const t = (now % cycleMs) / cycleMs; // 0 -> 1 continuous smooth sweep
         const center = -0.22 + t * 1.44;     // Sweeps cleanly across the entire word width
@@ -1795,8 +1972,6 @@ f 154 139 141 156
 
       const fillFirst = fillText.querySelector('.svg-hero-first');
       const fillLast = fillText.querySelector('.svg-hero-last');
-      if (fillFirst) fillFirst.style.fill = customTextColors['heroFirst'] || '';
-      if (fillLast) fillLast.style.fill = customTextColors['heroLast'] || '';
       svg.setAttribute('aria-label', `${firstVal} ${lastVal}`);
       updateHeroStrokeThemeColors();
 
@@ -1829,127 +2004,11 @@ f 154 139 141 156
 
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.dataset.i18n;
-        const customVal = customTexts[lang] && customTexts[lang][key];
-        const fallback = i18nDict[lang] && i18nDict[lang][key];
-        if (customVal !== undefined) el.textContent = customVal;
-        else if (fallback !== undefined) el.textContent = fallback;
-      });
-      document.querySelectorAll('[data-label-ar]').forEach((el) => {
-        el.textContent = lang === 'ar' ? el.dataset.labelAr : el.dataset.labelEn;
+        const text = i18nDict[lang] && i18nDict[lang][key];
+        if (text !== undefined) el.textContent = text;
       });
       syncHeroNameSvg();
       renderProjects();
-    }
-
-    function ensureEditableTextNodesTagged() {
-      const selector = 'h1, h2, h3, h4, p, li, [data-i18n], #heroPolyStats, #emailValueText, #phoneValueText, footer p';
-      document.querySelectorAll(selector).forEach((el, idx) => {
-        if (el.closest('#textEditFloatingBar, #typoPanel, #manageModal, #allTextsModal, #projectModal, #publishOnlineModal, #heroLightPanel, #introRevealOverlay')) return;
-        if (!el.dataset.editId) el.dataset.editId = el.dataset.i18n || `txt_${idx}`;
-        el.dataset.editableText = 'true';
-      });
-    }
-
-    function applySavedTextColors() {
-      ensureEditableTextNodesTagged();
-      document.querySelectorAll('[data-editable-text="true"]').forEach((el) => {
-        const key = el.dataset.editId;
-        if (key && customTextColors[key]) {
-          el.style.color = customTextColors[key];
-          el.dataset.customColor = '1';
-        }
-      });
-      syncHeroNameSvg();
-    }
-
-    function applyColorToActiveTarget(colorHex) {
-      if (!activeColorTargetEl) {
-        showToast('انقري أولاً على أي نص داخل الصفحة لتغيير لونه');
-        return;
-      }
-      const key = activeColorTargetEl.dataset.editId;
-      if (!colorHex) {
-        activeColorTargetEl.style.color = '';
-        delete activeColorTargetEl.dataset.customColor;
-        if (key) delete customTextColors[key];
-      } else {
-        activeColorTargetEl.style.color = colorHex;
-        activeColorTargetEl.dataset.customColor = '1';
-        if (key) customTextColors[key] = colorHex;
-      }
-      localStorage.setItem('etharCustomTextColors', JSON.stringify(customTextColors));
-      if (key === 'heroFirst' || key === 'heroLast') syncHeroNameSvg();
-    }
-
-    function applyTextEditMode(enable) {
-      textEditActive = enable;
-      document.body.classList.toggle('text-edit-mode', enable);
-      document.getElementById('textEditFloatingBar')?.classList.toggle('hidden', !enable);
-      document.getElementById('navTextEditBtn')?.classList.toggle('bg-crimson', enable);
-
-      if (!enable && activeColorTargetEl) {
-        activeColorTargetEl.classList.remove('active-color-target');
-        activeColorTargetEl = null;
-      }
-
-      ensureEditableTextNodesTagged();
-      document.querySelectorAll('[data-editable-text="true"]').forEach((el) => {
-        el.contentEditable = enable ? 'true' : 'false';
-
-        if (!el.dataset.boundEdit) {
-          el.dataset.boundEdit = '1';
-          const selectForColor = () => {
-            if (!textEditActive) return;
-            if (activeColorTargetEl && activeColorTargetEl !== el) {
-              activeColorTargetEl.classList.remove('active-color-target');
-            }
-            activeColorTargetEl = el;
-            el.classList.add('active-color-target');
-            const key = el.dataset.editId;
-            const picker = document.getElementById('customTextColorInput');
-            if (picker && key && customTextColors[key]) picker.value = customTextColors[key];
-          };
-          el.addEventListener('focus', selectForColor);
-          el.addEventListener('click', selectForColor);
-          el.addEventListener('blur', () => {
-            const key = el.dataset.editId;
-            if (!customTexts[currentLang]) customTexts[currentLang] = {};
-            const val = el.textContent.trim();
-            customTexts[currentLang][key] = val;
-            if (key === 'phoneVal') {
-              customTexts.ar.phoneVal = val;
-              customTexts.en.phoneVal = val;
-            }
-            localStorage.setItem('etharCustomTexts', JSON.stringify(customTexts));
-          });
-        }
-      });
-      if (!enable) syncHeroNameSvg();
-    }
-
-    function openAllTextsModal() {
-      const list = document.getElementById('allTextsFormList');
-      if (!list) return;
-      list.innerHTML = '';
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const key = el.dataset.i18n;
-        const row = document.createElement('div');
-        row.className = 'p-3 rounded-xl bg-white/5 border border-white/10 space-y-1.5';
-        row.innerHTML = `<label class="text-[11px] font-display text-crimson uppercase">${key}</label>`;
-        const inp = document.createElement('textarea');
-        inp.rows = el.textContent.length > 60 ? 2 : 1;
-        inp.className = 'w-full px-3 py-2 rounded-lg bg-black/40 border border-white/15 text-xs text-white';
-        inp.value = el.textContent.trim();
-        inp.addEventListener('input', () => {
-          el.textContent = inp.value;
-          if (!customTexts[currentLang]) customTexts[currentLang] = {};
-          customTexts[currentLang][key] = inp.value;
-          localStorage.setItem('etharCustomTexts', JSON.stringify(customTexts));
-        });
-        row.appendChild(inp);
-        list.appendChild(row);
-      });
-      document.getElementById('allTextsModal')?.classList.remove('hidden');
     }
 
     function applyTypography(letterSp, wordSp, lineH) {
@@ -1991,7 +2050,6 @@ f 154 139 141 156
      * 3D model, text edits, colors, lighting, and custom project order.
      */
     async function buildExportHtmlString(cleanForClients) {
-      if (textEditActive) applyTextEditMode(false);
       if (reorderModeActive) toggleReorderMode(false);
 
       const stylesheet = document.querySelector('link[data-export-inline="styles"], style[data-export-inline="styles"]');
@@ -2018,8 +2076,6 @@ f 154 139 141 156
         lang: currentLang,
         theme: document.documentElement.classList.contains('light-mode') ? 'light' : 'dark',
         typography: safeJsonParse(localStorage.getItem('etharTypography'), { letterSp: 0, wordSp: 0, lineH: 1.65 }),
-        customTexts,
-        customTextColors,
         projectOrder: projects.map((p) => p.id),
         heroLighting: heroLightingState,
         deletedProjectIds: [...deletedProjectIds],
@@ -2032,20 +2088,14 @@ f 154 139 141 156
 
       const clone = document.documentElement.cloneNode(true);
       clone.querySelector('#introRevealOverlay')?.classList.remove('intro-hidden', 'intro-exit', 'is-playing');
-      clone.querySelector('#textEditFloatingBar')?.classList.add('hidden');
       clone.querySelector('#typoPanel')?.classList.add('hidden');
       clone.querySelector('#projectModal')?.classList.add('hidden');
       clone.querySelector('#manageModal')?.classList.add('hidden');
-      clone.querySelector('#allTextsModal')?.classList.add('hidden');
       clone.querySelector('#publishOnlineModal')?.classList.add('hidden');
       clone.querySelector('#showreelModal')?.classList.add('hidden');
+      clone.querySelector('#softwareLogosMarqueeTrack')?.removeAttribute('style');
       clone.querySelector('#heroLightPanel')?.classList.add('hidden');
       clone.querySelector('#reorderHelperBanner')?.classList.add('hidden');
-      // Strip live editing state so the exported page starts clean and re-binds its edit handlers
-      clone.querySelector('body')?.classList.remove('text-edit-mode');
-      clone.querySelectorAll('[contenteditable]').forEach((el) => el.removeAttribute('contenteditable'));
-      clone.querySelectorAll('[data-bound-edit]').forEach((el) => el.removeAttribute('data-bound-edit'));
-      clone.querySelectorAll('.active-color-target').forEach((el) => el.classList.remove('active-color-target'));
       if (cleanForClients) clone.querySelector('body')?.classList.add('client-view-mode');
       else clone.querySelector('body')?.classList.remove('client-view-mode');
 
@@ -2061,6 +2111,25 @@ f 154 139 141 156
       inlineApplicationScript.textContent = scriptText;
       clonedApplicationScript.replaceWith(inlineApplicationScript);
 
+      // Embed the site icons so the single-file export keeps them
+      await Promise.all([...clone.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]')].map(async (link) => {
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('data:')) return;
+        try {
+          const response = await fetch(new URL(href, document.baseURI));
+          if (!response.ok) return;
+          const blob = await response.blob();
+          link.setAttribute('href', await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = reject;
+            reader.readAsDataURL(blob);
+          }));
+        } catch (error) {
+          console.warn('Could not embed site icon:', href, error);
+        }
+      }));
+
       const stateTag = clone.querySelector('#embeddedStateScript');
       if (stateTag) stateTag.textContent = JSON.stringify(statePayload);
 
@@ -2069,8 +2138,12 @@ f 154 139 141 156
 
     async function copyTextToClipboard(text) {
       if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(text);
-        return;
+        try {
+          await navigator.clipboard.writeText(text);
+          return;
+        } catch (error) {
+          // Fall through to the legacy copy method below
+        }
       }
 
       const temporaryInput = document.createElement('textarea');
@@ -2374,8 +2447,9 @@ f 154 139 141 156
         const dbAssets = await loadAllAssets();
         assetMemoryCache = { ...(embedded.assets || {}), ...dbAssets };
 
-        customTexts = safeJsonParse(localStorage.getItem('etharCustomTexts'), null) || embedded.customTexts || { ar: {}, en: {} };
-        customTextColors = safeJsonParse(localStorage.getItem('etharCustomTextColors'), null) || embedded.customTextColors || {};
+        // Text editing was removed: clear any old saved text edits so they never override the page
+        localStorage.removeItem('etharCustomTexts');
+        localStorage.removeItem('etharCustomTextColors');
         deletedProjectIds = new Set(safeJsonParse(localStorage.getItem('etharDeletedProjects'), null) || embedded.deletedProjectIds || []);
         customProjectMeta = safeJsonParse(localStorage.getItem('etharCustomProjectMeta'), null) || embedded.customProjectMeta || {};
 
@@ -2396,10 +2470,6 @@ f 154 139 141 156
 
         // Apply language & render sections
         applyLanguage(embedded.lang || 'ar');
-        const savedPhone = customTexts.ar?.phoneVal || customTexts.en?.phoneVal;
-        const phoneEl = document.getElementById('phoneValueText');
-        if (savedPhone && phoneEl) phoneEl.textContent = savedPhone;
-        applySavedTextColors();
 
         // Intro Logo Animation Disabled per user request
         dismissIntroReveal(true);
@@ -2418,6 +2488,8 @@ f 154 139 141 156
         renderBreakdown();
         initCompareSlider();
         initBlueCursorSparks();
+        initWindGrid();
+        initToolsRibbon();
         initHero3D();
 
         // Restore saved custom GLB model if user uploaded one previously
@@ -2436,18 +2508,6 @@ f 154 139 141 156
           entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('visible'); });
         }, { threshold: 0.08 });
         document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-
-        // ==================== INSTANT ZERO-LAG CURSOR GLOW / SHADOW ====================
-        const glow = document.getElementById('cursorGlow');
-        if (glow) {
-          window.addEventListener('mousemove', (e) => {
-            glow.style.transform = `translate3d(${e.clientX - 230}px, ${e.clientY - 230}px, 0)`;
-            if (glow.style.opacity !== '1') glow.style.opacity = '1';
-          }, { passive: true });
-          document.addEventListener('mouseleave', () => {
-            glow.style.opacity = '0';
-          });
-        }
 
         // ===== BIND UI EVENTS =====
         // Hero 3D Wireframe Mode Buttons (Solid / Quads / Tris / Hybrid)
@@ -2540,27 +2600,6 @@ f 154 139 141 156
         document.querySelectorAll('.mobile-nav-link').forEach(a => a.addEventListener('click', () => {
           document.getElementById('mobileMenu')?.classList.add('hidden');
         }));
-
-        // Text & Color Edit Controls
-        document.getElementById('navTextEditBtn')?.addEventListener('click', () => applyTextEditMode(!textEditActive));
-        document.getElementById('doneTextEditBtn')?.addEventListener('click', () => {
-          applyTextEditMode(false);
-          showToast('تم حفظ جميع تعديلات النصوص والألوان بنجاح');
-        });
-        document.querySelectorAll('.txt-color-swatch').forEach((btn) => {
-          btn.addEventListener('mousedown', (e) => e.preventDefault());
-          btn.addEventListener('click', () => applyColorToActiveTarget(btn.dataset.txtColor));
-        });
-        document.getElementById('customTextColorInput')?.addEventListener('input', (e) => {
-          applyColorToActiveTarget(e.target.value);
-        });
-        document.getElementById('resetTextColorBtn')?.addEventListener('mousedown', (e) => e.preventDefault());
-        document.getElementById('resetTextColorBtn')?.addEventListener('click', () => {
-          applyColorToActiveTarget(null);
-          showToast('تمت استعادة اللون الافتراضي للنص');
-        });
-        document.getElementById('openAllTextsModalBtn')?.addEventListener('click', openAllTextsModal);
-        document.getElementById('closeAllTextsModalBtn')?.addEventListener('click', () => document.getElementById('allTextsModal').classList.add('hidden'));
 
         document.getElementById('navTypoBtn')?.addEventListener('click', () => document.getElementById('typoPanel').classList.toggle('hidden'));
         document.getElementById('closeTypoPanelBtn')?.addEventListener('click', () => document.getElementById('typoPanel').classList.add('hidden'));
@@ -2724,6 +2763,17 @@ f 154 139 141 156
           localStorage.setItem('etharReelUrl', url);
           document.getElementById('reelViewport').innerHTML = html;
           showToast('تم تفعيل فيديو Showreel بنجاح');
+        });
+
+        // Email icon: let mailto open the email app, and also copy the address
+        // so visitors without a default email app still get it
+        document.getElementById('contactEmailLink')?.addEventListener('click', (e) => {
+          const address = e.currentTarget.getAttribute('href').replace(/^mailto:/, '');
+          const isAr = currentLang === 'ar';
+          copyTextToClipboard(address).then(
+            () => showToast(isAr ? `تم نسخ البريد: ${address}` : `Email copied: ${address}`),
+            () => showToast(isAr ? `البريد: ${address}` : `Email: ${address}`)
+          );
         });
 
         // Export & Online HR Publishing Modal Controls
